@@ -4,7 +4,6 @@ import {
 	IDENT_EXPR,
 	LITERAL_MEMBER_NAME,
 	MEMBER,
-	OBJECT_BINDING_PATTERN,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
 	OBJECT_EXPR,
@@ -23,7 +22,6 @@ import {
 	exprOf,
 	identName,
 	isIdentifier,
-	isNode,
 	memberObject,
 	type Node,
 	staticMemberName,
@@ -67,13 +65,12 @@ function ownReturnStatements(fn: Node): Node[] {
 	const out: Node[] = [];
 	const visit = (node: Node) => {
 		for (const child of node.children()) {
-			if (!isNode(child) || FUNCTION_LIKE.has(child)) continue;
+			if (FUNCTION_LIKE.has(child)) continue;
 			if (RETURN.has(child)) out.push(child);
 			visit(child);
 		}
 	};
-	const body = (fn as AnyNode).body as Node | undefined;
-	if (body) visit(body);
+	visit((fn as AnyNode).body as Node);
 	return out;
 }
 
@@ -86,13 +83,12 @@ class SetupInstances {
 	constructor(private readonly model: SemanticModel) {}
 
 	/** Whether the reference identifier `ref` is bound to a `userEvent.setup()` instance. */
-	isInstance(ref: Node | undefined, depth = 0): boolean {
-		if (ref?.kind !== 'JS_REFERENCE_IDENTIFIER' || depth > MAX_DEPTH) return false;
+	isInstance(ref: Node, depth = 0): boolean {
+		if (depth > MAX_DEPTH) return false; // `function setup() { const { user } = setup(); return { user }; }`
 		const binding = bindingOf(this.model, ref);
 		if (!binding) return false;
 		const decl = binding.syntax() as Node;
 		const parent = decl.parent;
-		if (!parent) return false;
 		// const user = userEvent.setup()
 		if (VARIABLE_DECLARATOR.has(parent)) return isUserEventSetupCall((parent as AnyNode).initializer?.expression);
 		// const { user, foo: alias } = customSetup()
@@ -101,18 +97,16 @@ class SetupInstances {
 			if ((parent as AnyNode).init) return false;
 			key = decl.text;
 		} else if (OBJECT_BINDING_PROPERTY.has(parent)) {
-			const member = (parent as AnyNode).member as Node | undefined;
-			if ((parent as AnyNode).init || !member || !LITERAL_MEMBER_NAME.has(member)) return false;
+			const member = (parent as AnyNode).member as Node;
+			if ((parent as AnyNode).init || !LITERAL_MEMBER_NAME.has(member)) return false;
 			if (member.token('value')?.kind !== 'IDENT') return false;
 			key = identName(member);
 		} else {
 			return false;
 		}
-		const pattern = parent.parent?.parent;
-		const declarator = pattern?.parent;
-		if (!pattern || !OBJECT_BINDING_PATTERN.has(pattern) || !declarator || !VARIABLE_DECLARATOR.has(declarator)) {
-			return false;
-		}
+		// property → property list → object pattern → declarator (or a parameter, a nested property…)
+		const declarator = parent.parent!.parent!.parent;
+		if (!VARIABLE_DECLARATOR.has(declarator)) return false;
 		const init = (declarator as AnyNode).initializer?.expression as Node | undefined;
 		if (!init || !CALL.has(init)) return false;
 		const setupCallee = (init as AnyNode).callee as Node | undefined;
@@ -138,8 +132,8 @@ class SetupInstances {
 						props.add(identName(name));
 					}
 				} else if (SHORTHAND_PROPERTY_MEMBER.has(member)) {
-					const ref = (member as AnyNode).name as Node | undefined;
-					if (ref && this.isInstance(ref, depth)) props.add(ref.text);
+					const ref = (member as AnyNode).name as Node;
+					if (this.isInstance(ref, depth)) props.add(ref.text);
 				}
 			}
 		}
@@ -153,11 +147,10 @@ function hasCallAncestor(node: Node): boolean {
 
 /** The expression an identifier stands for: a reference's expression, or the member of a property name. */
 function identifierExpression(identifier: Node): Node | undefined {
-	if (identifier.kind === 'JS_REFERENCE_IDENTIFIER') {
-		return IDENT_EXPR.has(identifier.parent) ? exprOf(identifier) : undefined;
-	}
-	const parent = identifier.parent;
-	return parent && STATIC_MEMBER.has(parent) ? parent : undefined;
+	// a visited `JS_NAME` is always a static member's property
+	if (identifier.kind === 'JS_NAME') return identifier.parent;
+	// a reference outside an expression: `{ wrapper }`, `export { wrapper }`
+	return IDENT_EXPR.has(identifier.parent) ? identifier.parent : undefined;
 }
 
 export default defineTestingLibraryRule({
@@ -275,8 +268,8 @@ export default defineTestingLibraryRule({
 			if (isEventMethod(identifier)) {
 				if (name === USER_EVENT_SETUP_FUNCTION_NAME || !hasCallAncestor(identifier)) return;
 				const closest = closestCallExpression(identifier);
-				if (!closest || !esParent(closest)) return;
-				const reportNode = callee(closest) ?? closest;
+				if (!closest) return;
+				const reportNode = callee(closest)!;
 				const references = promiseVariableReferences(model, closest);
 
 				if (references.length === 0) {
@@ -313,7 +306,7 @@ export default defineTestingLibraryRule({
 			const closest = closestCallExpression(identifier);
 			if (!closest || isPromiseHandled(identifier)) return;
 			report({
-				node: callee(closest) ?? closest,
+				node: callee(closest)!,
 				messageId: 'awaitAsyncEventWrapper',
 				data: { name },
 				fix: (fixer) => {

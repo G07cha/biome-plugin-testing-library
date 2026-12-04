@@ -5,7 +5,6 @@ import {
 	FUNCTION_DECL,
 	FUNCTION_EXPR,
 	LITERAL_MEMBER_NAME,
-	OBJECT_BINDING_PATTERN,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
 	VARIABLE_DECLARATOR,
@@ -36,9 +35,7 @@ import type { Detector } from './detector';
 export function declaredFunction(detector: Detector, ident: Node | undefined): Node | undefined {
 	const binding = bindingOf(detector.file.model, ident);
 	if (!binding) return undefined;
-	const decl = binding.syntax();
-	const parent = decl.parent;
-	if (!parent) return undefined;
+	const parent = binding.syntax().parent;
 	if (FUNCTION_DECL.has(parent)) return parent;
 	if (VARIABLE_DECLARATOR.has(parent)) {
 		const init = unwrapParens((parent as AnyNode).initializer?.expression as Node | undefined);
@@ -94,26 +91,23 @@ export function renderResultPath(detector: Detector, ident: Node | undefined): s
 	const binding = bindingOf(detector.file.model, ident);
 	if (!binding) return undefined;
 	const path: string[] = [];
-	let node: Node | undefined = binding.syntax();
-	while (node) {
-		const parent: Node | undefined = node.parent;
-		if (!parent) return undefined;
+	// bindings and patterns always have a parent: the climb ends on the declarator or another parent
+	let node: Node = binding.syntax();
+	for (;;) {
+		const parent: Node = node.parent!;
 		if (VARIABLE_DECLARATOR.has(parent)) {
 			return isRenderResultDeclarator(detector, parent) ? path.reverse() : undefined;
 		}
 		if (OBJECT_BINDING_SHORTHAND.has(parent)) {
 			path.push(node.text);
 		} else if (OBJECT_BINDING_PROPERTY.has(parent)) {
-			const key = (parent as AnyNode).member as Node | undefined;
-			if (!key || !LITERAL_MEMBER_NAME.has(key)) return undefined;
+			const key = (parent as AnyNode).member as Node;
+			if (!LITERAL_MEMBER_NAME.has(key)) return undefined;
 			path.push(identName(key));
 		} else {
 			return undefined;
 		}
 		// property → property list → object pattern
-		const pattern: Node | undefined = parent.parent?.parent;
-		if (!pattern || !OBJECT_BINDING_PATTERN.has(pattern)) return undefined;
-		node = pattern;
+		node = parent.parent!.parent!;
 	}
-	return undefined;
 }

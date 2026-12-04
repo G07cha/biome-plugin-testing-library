@@ -6,6 +6,7 @@ import {
 	closestCallExpression,
 	closestFunction,
 	isPromiseHandled,
+	isWriteReference,
 	promiseVariableReferences,
 	WrapperResolver,
 } from '../testing-library/promises';
@@ -47,7 +48,7 @@ export default defineTestingLibraryRule({
 
 			if (detector.isAsyncQuery(identifier)) {
 				const closest = closestCallExpression(identifier);
-				if (!closest || !esParent(closest)) return;
+				if (!closest) return;
 				const references = promiseVariableReferences(model, closest);
 
 				// direct usage: `const element = await findByRole('button')`
@@ -75,6 +76,8 @@ export default defineTestingLibraryRule({
 					messageId: 'awaitAsyncQuery',
 					data: { name },
 					fix: (fixer) => {
+						// a write (`promise = …`) can't be prefixed with `await`
+						if (references.some(isWriteReference)) return false;
 						for (const reference of references) fixer.insertTextBefore(reference, 'await ');
 						return fixer;
 					},

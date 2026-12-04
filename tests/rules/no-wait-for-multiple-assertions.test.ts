@@ -78,3 +78,22 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: wait-for', {
+	valid: [],
+	invalid: [
+		{
+			name: 'awaited waitFor in a declaration: the statement goes right after the call (upstream)',
+			code: 'async () => {\n  const r = await waitFor(() => {\n    expect(a).toBe(1);\n    expect(a).toBe(2);\n  });\n};',
+			errors: [error(4, 5, 4, 23)],
+			output:
+				'async () => {\n  const r = await waitFor(() => {\n    expect(a).toBe(1);\n  });\n  expect(a).toBe(2);\n};',
+		},
+		{
+			name: 'waitFor outside any statement (export default) is not indented',
+			code: 'export default waitFor(() => {\n  expect(a).toBe(1);\n  expect(a).toBe(2);\n});',
+			errors: [error(3, 3, 3, 21)],
+			output: 'export default waitFor(() => {\n  expect(a).toBe(1);\n});\nexpect(a).toBe(2);',
+		},
+	],
+});

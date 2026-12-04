@@ -103,3 +103,32 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: render', {
+	valid: [
+		{
+			name: 'declarator without initializer',
+			code: `${IMPORT}let wrapper;`,
+		},
+		{
+			name: 'callee bound to something other than a function',
+			code: `${IMPORT}const setup = makeSetup();\nconst wrapper = setup();`,
+		},
+	],
+	invalid: [
+		{
+			name: 'render wrapper declared as a function expression',
+			code: `${IMPORT}const setup = function () {\n  return render(<App />);\n};\nconst wrapper = setup();`,
+			errors: [
+				{
+					messageId: 'renderResultNamingConvention',
+					data: { renderResultName: 'wrapper' },
+					line: 5,
+					column: 7,
+					endLine: 5,
+					endColumn: 24,
+				},
+			],
+		},
+	],
+});

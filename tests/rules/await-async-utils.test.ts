@@ -76,3 +76,68 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+const WAIT_FOR = "import { waitFor } from '@testing-library/react';\n";
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: promises', {
+	valid: [
+		{
+			name: 'parenthesised optional callee: the ESTree ChainExpression stops the climb to the call (upstream)',
+			code: "import * as tl from '@testing-library/react';\ntest('a', () => { (tl?.waitFor)(() => {}); });",
+		},
+		{
+			name: 'getter returning an async util is not resolved as a callable property',
+			code: `${WAIT_FOR}const o = { get w() { return waitFor(() => {}); } };\ntest('a', () => { o.w(); });`,
+		},
+		{
+			name: 'dynamic object key is not resolved',
+			code: `${WAIT_FOR}const o = { [k]: () => waitFor(() => {}) };\ntest('a', () => { o.w(); });`,
+		},
+		{
+			name: 'property of a function is not resolved',
+			code: `${WAIT_FOR}const w = () => waitFor(() => {});\nfunction f() {}\ntest('a', () => { f.w(); });`,
+		},
+		{
+			name: 'dynamic member call is not resolved',
+			code: `${WAIT_FOR}const o = { w: () => waitFor(() => {}) };\ntest('a', () => { o[k](); });`,
+		},
+		{
+			name: 'uninitialised variable is not a wrapper',
+			code: `${WAIT_FOR}const w = () => waitFor(() => {});\nlet x;\ntest('a', () => { x(); });`,
+		},
+		{
+			name: 'cyclic aliases are not resolved',
+			code: `${WAIT_FOR}const w = () => waitFor(() => {});\nvar a = b;\nvar b = a;\ntest('a', () => { a(); });`,
+		},
+		{
+			name: 'dynamic destructured key is not resolved',
+			code: `${WAIT_FOR}const setup = () => ({ w: () => waitFor(() => {}) });\ntest('a', () => {\n  const { [k]: alias } = setup();\n  alias();\n});`,
+		},
+	],
+	invalid: [
+		{
+			name: 'wrapper reached through an object spread',
+			code: `${WAIT_FOR}const base = { w: () => waitFor(() => {}) };\nconst o = { ...base };\ntest('a', () => { o.w(); });`,
+			errors: [{ messageId: WRAPPER, data: { name: 'w' }, line: 4, column: 21, endLine: 4, endColumn: 22 }],
+			output: `${WAIT_FOR}const base = { w: () => waitFor(() => {}) };\nconst o = { ...base };\ntest('a', async () => { await o.w(); });`,
+		},
+		{
+			name: 'spreads without the key are skipped',
+			code: `${WAIT_FOR}const o = { w: () => waitFor(() => {}), ...other, ...{} };\ntest('a', () => { o.w(); });`,
+			errors: [{ messageId: WRAPPER, data: { name: 'w' }, line: 3, column: 21, endLine: 3, endColumn: 22 }],
+			output: `${WAIT_FOR}const o = { w: () => waitFor(() => {}), ...other, ...{} };\ntest('a', async () => { await o.w(); });`,
+		},
+		{
+			name: 'getter cannot be made async: no fix',
+			code: `${WAIT_FOR}class A {\n  get x() {\n    waitFor(() => {});\n    return 1;\n  }\n}`,
+			errors: [{ messageId: UTIL, data: { name: 'waitFor' }, line: 4, column: 5, endLine: 4, endColumn: 12 }],
+			output: null,
+		},
+		{
+			name: 'promise variable reassigned before being handled',
+			code: `${WAIT_FOR}test('a', async () => {\n  let p = waitFor(() => {});\n  p = null;\n});`,
+			errors: [{ messageId: UTIL, data: { name: 'waitFor' }, line: 3, column: 11, endLine: 3, endColumn: 18 }],
+			output: null,
+		},
+	],
+});

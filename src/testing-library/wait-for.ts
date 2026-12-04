@@ -1,4 +1,4 @@
-import { ARROW, AWAIT, CALL, EXPRESSION_STATEMENT, FUNCTION_EXPR } from '../cst/kinds';
+import { AWAIT, CALL, EXPRESSION_STATEMENT } from '../cst/kinds';
 import {
 	type Element,
 	esParent,
@@ -16,10 +16,10 @@ import type { Detector } from './detector';
 /**
  * Upstream selectors `CallExpression > ArrowFunctionExpression` /
  * `CallExpression > FunctionExpression` + `isAsyncUtil(getPropertyIdentifierNode(call), ['waitFor'])`.
- * Returns the call when `fn` is a direct child of a call whose chain root is `waitFor`.
+ * Returns the call when `fn` (an arrow or function expression) is a direct child
+ * of a call whose chain root is `waitFor`.
  */
 export function waitForCallOf(detector: Detector, fn: Node): Node | undefined {
-	if (!ARROW.has(fn) && !FUNCTION_EXPR.has(fn)) return undefined;
 	const call = esParent(fn);
 	if (!call || !CALL.has(call)) return undefined;
 	const id = propertyIdentifier(call);
@@ -35,16 +35,16 @@ export function awaitedTarget(call: Node): Node {
 
 /** The comments in front of `el` (its first token's leading comments). */
 export function leadingCommentTexts(el: Element): string[] {
-	const tok = firstToken(el);
-	return tok ? tok.leadingComments().map((c) => c.text) : [];
+	// `el` is a statement: it has tokens
+	return firstToken(el)!
+		.leadingComments()
+		.map((c) => c.text);
 }
 
 /** The trailing trivia text after `el` on its last line (e.g. ` // comment`), trimmed at the end. */
 export function trailingCommentText(el: Element): string {
-	const tok = lastToken(el);
-	if (!tok) return '';
 	let s = '';
-	for (const p of tok.trailingTrivia()) s += p.text;
+	for (const p of lastToken(el)!.trailingTrivia()) s += p.text;
 	return s.trimEnd();
 }
 

@@ -13,7 +13,6 @@ import {
 	LITERAL_MEMBER_NAME,
 	LOGICAL,
 	MEMBER,
-	OBJECT_BINDING_PATTERN,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
 	OBJECT_EXPR,
@@ -124,18 +123,17 @@ const MATCHERS_HANDLING_PROMISE = [
 /** Whether `node` continues a member/call chain through its raw (unparenthesised) parent. */
 function continuesChain(node: Node): boolean {
 	const parent = node.parent;
-	if (!parent) return false;
 	if (STATIC_MEMBER.has(parent) || CALL.has(parent)) return true; // the object/callee slot
 	if (COMPUTED_MEMBER.has(parent)) {
-		const object = (parent as AnyNode).object as Node | undefined;
-		return !!object && object.kind === node.kind && object.text === node.text;
+		const object = (parent as AnyNode).object as Node;
+		return object.kind === node.kind && object.text === node.text;
 	}
 	return false;
 }
 
-function hasOptionalLink(node: Node | undefined): boolean {
-	let current = node;
-	while (current) {
+function hasOptionalLink(node: Node): boolean {
+	// every member has an object and every call a callee: the walk ends on the chain's root
+	for (let current = node; ; current = (current as AnyNode).object ?? (current as AnyNode).callee) {
 		if (STATIC_MEMBER.has(current)) {
 			if ((current as AnyNode).operatorToken === '?.') return true;
 		} else if (COMPUTED_MEMBER.has(current) || CALL.has(current)) {
@@ -143,9 +141,7 @@ function hasOptionalLink(node: Node | undefined): boolean {
 		} else {
 			return false;
 		}
-		current = (current as AnyNode).object ?? (current as AnyNode).callee;
 	}
-	return false;
 }
 
 /** Whether ESTree wraps `node` in a `ChainExpression` (outermost element of an optional chain). */
@@ -163,19 +159,20 @@ export function isChainTop(node: Node): boolean {
  */
 export function closestCallExpression(node: Node): Node | undefined {
 	let current: Node = node;
-	for (let depth = 0; depth < 200; depth++) {
+	for (;;) {
 		if (CALL.has(current)) return current;
 		if (isChainTop(current)) return undefined; // ESTree parent is a ChainExpression
 		const parent = esParent(current);
-		if (!parent || !VALID_LEFT_HAND_SIDE.has(parent)) return undefined;
+		if (!VALID_LEFT_HAND_SIDE.has(parent)) return undefined;
 		current = parent;
 	}
-	return undefined;
 }
 
-/** Upstream `findClosestFunctionExpressionNode`: the closest enclosing function (incl. methods). */
+/**
+ * Upstream `findClosestFunctionExpressionNode` for the identifiers and calls the
+ * rules pass (never a function themselves): the closest enclosing function (incl. methods).
+ */
 export function closestFunction(node: Node): Node | undefined {
-	if (FUNCTION_LIKE.has(node)) return node;
 	return node.ancestors().find((a) => FUNCTION_LIKE.has(a));
 }
 
@@ -204,9 +201,8 @@ function isInSlot(parent: Node, field: string, other: string, child: Node): bool
  */
 export function rootExpression(expression: Node): Node {
 	let current = expression;
-	for (let depth = 0; depth < 200; depth++) {
+	for (;;) {
 		const parent = esParent(current);
-		if (!parent) return current;
 		if (CONDITIONAL.has(parent)) {
 			current = parent;
 			continue;
@@ -232,13 +228,11 @@ export function rootExpression(expression: Node): Node {
 		}
 		return current;
 	}
-	return current;
 }
 
 /** Name of a member's property when it is an ESTree Identifier (`a.b`, `a[b]`). */
 function memberIdentifierName(member: Node): string | undefined {
-	const property = memberProperty(member);
-	if (!property) return undefined;
+	const property = memberProperty(member)!;
 	if (STATIC_MEMBER.has(member)) return property.kind === 'JS_NAME' ? property.text : undefined;
 	const id = asIdentifier(property);
 	return id ? identName(id) : undefined;
@@ -279,7 +273,7 @@ function hasClosestExpectHandlesPromise(node: Node): boolean {
 
 function isPromiseStatic(call: Node, name: string): boolean {
 	const c = callee(call);
-	if (!c || !MEMBER.has(c)) return false;
+	if (!MEMBER.has(c)) return false;
 	return isIdentifier(memberObject(c), 'Promise') && memberIdentifierName(c) === name;
 }
 
@@ -315,8 +309,7 @@ export function isPromiseHandled(identifier: Node): boolean {
 	const call = closestCallExpression(identifier);
 	const suspicious = call ? [identifier, rootExpression(call)] : [identifier];
 	return suspicious.some((node) => {
-		const parent = esParent(node);
-		if (!parent) return false;
+		const parent = esParent(node)!;
 		if (isAwaitLike(parent)) return true;
 		if (ARROW.has(parent) || RETURN_STMT.has(parent)) return true;
 		if (hasClosestExpectHandlesPromise(parent)) return true;
@@ -334,8 +327,7 @@ export function promiseVariableReferences(model: SemanticModel, call: Node): Nod
 	if (isChainTop(call)) return [];
 	const declarator = esParent(call);
 	if (!declarator || !VARIABLE_DECLARATOR.has(declarator)) return [];
-	const id = (declarator as AnyNode).id as Node | undefined;
-	if (!id) return [];
+	const id = (declarator as AnyNode).id as Node;
 	const first = BINDING_IDENT.has(id) ? id : id.descendants(BINDING_IDENT)[0];
 	const binding = bindingOf(model, first);
 	if (!binding) return [];
@@ -349,6 +341,11 @@ export function promiseVariableReferences(model: SemanticModel, call: Node): Nod
 // Fixes
 // ---------------------------------------------------------------------------
 
+/** Whether a reference from {@link promiseVariableReferences} is a write (`promise = …`), which can't be awaited. */
+export function isWriteReference(reference: Node): boolean {
+	return reference.kind === 'JS_IDENTIFIER_ASSIGNMENT';
+}
+
 /**
  * Upstream `getReferenceNode`: the outermost member/call expression reached
  * from `identifier` through member objects/properties and callees/arguments,
@@ -356,13 +353,12 @@ export function promiseVariableReferences(model: SemanticModel, call: Node): Nod
  */
 export function referenceNodeOf(identifier: Node): Node {
 	let current = exprOf(identifier);
-	for (let depth = 0; depth < 200; depth++) {
+	for (;;) {
 		if (isChainTop(current)) return current;
 		const parent = esParent(current);
-		if (!parent || !(MEMBER.has(parent) || CALL.has(parent))) return current;
+		if (!MEMBER.has(parent) && !CALL.has(parent)) return current;
 		current = parent;
 	}
-	return current;
 }
 
 /**
@@ -376,11 +372,7 @@ export function addAsyncToFunction(fixer: Fixer, fn: Node | undefined): boolean 
 		return true;
 	}
 	if (METHOD_MEMBER.has(fn)) {
-		const star = fn.token('starToken');
-		const name = (fn as AnyNode).name as Node | undefined;
-		const target = star ?? name;
-		if (!target) return false;
-		fixer.insertTextBefore(target, 'async ');
+		fixer.insertTextBefore(fn.token('starToken') ?? ((fn as AnyNode).name as Node), 'async ');
 		return true;
 	}
 	return false;
@@ -404,7 +396,6 @@ function resolveBindingValue(model: SemanticModel, ident: Node, depth: number): 
 	if (!binding) return undefined;
 	const decl = binding.syntax() as Node;
 	const parent = decl.parent;
-	if (!parent) return undefined;
 	// function declaration (or a named function expression's own name)
 	if (FUNCTION_DECL.has(parent) || FUNCTION_EXPR.has(parent)) return parent;
 	if (VARIABLE_DECLARATOR.has(parent)) {
@@ -412,10 +403,10 @@ function resolveBindingValue(model: SemanticModel, ident: Node, depth: number): 
 	}
 	// destructuring: collect the property path up to the declarator
 	const path: (string | null)[] = [];
+	// (bindings and patterns always have a parent: the climb ends on the declarator or another parent)
 	let node: Node = decl;
-	for (let i = 0; i < MAX_DEPTH; i++) {
-		const p: Node | undefined = node.parent;
-		if (!p) return undefined;
+	for (;;) {
+		const p: Node = node.parent!;
 		if (VARIABLE_DECLARATOR.has(p)) {
 			let value = resolveValue(model, (p as AnyNode).initializer?.expression, depth + 1);
 			for (const key of path.reverse()) {
@@ -435,17 +426,14 @@ function resolveBindingValue(model: SemanticModel, ident: Node, depth: number): 
 		} else {
 			return undefined;
 		}
-		const pattern: Node | undefined = p.parent?.parent;
-		if (!pattern || !OBJECT_BINDING_PATTERN.has(pattern)) return undefined;
-		node = pattern;
+		// property → property list → object pattern
+		node = p.parent!.parent!;
 	}
-	return undefined;
 }
 
 /** Name of an object member's key when it's static. */
 function objectMemberName(member: Node): string | undefined {
-	const name = (member as AnyNode).name as Node | undefined;
-	if (!name) return undefined;
+	const name = (member as AnyNode).name as Node;
 	if (LITERAL_MEMBER_NAME.has(name)) return identName(name);
 	if (name.kind === 'JS_REFERENCE_IDENTIFIER') return name.text;
 	return undefined;
@@ -453,7 +441,8 @@ function objectMemberName(member: Node): string | undefined {
 
 /** The value of property `key` of the object expression `object` (last definition wins). */
 function resolveProperty(model: SemanticModel, object: Node, key: string, depth: number): Node | undefined {
-	if (depth > MAX_DEPTH || !OBJECT_EXPR.has(object)) return undefined;
+	// no depth check: every recursion goes through `resolveValue`, which has one
+	if (!OBJECT_EXPR.has(object)) return undefined;
 	const members = [...((object as AnyNode).members as readonly Node[])].reverse();
 	for (const member of members) {
 		if (SPREAD.has(member)) {
@@ -464,10 +453,7 @@ function resolveProperty(model: SemanticModel, object: Node, key: string, depth:
 		}
 		if (objectMemberName(member) !== key) continue;
 		if (PROPERTY_MEMBER.has(member)) return resolveValue(model, (member as AnyNode).value, depth + 1);
-		if (SHORTHAND_PROPERTY_MEMBER.has(member)) {
-			const ref = (member as AnyNode).name as Node | undefined;
-			return ref ? resolveBindingValue(model, ref, depth + 1) : undefined;
-		}
+		if (SHORTHAND_PROPERTY_MEMBER.has(member)) return resolveBindingValue(model, (member as AnyNode).name, depth + 1);
 		if (METHOD_MEMBER.has(member)) return member;
 		return undefined;
 	}
@@ -484,10 +470,7 @@ export function resolveValue(model: SemanticModel, expression: Node | undefined,
 	const node = unwrapExpression(expression);
 	if (!node) return undefined;
 	if (FUNCTION_LIKE.has(node) || OBJECT_EXPR.has(node)) return node;
-	if (IDENT_EXPR.has(node)) {
-		const ref = (node as AnyNode).name as Node | undefined;
-		return ref ? resolveBindingValue(model, ref, depth + 1) : undefined;
-	}
+	if (IDENT_EXPR.has(node)) return resolveBindingValue(model, (node as AnyNode).name, depth + 1);
 	if (MEMBER.has(node)) {
 		const key = memberPropertyName(node);
 		if (key === undefined) return undefined;
