@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
@@ -78,7 +78,7 @@ export type CoverageHits = Record<
 	{ s: Record<string, number>; f: Record<string, number>; b: Record<string, number[]> }
 >;
 
-function addHits(into: CoverageHits, from: CoverageHits): void {
+export function addHits(into: CoverageHits, from: CoverageHits): void {
 	for (const [file, fc] of Object.entries(from)) {
 		into[file] ??= { s: {}, f: {}, b: {} };
 		const t = into[file];
@@ -126,8 +126,8 @@ export async function buildBundle(outDir: string, options: { coverage?: boolean 
 function coverageFlushRule(bundle: string, rule: string): string {
 	return `
 import { defineRule as __d, ast as __a, nodeKinds as __k, registerDiagnostic as __r } from '@biomejs/runtime/plugin';
-import { RULES as __RULES } from ${JSON.stringify(bundle)};
-const __kinds = __RULES.find((r) => r.name === ${JSON.stringify(rule)}).visit;
+import { findRule as __find } from ${JSON.stringify(bundle)};
+const __kinds = __find(${JSON.stringify(rule)}).visit;
 const __set = __k(...__kinds.filter((k) => k !== 'JS_MODULE' && k !== 'JS_SCRIPT'));
 let __total = 0, __seen = 0, __root;
 export const zzCoverageFlush = __d({ query: __a('JS_MODULE', 'JS_SCRIPT', ...__kinds), run(node) {
@@ -298,7 +298,10 @@ function compareErrors(expected: ExpectedError[], actual: ActualDiagnostic[]): s
 }
 
 /** Runs lint + fix passes for a batch of cases of one rule. */
-export async function runCases(cases: HarnessCase[], opts: RunOptions): Promise<CaseResult[]> {
+export async function runCases(cases: HarnessCase[], options: RunOptions): Promise<CaseResult[]> {
+	// Suite-wide coverage (TL_COVERAGE_DIR, set by global-setup): hits go to one file per run.
+	const suiteCoverageDir = options.coverage ? undefined : process.env.TL_COVERAGE_DIR;
+	const opts: RunOptions = suiteCoverageDir ? { ...options, coverage: {} } : options;
 	const root = join(tmpdir(), 'tl-harness');
 	mkdirSync(root, { recursive: true });
 	const dir = mkdtempSync(join(root, `${opts.rule}-`));
@@ -395,6 +398,10 @@ export async function runCases(cases: HarnessCase[], opts: RunOptions): Promise<
 				r.fix = { ok, byteExact: actual === expected, actual, expected, actualFormatted, expectedFormatted };
 				if (!ok) r.status = 'fail';
 			}
+		}
+		if (suiteCoverageDir && opts.coverage) {
+			mkdirSync(suiteCoverageDir, { recursive: true });
+			writeFileSync(join(suiteCoverageDir, `${basename(dir)}.json`), JSON.stringify(opts.coverage));
 		}
 		return results;
 	} finally {
