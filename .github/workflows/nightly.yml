@@ -12,9 +12,9 @@ jobs:
       matrix:
         biome: [latest, nightly]
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
@@ -27,7 +27,7 @@ jobs:
           mkdir -p /tmp/latest && cp node_modules/@biomejs/runtime/*.d.ts /tmp/latest/
           git diff --no-index /tmp/pinned /tmp/latest > typings.diff || true
           wc -l typings.diff
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: typings-diff-${{ matrix.biome }}
           path: typings.diff
@@ -36,7 +36,7 @@ jobs:
       - run: pnpm test
       - name: Open an issue on failure
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.create({
@@ -50,14 +50,14 @@ jobs:
   real-world:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: testing-library/eslint-plugin-testing-library
           ref: 6f5c603a1799faece496a8ba85806894144c18b8 # baseline (tools/extract-upstream/docs/UPSTREAM_COMMIT)
           path: upstream
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
@@ -69,7 +69,7 @@ jobs:
         run: node tools/real-world/run.ts --repos=200
         env:
           UPSTREAM_DIR: ${{ github.workspace }}/upstream
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: real-world-report
