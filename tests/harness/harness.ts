@@ -1,6 +1,6 @@
 // BiomeRuleTester harness (§7.3): replays rule cases through the real Biome CLI.
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -447,9 +447,11 @@ export interface Deviation {
 }
 
 export function loadDeviations(rule?: string): Deviation[] {
-	const file = join(REPO, 'tests/fixtures/deviations.json');
-	if (!existsSync(file)) return [];
-	const all = JSON.parse(readFileSync(file, 'utf8')) as Deviation[];
+	const dir = join(REPO, 'tests/fixtures/deviations');
+	if (!existsSync(dir)) return [];
+	const all = readdirSync(dir)
+		.filter((f) => f.endsWith('.json'))
+		.flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as Deviation[]);
 	return rule ? all.filter((d) => d.rule === rule) : all;
 }
 

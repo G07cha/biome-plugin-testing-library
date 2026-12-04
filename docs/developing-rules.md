@@ -130,7 +130,7 @@ Carry comments over explicitly (`leadingTriviaText`, `token.leadingComments()`).
 ## Deviations
 
 Only when the native behaviour is deliberately different (§7.4): add an entry to
-`tests/fixtures/deviations.json`:
+`tests/fixtures/deviations/<rule>.json` (a JSON array, one file per rule):
 
 ```json
 {
