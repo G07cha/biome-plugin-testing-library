@@ -1,0 +1,6074 @@
+{
+ "rule": "no-await-sync-queries",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-await-sync-queries/valid/0",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/1",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/2",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/3",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/4",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/5",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/6",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/7",
+   "kind": "valid",
+   "code": "() => {\n        const element = getByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/8",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/9",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/10",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/11",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/12",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/13",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/14",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/15",
+   "kind": "valid",
+   "code": "() => {\n        const element = getAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/16",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/17",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/18",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/19",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/20",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/21",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/22",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/23",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/24",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/25",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/26",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/27",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/28",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/29",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/30",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/31",
+   "kind": "valid",
+   "code": "() => {\n        const element = queryAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/32",
+   "kind": "valid",
+   "code": "() => {\n      const element = getByIcon('search')\n    }\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/33",
+   "kind": "valid",
+   "code": "() => {\n      const element = queryByIcon('search')\n    }\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/34",
+   "kind": "valid",
+   "code": "() => {\n      const element = getAllByIcon('search')\n    }\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/35",
+   "kind": "valid",
+   "code": "() => {\n      const element = queryAllByIcon('search')\n    }\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/36",
+   "kind": "valid",
+   "code": "async () => {\n      await waitFor(() => {\n        getByText('search');\n      });\n    }\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/37",
+   "kind": "valid",
+   "code": "\n      test('A valid example test', async () => {\n        const element = await getByIcon('search')\n      })\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "queryByIcon",
+     "ByComplexText"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/38",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/39",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/40",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/41",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/42",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/43",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/44",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/45",
+   "kind": "valid",
+   "code": "() => {\n        expect(getByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/46",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/47",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/48",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/49",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/50",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/51",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/52",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/53",
+   "kind": "valid",
+   "code": "() => {\n        expect(getAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/54",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/55",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/56",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/57",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/58",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/59",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/60",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/61",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/62",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/63",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/64",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/65",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/66",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/67",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/68",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/69",
+   "kind": "valid",
+   "code": "() => {\n        expect(queryAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/70",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/71",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/72",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/73",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/74",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/75",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/76",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/77",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/78",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/79",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/80",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/81",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/82",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/83",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/84",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/85",
+   "kind": "valid",
+   "code": "async () => {\n        const element = await findAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/86",
+   "kind": "valid",
+   "code": "() => {\n        findByLabelText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/87",
+   "kind": "valid",
+   "code": "() => {\n        findByPlaceholderText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/88",
+   "kind": "valid",
+   "code": "() => {\n        findByText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/89",
+   "kind": "valid",
+   "code": "() => {\n        findByAltText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/90",
+   "kind": "valid",
+   "code": "() => {\n        findByTitle('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/91",
+   "kind": "valid",
+   "code": "() => {\n        findByDisplayValue('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/92",
+   "kind": "valid",
+   "code": "() => {\n        findByRole('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/93",
+   "kind": "valid",
+   "code": "() => {\n        findByTestId('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/94",
+   "kind": "valid",
+   "code": "() => {\n        findAllByLabelText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/95",
+   "kind": "valid",
+   "code": "() => {\n        findAllByPlaceholderText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/96",
+   "kind": "valid",
+   "code": "() => {\n        findAllByText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/97",
+   "kind": "valid",
+   "code": "() => {\n        findAllByAltText('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/98",
+   "kind": "valid",
+   "code": "() => {\n        findAllByTitle('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/99",
+   "kind": "valid",
+   "code": "() => {\n        findAllByDisplayValue('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/100",
+   "kind": "valid",
+   "code": "() => {\n        findAllByRole('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/101",
+   "kind": "valid",
+   "code": "() => {\n        findAllByTestId('foo').then(() => {});\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/102",
+   "kind": "valid",
+   "code": "\n      import { screen } from 'somewhere-else'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/103",
+   "kind": "valid",
+   "code": "\n    // sync query within call expression but not part of the callee\n    const chooseElementFromSomewhere = async (text, getAllByLabelText) => {\n      const someElement = getAllByLabelText(text)[0].parentElement;\n      // ...\n      await someOtherAsyncFunction();\n    };\n\n    await chooseElementFromSomewhere('someTextToUseInAQuery', getAllByLabelText);\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/104",
+   "kind": "valid",
+   "code": "// edge case for coverage:\n     // valid use case without call expression\n     // so there is no innermost function scope found\n     await test('edge case for no innermost function scope', () => {\n      const foo = getAllByLabelText\n    })\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/105",
+   "kind": "valid",
+   "code": "// edge case for coverage: CallExpression without deepest Identifier\n     await someList[0]();\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/valid/106",
+   "kind": "valid",
+   "code": "// element is removed\n    test('movie title no longer present in DOM', async () => {\n      await waitForElementToBeRemoved(() => queryByText('the mummy'))\n    })\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/0",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/1",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/2",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/3",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/4",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/5",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/6",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/7",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/8",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/9",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/10",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/11",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 46,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/12",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/13",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/14",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/15",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await getAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  getAllByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/16",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/17",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/18",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/19",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/20",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/21",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/22",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/23",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/24",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/25",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 56,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/26",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/27",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/28",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 46,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/29",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/30",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/31",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await queryAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 31
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  queryAllByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/32",
+   "kind": "invalid",
+   "code": "\n      async () => {\n        const element = await getByIcon('search')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 31
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  getByIcon('search')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByIcon` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  getByIcon('search')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/33",
+   "kind": "invalid",
+   "code": "\n      async () => {\n        const element = await queryByIcon('search')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 31
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  queryByIcon('search')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByIcon` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  queryByIcon('search')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/34",
+   "kind": "invalid",
+   "code": "\n      async () => {\n        const element = await screen.getAllByIcon('search')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 38
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  screen.getAllByIcon('search')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByIcon` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 38,
+      "endLine": 3,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  screen.getAllByIcon('search')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/35",
+   "kind": "invalid",
+   "code": "\n      async () => {\n        const element = await screen.queryAllByIcon('search')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 38
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  screen.queryAllByIcon('search')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByIcon` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 38,
+      "endLine": 3,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      async () => {\n        const element =  screen.queryAllByIcon('search')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/36",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 36,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/37",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/38",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/39",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 34,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/40",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 32,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/41",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 39,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/42",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/43",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 33,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/44",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 39,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/45",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/46",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 34,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/47",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 37,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/48",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 35,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/49",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/50",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 34,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/51",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await getAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 36,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( getAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/52",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 38,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/53",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/54",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 33,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/55",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 36,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/56",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 34,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/57",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/58",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 33,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/59",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 35,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/60",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/61",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/62",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 36,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/63",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 39,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/64",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 37,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/65",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/66",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 36,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/67",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await queryAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 22
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 38,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( queryAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/68",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/69",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 58,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/70",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/71",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/72",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/73",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 55,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/74",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/75",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/76",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 55,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/77",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 61,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/78",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/79",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/80",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/81",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 58,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/82",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/83",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.getAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.getAllByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/84",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/85",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 60,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/86",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/87",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/88",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 50,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/89",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 57,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/90",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/91",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/92",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByLabelText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByLabelText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 57,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByLabelText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/93",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByPlaceholderText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByPlaceholderText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 63,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByPlaceholderText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/94",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/95",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByAltText('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByAltText('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 55,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByAltText('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/96",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByTitle('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByTitle('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByTitle('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/97",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByDisplayValue('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByDisplayValue('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 60,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByDisplayValue('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/98",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByRole('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByRole('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByRole('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/99",
+   "kind": "invalid",
+   "code": "async () => {\n        const element = await screen.queryAllByTestId('foo')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 38
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByTestId('foo')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 38,
+      "endLine": 2,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        const element =  screen.queryAllByTestId('foo')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/100",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/101",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/102",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 38,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/103",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/104",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 39,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/105",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 46,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/106",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 38,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/107",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/108",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 46,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/109",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/110",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/111",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/112",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/113",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/114",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/115",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.getAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.getAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/116",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/117",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/118",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/119",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/120",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 41,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/121",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/122",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 40,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/123",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/124",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByLabelText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByLabelText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByLabelText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/125",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByPlaceholderText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByPlaceholderText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/126",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/127",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByAltText('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByAltText` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 46,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByAltText('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/128",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByTitle('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTitle` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByTitle('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/129",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByDisplayValue` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 51,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByDisplayValue('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/130",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByRole('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByRole('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 43,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByRole('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/131",
+   "kind": "invalid",
+   "code": "async () => {\n        expect(await screen.queryAllByTestId('foo')).toBeEnabled()\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 2,
+      "column": 29
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryAllByTestId` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 45,
+      "hasFix": true
+     }
+    ],
+    "output": "async () => {\n        expect( screen.queryAllByTestId('foo')).toBeEnabled()\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/132",
+   "kind": "invalid",
+   "code": "\n      import { screen } from '@testing-library/dom'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/dom'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/dom'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/133",
+   "kind": "invalid",
+   "code": "\n      import { screen } from '@testing-library/angular'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/angular'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/angular'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/134",
+   "kind": "invalid",
+   "code": "\n      import { screen } from '@testing-library/react'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/react'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/react'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/135",
+   "kind": "invalid",
+   "code": "\n      import { screen } from '@testing-library/vue'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/vue'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from '@testing-library/vue'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/136",
+   "kind": "invalid",
+   "code": "\n      import { screen } from '@marko/testing-library'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from '@marko/testing-library'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from '@marko/testing-library'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/137",
+   "kind": "invalid",
+   "code": "\n      import { screen } from 'test-utils'\n      () => {\n        const element = await screen.getByRole('button')\n      }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 4,
+      "column": 38
+     }
+    ],
+    "output": "\n      import { screen } from 'test-utils'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      import { screen } from 'test-utils'\n      () => {\n        const element =  screen.getByRole('button')\n      }\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/138",
+   "kind": "invalid",
+   "code": "\n      test('A valid example test', async () => {\n        const element = await queryByIcon('search')\n      })\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "queryByIcon",
+     "ByComplexText"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 31
+     }
+    ],
+    "output": "\n      test('A valid example test', async () => {\n        const element =  queryByIcon('search')\n      })\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`queryByIcon` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 42,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      test('A valid example test', async () => {\n        const element =  queryByIcon('search')\n      })\n      "
+   }
+  },
+  {
+   "id": "no-await-sync-queries/invalid/139",
+   "kind": "invalid",
+   "code": "\n      test('A valid example test', async () => {\n        const element = await(screen.getByRole('button'))\n      })\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noAwaitSyncQuery",
+      "line": 3,
+      "column": 38
+     }
+    ],
+    "output": "\n      test('A valid example test', async () => {\n        const element = (screen.getByRole('button'))\n      })\n      "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-await-sync-queries",
+      "messageId": "noAwaitSyncQuery",
+      "message": "`getByRole` query is sync so it does not need to be awaited",
+      "fatal": false,
+      "line": 3,
+      "column": 38,
+      "endLine": 3,
+      "endColumn": 47,
+      "hasFix": true
+     }
+    ],
+    "output": "\n      test('A valid example test', async () => {\n        const element = (screen.getByRole('button'))\n      })\n      "
+   }
+  }
+ ]
+}

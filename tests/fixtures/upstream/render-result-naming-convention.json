@@ -1,0 +1,2101 @@
+{
+ "rule": "render-result-naming-convention",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "render-result-naming-convention/valid/0",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          test('should not report straight destructured render result', () => {\n            const { rerender, getByText } = render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/1",
+   "kind": "valid",
+   "code": "\n          import * as RTL from '@testing-library/angular';\n  \n          test('should not report straight destructured render result from wildcard import', () => {\n            const { rerender, getByText } = RTL.render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/2",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          test('should not report straight render result called \"utils\"', async () => {\n            const utils = render(<SomeComponent />);\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/3",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          test('should not report straight render result called \"view\"', async () => {\n            const view = render(<SomeComponent />);\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/4",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report destructured render result from wrapping function', () => {\n            const { rerender, getByText } = setup();\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/5",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"utils\" from wrapping function', async () => {\n            const utils = setup();\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/6",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/angular';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"view\" from wrapping function', async () => {\n            const view = setup();\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/7",
+   "kind": "valid",
+   "code": "\n          import { screen } from '@testing-library/angular';\n          import { customRender } from 'test-utils';\n  \n          test('should not report straight destructured render result from custom render', () => {\n            const { unmount } = customRender(<SomeComponent />);\n            const button = screen.getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/8",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          test('should not report straight destructured render result', () => {\n            const { rerender, getByText } = render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/9",
+   "kind": "valid",
+   "code": "\n          import * as RTL from '@testing-library/react';\n  \n          test('should not report straight destructured render result from wildcard import', () => {\n            const { rerender, getByText } = RTL.render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/10",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          test('should not report straight render result called \"utils\"', async () => {\n            const utils = render(<SomeComponent />);\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/11",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          test('should not report straight render result called \"view\"', async () => {\n            const view = render(<SomeComponent />);\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/12",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report destructured render result from wrapping function', () => {\n            const { rerender, getByText } = setup();\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/13",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"utils\" from wrapping function', async () => {\n            const utils = setup();\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/14",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/react';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"view\" from wrapping function', async () => {\n            const view = setup();\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/15",
+   "kind": "valid",
+   "code": "\n          import { screen } from '@testing-library/react';\n          import { customRender } from 'test-utils';\n  \n          test('should not report straight destructured render result from custom render', () => {\n            const { unmount } = customRender(<SomeComponent />);\n            const button = screen.getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/16",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          test('should not report straight destructured render result', () => {\n            const { rerender, getByText } = render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/17",
+   "kind": "valid",
+   "code": "\n          import * as RTL from '@testing-library/vue';\n  \n          test('should not report straight destructured render result from wildcard import', () => {\n            const { rerender, getByText } = RTL.render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/18",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          test('should not report straight render result called \"utils\"', async () => {\n            const utils = render(<SomeComponent />);\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/19",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          test('should not report straight render result called \"view\"', async () => {\n            const view = render(<SomeComponent />);\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/20",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report destructured render result from wrapping function', () => {\n            const { rerender, getByText } = setup();\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/21",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"utils\" from wrapping function', async () => {\n            const utils = setup();\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/22",
+   "kind": "valid",
+   "code": "\n          import { render } from '@testing-library/vue';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"view\" from wrapping function', async () => {\n            const view = setup();\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/23",
+   "kind": "valid",
+   "code": "\n          import { screen } from '@testing-library/vue';\n          import { customRender } from 'test-utils';\n  \n          test('should not report straight destructured render result from custom render', () => {\n            const { unmount } = customRender(<SomeComponent />);\n            const button = screen.getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/24",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          test('should not report straight destructured render result', () => {\n            const { rerender, getByText } = render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/25",
+   "kind": "valid",
+   "code": "\n          import * as RTL from '@marko/testing-library';\n  \n          test('should not report straight destructured render result from wildcard import', () => {\n            const { rerender, getByText } = RTL.render(<SomeComponent />);\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/26",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          test('should not report straight render result called \"utils\"', async () => {\n            const utils = render(<SomeComponent />);\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/27",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          test('should not report straight render result called \"view\"', async () => {\n            const view = render(<SomeComponent />);\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/28",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report destructured render result from wrapping function', () => {\n            const { rerender, getByText } = setup();\n            const button = getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/29",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"utils\" from wrapping function', async () => {\n            const utils = setup();\n            await utils.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/30",
+   "kind": "valid",
+   "code": "\n          import { render } from '@marko/testing-library';\n  \n          const setup = () => render(<SomeComponent />);\n  \n          test('should not report render result called \"view\" from wrapping function', async () => {\n            const view = setup();\n            await view.findByRole('button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/31",
+   "kind": "valid",
+   "code": "\n          import { screen } from '@marko/testing-library';\n          import { customRender } from 'test-utils';\n  \n          test('should not report straight destructured render result from custom render', () => {\n            const { unmount } = customRender(<SomeComponent />);\n            const button = screen.getByText('some button');\n          });\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/32",
+   "kind": "valid",
+   "code": "\n        import { customRender } from 'test-utils';\n\n        test('should not report render result called \"view\" from custom render', async () => {\n          const view = customRender();\n          await view.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/33",
+   "kind": "valid",
+   "code": "\n        import { customRender } from 'test-utils';\n\n        test('should not report render result called \"utils\" from custom render', async () => {\n          const utils = customRender();\n          await utils.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/34",
+   "kind": "valid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        const setup = () => {\n          // this one must have a valid name\n          const view = render(<SomeComponent />);\n          return view;\n        };\n\n        test('should not report render result called \"view\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/35",
+   "kind": "valid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/angular';\n        import { render } from '@somewhere/else'\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should not report nested render not related to TL', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/36",
+   "kind": "valid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        const setup = () => {\n          // this one must have a valid name\n          const view = render(<SomeComponent />);\n          return view;\n        };\n\n        test('should not report render result called \"view\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/37",
+   "kind": "valid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/react';\n        import { render } from '@somewhere/else'\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should not report nested render not related to TL', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/38",
+   "kind": "valid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        const setup = () => {\n          // this one must have a valid name\n          const view = render(<SomeComponent />);\n          return view;\n        };\n\n        test('should not report render result called \"view\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/39",
+   "kind": "valid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/vue';\n        import { render } from '@somewhere/else'\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should not report nested render not related to TL', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/40",
+   "kind": "valid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        const setup = () => {\n          // this one must have a valid name\n          const view = render(<SomeComponent />);\n          return view;\n        };\n\n        test('should not report render result called \"view\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/41",
+   "kind": "valid",
+   "code": "\n        import { render as testingLibraryRender } from '@marko/testing-library';\n        import { render } from '@somewhere/else'\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should not report nested render not related to TL', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/42",
+   "kind": "valid",
+   "code": "\n        import { customRender as myRender } from 'test-utils';\n        import { customRender } from 'non-related'\n\n        const setup = () => {\n          return customRender(<SomeComponent />);\n        };\n\n        test(\n        'both render and module aggressive reporting disabled - should not report render result called \"wrapper\" from non-related renamed custom render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils",
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/valid/43",
+   "kind": "valid",
+   "code": "\n        import { customRender as myRender } from 'test-utils';\n        import { render } from 'non-related'\n\n        const setup = () => {\n          return render(<SomeComponent />);\n        };\n\n        test(\n        'both render and module aggressive reporting switched off - should not report render result called \"wrapper\"',\n        async () => {\n          const wrapper1 = render();\n          const wrapper2 = myRender();\n          const wrapper3 = setup();\n\n          await wrapper1.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/0",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        test('should report straight render result called \"wrapper\"', async () => {\n          const wrapper = render(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/1",
+   "kind": "invalid",
+   "code": "\n        import * as RTL from '@testing-library/angular';\n\n        test('should report straight render result called \"wrapper\" from wildcard import', () => {\n          const wrapper = RTL.render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/2",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        test('should report straight render result called \"component\"', async () => {\n          const component = render(<SomeComponent />);\n          await component.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "component"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`component` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/3",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        test('should report straight render result called \"notValidName\"', async () => {\n          const notValidName = render(<SomeComponent />);\n          await notValidName.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`notValidName` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 57,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/4",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/angular';\n\n        test('should report renamed render result called \"wrapper\"', async () => {\n          const wrapper = testingLibraryRender(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 66,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/5",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        const setup = () => {\n          // this one must have a valid name\n          const wrapper = render(<SomeComponent />);\n          return wrapper;\n        };\n\n        test('should report render result called \"wrapper\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 6,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 6,
+      "column": 17,
+      "endLine": 6,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/6",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/angular';\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should report nested render from TL package', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 7,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/7",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        test('should report straight render result called \"wrapper\"', async () => {\n          const wrapper = render(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/8",
+   "kind": "invalid",
+   "code": "\n        import * as RTL from '@testing-library/react';\n\n        test('should report straight render result called \"wrapper\" from wildcard import', () => {\n          const wrapper = RTL.render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/9",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        test('should report straight render result called \"component\"', async () => {\n          const component = render(<SomeComponent />);\n          await component.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "component"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`component` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/10",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        test('should report straight render result called \"notValidName\"', async () => {\n          const notValidName = render(<SomeComponent />);\n          await notValidName.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`notValidName` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 57,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/11",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/react';\n\n        test('should report renamed render result called \"wrapper\"', async () => {\n          const wrapper = testingLibraryRender(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 66,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/12",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        const setup = () => {\n          // this one must have a valid name\n          const wrapper = render(<SomeComponent />);\n          return wrapper;\n        };\n\n        test('should report render result called \"wrapper\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 6,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 6,
+      "column": 17,
+      "endLine": 6,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/13",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/react';\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should report nested render from TL package', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 7,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/14",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        test('should report straight render result called \"wrapper\"', async () => {\n          const wrapper = render(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/15",
+   "kind": "invalid",
+   "code": "\n        import * as RTL from '@testing-library/vue';\n\n        test('should report straight render result called \"wrapper\" from wildcard import', () => {\n          const wrapper = RTL.render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/16",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        test('should report straight render result called \"component\"', async () => {\n          const component = render(<SomeComponent />);\n          await component.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "component"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`component` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/17",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        test('should report straight render result called \"notValidName\"', async () => {\n          const notValidName = render(<SomeComponent />);\n          await notValidName.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`notValidName` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 57,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/18",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/vue';\n\n        test('should report renamed render result called \"wrapper\"', async () => {\n          const wrapper = testingLibraryRender(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 66,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/19",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        const setup = () => {\n          // this one must have a valid name\n          const wrapper = render(<SomeComponent />);\n          return wrapper;\n        };\n\n        test('should report render result called \"wrapper\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 6,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 6,
+      "column": 17,
+      "endLine": 6,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/20",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@testing-library/vue';\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should report nested render from TL package', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 7,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/21",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        test('should report straight render result called \"wrapper\"', async () => {\n          const wrapper = render(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/22",
+   "kind": "invalid",
+   "code": "\n        import * as RTL from '@marko/testing-library';\n\n        test('should report straight render result called \"wrapper\" from wildcard import', () => {\n          const wrapper = RTL.render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/23",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        test('should report straight render result called \"component\"', async () => {\n          const component = render(<SomeComponent />);\n          await component.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "component"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`component` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/24",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        test('should report straight render result called \"notValidName\"', async () => {\n          const notValidName = render(<SomeComponent />);\n          await notValidName.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`notValidName` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 57,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/25",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@marko/testing-library';\n\n        test('should report renamed render result called \"wrapper\"', async () => {\n          const wrapper = testingLibraryRender(<SomeComponent />);\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 66,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/26",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        const setup = () => {\n          // this one must have a valid name\n          const wrapper = render(<SomeComponent />);\n          return wrapper;\n        };\n\n        test('should report render result called \"wrapper\" from wrapping function', async () => {\n          // this isn't a render technically so it can be called \"wrapper\"\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 6,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 6,
+      "column": 17,
+      "endLine": 6,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/27",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@marko/testing-library';\n\n        const setup = () => render(<SomeComponent />);\n\n        test('aggressive reporting disabled - should report nested render from TL package', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 7,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/28",
+   "kind": "invalid",
+   "code": "\n        import { render } from 'test-utils';\n\n        function setup() {\n          doSomethingElse();\n          return render(<SomeComponent />)\n        }\n\n        test('aggressive reporting disabled - should report nested render from custom utils module', () => {\n          const wrapper = setup();\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 10,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 10,
+      "column": 17,
+      "endLine": 10,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/29",
+   "kind": "invalid",
+   "code": "\n        import { customRender } from 'test-utils';\n\n        test('should report from custom render function ', () => {\n          const wrapper = customRender(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/30",
+   "kind": "invalid",
+   "code": "\n        import { render } from '@foo/bar';\n\n        test('aggressive reporting - should report from render not related to testing library', () => {\n          const wrapper = render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/31",
+   "kind": "invalid",
+   "code": "\n        import * as RTL from '@foo/bar';\n\n        test('aggressive reporting - should report from wildcard render not imported from testing library', () => {\n          const wrapper = RTL.render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 5,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 5,
+      "column": 17,
+      "endLine": 5,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/32",
+   "kind": "invalid",
+   "code": "\n        function render() {\n          return 'whatever';\n        }\n\n        test('aggressive reporting - should report from custom render not related to testing library', () => {\n          const wrapper = render(<SomeComponent />);\n          const button = wrapper.getByText('some button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 7,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 52,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/33",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/angular';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test('should report render result called \"wrapper\" from renamed render wrapped in a function', async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 9,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 9,
+      "column": 17,
+      "endLine": 9,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/34",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/angular';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test(\n        'aggressive reporting disabled - should report render result called \"wrapper\" from renamed render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 11,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 11,
+      "column": 17,
+      "endLine": 11,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/35",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/react';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test('should report render result called \"wrapper\" from renamed render wrapped in a function', async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 9,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 9,
+      "column": 17,
+      "endLine": 9,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/36",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/react';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test(\n        'aggressive reporting disabled - should report render result called \"wrapper\" from renamed render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 11,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 11,
+      "column": 17,
+      "endLine": 11,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/37",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/vue';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test('should report render result called \"wrapper\" from renamed render wrapped in a function', async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 9,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 9,
+      "column": 17,
+      "endLine": 9,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/38",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@testing-library/vue';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test(\n        'aggressive reporting disabled - should report render result called \"wrapper\" from renamed render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 11,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 11,
+      "column": 17,
+      "endLine": 11,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/39",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@marko/testing-library';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test('should report render result called \"wrapper\" from renamed render wrapped in a function', async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 9,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 9,
+      "column": 17,
+      "endLine": 9,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/40",
+   "kind": "invalid",
+   "code": "\n        import { render as testingLibraryRender } from '@marko/testing-library';\n\n        const setup = () => {\n          return testingLibraryRender(<SomeComponent />);\n        };\n\n        test(\n        'aggressive reporting disabled - should report render result called \"wrapper\" from renamed render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 11,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 11,
+      "column": 17,
+      "endLine": 11,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "render-result-naming-convention/invalid/41",
+   "kind": "invalid",
+   "code": "\n        import { customRender as myRender } from 'test-utils';\n\n        const setup = () => {\n          return myRender(<SomeComponent />);\n        };\n\n        test(\n        'both render and module aggressive reporting disabled - should report render result called \"wrapper\" from renamed custom render wrapped in a function',\n        async () => {\n          const wrapper = setup();\n          await wrapper.findByRole('button');\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils",
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "renderResultNamingConvention",
+      "data": {
+       "renderResultName": "wrapper"
+      },
+      "line": 11,
+      "column": 17
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/render-result-naming-convention",
+      "messageId": "renderResultNamingConvention",
+      "message": "`wrapper` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`",
+      "fatal": false,
+      "line": 11,
+      "column": 17,
+      "endLine": 11,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

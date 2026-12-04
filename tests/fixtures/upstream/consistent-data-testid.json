@@ -1,0 +1,1052 @@
+{
+ "rule": "consistent-data-testid",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "consistent-data-testid/valid/0",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            return (\n              <div data-testid=\"cool\">\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "cool"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/1",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            return (\n              <div className=\"cool\">\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "cool"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/2",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Awesome__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/Awesome.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/3",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Awesome\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/Awesome.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/4",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/5",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "{fileName}"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/6",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"wrong\" custom-attr=\"right-1\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "^right(.*)$",
+     "testIdAttribute": "custom-attr"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/7",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div another-custom-attr=\"right-1\" custom-attr=\"right-2\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "^right(.*)$",
+     "testIdAttribute": [
+      "custom-attr",
+      "another-custom-attr"
+     ]
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/8",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-test-id=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "{fileName}",
+     "testIdAttribute": "data-test-id"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/9",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            const dynamicTestId = 'somethingDynamic';\n            return (\n              <div data-testid={`cool-${dynamicTestId}`}>\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "somethingElse"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/10",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[client-only].js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/11",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[...wildcard].js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/12",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[...wildcard].js",
+   "options": [
+    {
+     "testIdPattern": "^(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/13",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            return (\n              <div data-testid=\"cool\">\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "cool"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/14",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            return (\n              <div className=\"cool\">\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "cool"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/15",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Awesome__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/Awesome.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/16",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Awesome\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/Awesome.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/17",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/18",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "{fileName}"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/19",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"wrong\" custom-attr=\"right-1\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "^right(.*)$",
+     "testIdAttribute": "custom-attr"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/20",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div another-custom-attr=\"right-1\" custom-attr=\"right-2\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "^right(.*)$",
+     "testIdAttribute": [
+      "custom-attr",
+      "another-custom-attr"
+     ]
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/21",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-test-id=\"Parent\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "{fileName}",
+     "testIdAttribute": "data-test-id"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/22",
+   "kind": "valid",
+   "code": "\n          import React from 'react';\n\n          const TestComponent = props => {\n            const dynamicTestId = 'somethingDynamic';\n            return (\n              <div data-testid={`cool-${dynamicTestId}`}>\n                Hello\n              </div>\n            )\n          };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "somethingElse"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/23",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[client-only].js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/24",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[...wildcard].js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/valid/25",
+   "kind": "valid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"__CoolStuff\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/file/path/[...wildcard].js",
+   "options": [
+    {
+     "testIdPattern": "^(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/0",
+   "kind": "invalid",
+   "code": "\n        import React from 'react';\n\n        const TestComponent = props => {\n          return (\n            <div data-testid=\"Awesome__CoolStuff\">\n              Hello\n            </div>\n          )\n        };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "error"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "Awesome__CoolStuff",
+       "regex": "/error/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"Awesome__CoolStuff\" should match `/error/`",
+      "fatal": false,
+      "line": 6,
+      "column": 18,
+      "endLine": 6,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/1",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Nope\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "matchMe"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "Nope",
+       "regex": "/matchMe/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"Nope\" should match `/matchMe/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/2",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent__cool\" my-custom-attr=\"WrongComponent__cool\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$",
+     "testIdAttribute": "my-custom-attr"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "my-custom-attr",
+       "value": "WrongComponent__cool",
+       "regex": "/^Parent(__([A-Z]+[a-z]*?)+)*$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`my-custom-attr` \"WrongComponent__cool\" should match `/^Parent(__([A-Z]+[a-z]*?)+)*$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 49,
+      "endLine": 6,
+      "endColumn": 63,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/3",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div custom-attr=\"wrong\" another-custom-attr=\"wrong\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^right$",
+     "testIdAttribute": [
+      "custom-attr",
+      "another-custom-attr"
+     ]
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "custom-attr",
+       "value": "wrong",
+       "regex": "/^right$/"
+      }
+     },
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "another-custom-attr",
+       "value": "wrong",
+       "regex": "/^right$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`custom-attr` \"wrong\" should match `/^right$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`another-custom-attr` \"wrong\" should match `/^right$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 42,
+      "endLine": 6,
+      "endColumn": 61,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/4",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"WrongComponent__cool\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "WrongComponent__cool",
+       "regex": "/^Parent(__([A-Z]+[a-z]*?)+)*$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"WrongComponent__cool\" should match `/^Parent(__([A-Z]+[a-z]*?)+)*$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/5",
+   "kind": "invalid",
+   "code": " // test for custom message\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"snake_case_value\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
+     "customMessage": "Please use kebab-cased data-testid values."
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestIdCustomMessage",
+      "data": {
+       "attr": "data-testid",
+       "value": "snake_case_value",
+       "regex": "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
+       "message": "Please use kebab-cased data-testid values."
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestIdCustomMessage",
+      "message": "`Please use kebab-cased data-testid values.`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/6",
+   "kind": "invalid",
+   "code": "\n        import React from 'react';\n\n        const TestComponent = props => {\n          return (\n            <div data-testid=\"Awesome__CoolStuff\">\n              Hello\n            </div>\n          )\n        };\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "testIdPattern": "error"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "Awesome__CoolStuff",
+       "regex": "/error/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"Awesome__CoolStuff\" should match `/error/`",
+      "fatal": false,
+      "line": 6,
+      "column": 18,
+      "endLine": 6,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/7",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Nope\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "matchMe"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "Nope",
+       "regex": "/matchMe/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"Nope\" should match `/matchMe/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/8",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"Parent__cool\" my-custom-attr=\"WrongComponent__cool\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$",
+     "testIdAttribute": "my-custom-attr"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "my-custom-attr",
+       "value": "WrongComponent__cool",
+       "regex": "/^Parent(__([A-Z]+[a-z]*?)+)*$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`my-custom-attr` \"WrongComponent__cool\" should match `/^Parent(__([A-Z]+[a-z]*?)+)*$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 49,
+      "endLine": 6,
+      "endColumn": 63,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/9",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div custom-attr=\"wrong\" another-custom-attr=\"wrong\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^right$",
+     "testIdAttribute": [
+      "custom-attr",
+      "another-custom-attr"
+     ]
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "custom-attr",
+       "value": "wrong",
+       "regex": "/^right$/"
+      }
+     },
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "another-custom-attr",
+       "value": "wrong",
+       "regex": "/^right$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`custom-attr` \"wrong\" should match `/^right$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`another-custom-attr` \"wrong\" should match `/^right$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 42,
+      "endLine": 6,
+      "endColumn": 61,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/10",
+   "kind": "invalid",
+   "code": "\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"WrongComponent__cool\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^{fileName}(__([A-Z]+[a-z]*?)+)*$"
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestId",
+      "data": {
+       "attr": "data-testid",
+       "value": "WrongComponent__cool",
+       "regex": "/^Parent(__([A-Z]+[a-z]*?)+)*$/",
+       "message": ""
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestId",
+      "message": "`data-testid` \"WrongComponent__cool\" should match `/^Parent(__([A-Z]+[a-z]*?)+)*$/`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "consistent-data-testid/invalid/11",
+   "kind": "invalid",
+   "code": " // test for custom message\n            import React from 'react';\n\n            const TestComponent = props => {\n              return (\n                <div data-testid=\"snake_case_value\">\n                  Hello\n                </div>\n              )\n            };\n          ",
+   "filename": "/my/cool/__tests__/Parent/index.js",
+   "options": [
+    {
+     "testIdPattern": "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
+     "customMessage": "Please use kebab-cased data-testid values."
+    }
+   ],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "consistentDataTestIdCustomMessage",
+      "data": {
+       "attr": "data-testid",
+       "value": "snake_case_value",
+       "regex": "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
+       "message": "Please use kebab-cased data-testid values."
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/consistent-data-testid",
+      "messageId": "consistentDataTestIdCustomMessage",
+      "message": "`Please use kebab-cased data-testid values.`",
+      "fatal": false,
+      "line": 6,
+      "column": 22,
+      "endLine": 6,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

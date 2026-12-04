@@ -1,0 +1,510 @@
+{
+ "rule": "no-global-regexp-flag-in-query",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-global-regexp-flag-in-query/valid/0",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText(/hello/)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/1",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText(/hello/i)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/2",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText('hello')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/3",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: /hello/})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/4",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: /hello/im})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/5",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: 'hello'})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/6",
+   "kind": "valid",
+   "code": "\n        const utils = render(<Component/>)\n        utils.findByRole('button', {name: /hello/m})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/7",
+   "kind": "valid",
+   "code": "\n      const {queryAllByPlaceholderText} = render(<Component/>)\n      queryAllByPlaceholderText(/hello/i)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/8",
+   "kind": "valid",
+   "code": "\n        import { within } from '@testing-library/dom'\n        within(element).findByRole('button', {name: /hello/i})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/9",
+   "kind": "valid",
+   "code": "\n        import { within } from '@testing-library/dom'\n        within(element).queryByText('Hello')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/10",
+   "kind": "valid",
+   "code": "\n        const text = 'hello';\n        /hello/g.test(text)\n        text.match(/hello/g)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/11",
+   "kind": "valid",
+   "code": "\n        const text = somethingElse()\n        /hello/g.test(text)\n        text.match(/hello/g)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/12",
+   "kind": "valid",
+   "code": "\n        import somethingElse from 'somethingElse'\n        somethingElse.lookup(/hello/g)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/13",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.notAQuery(/hello/g)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/14",
+   "kind": "valid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.notAQuery('button', {name: /hello/g})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/15",
+   "kind": "valid",
+   "code": "\n        const utils = render(<Component/>)\n        utils.notAQuery('button', {name: /hello/i})\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/16",
+   "kind": "valid",
+   "code": "\n        const utils = render(<Component/>)\n        utils.notAQuery(/hello/i)\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/valid/17",
+   "kind": "valid",
+   "code": "\n      import { screen } from \"@testing-library/react\"\n\n      describe(\"App\", () => {\n        test(\"is rendered\", async () => {\n          await screen.findByText(\"Hello World\", { exact: false });\n        })\n      })\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/0",
+   "kind": "invalid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText(/hello/g)",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 26
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText(/hello/)"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 26,
+      "endLine": 3,
+      "endColumn": 34,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.getByText(/hello/)"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/1",
+   "kind": "invalid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: /hellogg/g})",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 44
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: /hellogg/})"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 44,
+      "endLine": 3,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {name: /hellogg/})"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/2",
+   "kind": "invalid",
+   "code": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {otherProp: true, name: /hello/g})",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 61
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {otherProp: true, name: /hello/})"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 61,
+      "endLine": 3,
+      "endColumn": 69,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        import { screen } from '@testing-library/dom'\n        screen.findByRole('button', {otherProp: true, name: /hello/})"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/3",
+   "kind": "invalid",
+   "code": "\n        const utils = render(<Component/>)\n        utils.findByRole('button', {name: /hello/ig})",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 43
+     }
+    ],
+    "output": "\n        const utils = render(<Component/>)\n        utils.findByRole('button', {name: /hello/i})"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 43,
+      "endLine": 3,
+      "endColumn": 52,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        const utils = render(<Component/>)\n        utils.findByRole('button', {name: /hello/i})"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/4",
+   "kind": "invalid",
+   "code": "\n        const {queryAllByLabelText} = render(<Component/>)\n        queryAllByLabelText(/hello/gi)",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 29
+     }
+    ],
+    "output": "\n        const {queryAllByLabelText} = render(<Component/>)\n        queryAllByLabelText(/hello/i)"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 29,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        const {queryAllByLabelText} = render(<Component/>)\n        queryAllByLabelText(/hello/i)"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/5",
+   "kind": "invalid",
+   "code": "\n        import { within } from '@testing-library/dom'\n        within(element).findByRole('button', {name: /hello/igm})",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 53
+     }
+    ],
+    "output": "\n        import { within } from '@testing-library/dom'\n        within(element).findByRole('button', {name: /hello/im})"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 53,
+      "endLine": 3,
+      "endColumn": 63,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        import { within } from '@testing-library/dom'\n        within(element).findByRole('button', {name: /hello/im})"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/6",
+   "kind": "invalid",
+   "code": "\n        import { within } from '@testing-library/dom'\n        within(element).queryAllByText(/hello/ig)",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 3,
+      "column": 40
+     }
+    ],
+    "output": "\n        import { within } from '@testing-library/dom'\n        within(element).queryAllByText(/hello/i)"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 3,
+      "column": 40,
+      "endLine": 3,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "\n        import { within } from '@testing-library/dom'\n        within(element).queryAllByText(/hello/i)"
+   }
+  },
+  {
+   "id": "no-global-regexp-flag-in-query/invalid/7",
+   "kind": "invalid",
+   "code": "\n\t\t\tconst countRegExp = /count/gm\n\t\t\tconst anotherRegExp = /something/mgi\n\t\t\texpect(screen.getByText(countRegExp)).toBeInTheDocument()\n\t\t\texpect(screen.getByAllText(anotherRegExp)).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 4,
+      "column": 28
+     },
+     {
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "line": 5,
+      "column": 31
+     }
+    ],
+    "output": "\n\t\t\tconst countRegExp = /count/m\n\t\t\tconst anotherRegExp = /something/mi\n\t\t\texpect(screen.getByText(countRegExp)).toBeInTheDocument()\n\t\t\texpect(screen.getByAllText(anotherRegExp)).toBeInTheDocument()"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 4,
+      "column": 28,
+      "endLine": 4,
+      "endColumn": 39,
+      "hasFix": true
+     },
+     {
+      "ruleId": "tl/no-global-regexp-flag-in-query",
+      "messageId": "noGlobalRegExpFlagInQuery",
+      "message": "Avoid using the global RegExp flag (/g) in queries",
+      "fatal": false,
+      "line": 5,
+      "column": 31,
+      "endLine": 5,
+      "endColumn": 44,
+      "hasFix": true
+     }
+    ],
+    "output": "\n\t\t\tconst countRegExp = /count/m\n\t\t\tconst anotherRegExp = /something/mi\n\t\t\texpect(screen.getByText(countRegExp)).toBeInTheDocument()\n\t\t\texpect(screen.getByAllText(anotherRegExp)).toBeInTheDocument()"
+   }
+  }
+ ]
+}

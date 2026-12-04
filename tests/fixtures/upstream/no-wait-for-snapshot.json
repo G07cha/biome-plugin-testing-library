@@ -1,0 +1,3590 @@
+{
+ "rule": "no-wait-for-snapshot",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-wait-for-snapshot/valid/0",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/dom';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/1",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/dom';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/2",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/dom';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/3",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/dom';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/4",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/dom';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/5",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/dom';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/6",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/dom';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/7",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/dom';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/8",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/angular';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/9",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/angular';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/10",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/angular';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/11",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/angular';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/12",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/angular';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/13",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/angular';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/14",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/angular';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/15",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/angular';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/16",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/react';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/17",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/react';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/18",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/react';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/19",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/react';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/20",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/react';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/21",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/react';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/22",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/react';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/23",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/react';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/24",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/vue';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/25",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/vue';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/26",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@testing-library/vue';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/27",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@testing-library/vue';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/28",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/vue';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/29",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/vue';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/30",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/vue';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/31",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@testing-library/vue';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/32",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@marko/testing-library';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/33",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@marko/testing-library';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/34",
+   "kind": "valid",
+   "code": "\n          import { waitFor } from '@marko/testing-library';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/35",
+   "kind": "valid",
+   "code": "\n          import { waitForElementToBeRemoved } from '@marko/testing-library';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/36",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@marko/testing-library';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/37",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@marko/testing-library';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toBeDefined())\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/38",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@marko/testing-library';\n          test('snapshot calls outside of waitFor are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitFor(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/39",
+   "kind": "valid",
+   "code": "\n          import * as asyncUtils from '@marko/testing-library';\n          test('snapshot calls outside of waitForElementToBeRemoved are valid', () => {\n            expect(foo).toMatchSnapshot()\n            await asyncUtils.waitForElementToBeRemoved(() => {\n                expect(foo).toBeDefined()\n            })\n            expect(foo).toMatchInlineSnapshot()\n          })\n        ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/40",
+   "kind": "valid",
+   "code": "\n        import { waitFor } from 'some-other-library';\n        test('aggressive reporting disabled - snapshot calls within waitFor not related to Testing Library are valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/41",
+   "kind": "valid",
+   "code": "\n        import { waitForElementToBeRemoved } from 'some-other-library';\n        test('aggressive reporting disabled - snapshot calls within waitForElementToBeRemoved not related to Testing Library are valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/42",
+   "kind": "valid",
+   "code": "\n        import { waitFor } from 'some-other-library';\n        test('(alt) aggressive reporting disabled - snapshot calls within waitFor not related to Testing Library are valid', async () => {\n          await waitFor(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/43",
+   "kind": "valid",
+   "code": "\n        import { waitForElementToBeRemoved } from 'some-other-library';\n        test('(alt) aggressive reporting disabled - snapshot calls within waitForElementToBeRemoved not related to Testing Library are valid', async () => {\n          await waitForElementToBeRemoved(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/44",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('aggressive reporting disabled - snapshot calls within waitFor from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/45",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('aggressive reporting disabled - snapshot calls within waitForElementToBeRemoved from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/46",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('(alt) aggressive reporting disabled - snapshot calls within waitFor from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitFor(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/47",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('(alt) aggressive reporting disabled - snapshot calls within waitForElementToBeRemoved from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/48",
+   "kind": "valid",
+   "code": "\n        import { waitFor } from 'some-other-library';\n        test('aggressive reporting disabled - inline snapshot calls within waitFor import not related to Testing Library are valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/49",
+   "kind": "valid",
+   "code": "\n        import { waitForElementToBeRemoved } from 'some-other-library';\n        test('aggressive reporting disabled - inline snapshot calls within waitForElementToBeRemoved import not related to Testing Library are valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/50",
+   "kind": "valid",
+   "code": "\n        import { waitFor } from 'some-other-library';\n        test('(alt) aggressive reporting disabled - inline snapshot calls within waitFor import not related to Testing Library are valid', async () => {\n          await waitFor(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/51",
+   "kind": "valid",
+   "code": "\n        import { waitForElementToBeRemoved } from 'some-other-library';\n        test('(alt) aggressive reporting disabled - inline snapshot calls within waitForElementToBeRemoved import not related to Testing Library are valid', async () => {\n          await waitForElementToBeRemoved(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/52",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('aggressive reporting disabled - inline snapshot calls within waitFor from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/53",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('aggressive reporting disabled - inline snapshot calls within waitForElementToBeRemoved from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/54",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('(alt) aggressive reporting disabled - inline snapshot calls within waitFor from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitFor(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/valid/55",
+   "kind": "valid",
+   "code": "\n        import * as asyncUtils from 'some-other-library';\n        test('(alt) aggressive reporting disabled - inline snapshot calls within waitForElementToBeRemoved from wildcard import not related to Testing Library are valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n            // this alt version doesn't return from callback passed to async util\n            expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/0",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/1",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 76,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/2",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/3",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/4",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 69,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/5",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 87,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/6",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/7",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/8",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 64,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/9",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 82,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/10",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/11",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/12",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 75,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/13",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 93,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/14",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/15",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/dom';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/16",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/17",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 76,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/18",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/19",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/20",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 69,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/21",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 87,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/22",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/23",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/24",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 64,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/25",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 82,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/26",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/27",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/28",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 75,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/29",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 93,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/30",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/31",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/angular';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/32",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/33",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 76,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/34",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/35",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/36",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 69,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/37",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 87,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/38",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/39",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/40",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 64,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/41",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 82,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/42",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/43",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/44",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 75,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/45",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 93,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/46",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/47",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/react';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/48",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/49",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 76,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/50",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/51",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/52",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 69,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/53",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 87,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/54",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/55",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/56",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 64,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/57",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 82,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/58",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/59",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/60",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 75,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/61",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 93,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/62",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/63",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@testing-library/vue';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/64",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 58,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/65",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 76,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/66",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/67",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/68",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 69,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/69",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 87,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/70",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/71",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/72",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 43
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 43,
+      "endLine": 4,
+      "endColumn": 64,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/73",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 61
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 61,
+      "endLine": 4,
+      "endColumn": 82,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/74",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/75",
+   "kind": "invalid",
+   "code": "\n        import { waitForElementToBeRemoved } from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/76",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 54
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 4,
+      "column": 54,
+      "endLine": 4,
+      "endColumn": 75,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/77",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => expect(foo).toMatchInlineSnapshot());\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 72
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 4,
+      "column": 72,
+      "endLine": 4,
+      "endColumn": 93,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/78",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitFor are not valid', async () => {\n          await asyncUtils.waitFor(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitFor"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitFor` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-wait-for-snapshot/invalid/79",
+   "kind": "invalid",
+   "code": "\n        import * as asyncUtils from '@marko/testing-library';\n        test('snapshot calls within waitForElementToBeRemoved are not valid', async () => {\n          await asyncUtils.waitForElementToBeRemoved(() => {\n              expect(foo).toMatchInlineSnapshot()\n          });\n        });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "messageId": "noWaitForSnapshot",
+      "data": {
+       "name": "waitForElementToBeRemoved"
+      },
+      "column": 27
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-wait-for-snapshot",
+      "messageId": "noWaitForSnapshot",
+      "message": "A snapshot can't be generated inside of a `waitForElementToBeRemoved` call",
+      "fatal": false,
+      "line": 5,
+      "column": 27,
+      "endLine": 5,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

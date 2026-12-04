@@ -1,0 +1,7717 @@
+{
+ "rule": "prefer-explicit-assert",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "prefer-explicit-assert/valid/0",
+   "kind": "valid",
+   "code": "getByLabelText('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/1",
+   "kind": "valid",
+   "code": "getByPlaceholderText('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/2",
+   "kind": "valid",
+   "code": "getByText('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/3",
+   "kind": "valid",
+   "code": "getByAltText('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/4",
+   "kind": "valid",
+   "code": "getByTitle('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/5",
+   "kind": "valid",
+   "code": "getByDisplayValue('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/6",
+   "kind": "valid",
+   "code": "getByRole('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/7",
+   "kind": "valid",
+   "code": "getByTestId('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/8",
+   "kind": "valid",
+   "code": "getByIcon('Hello')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/9",
+   "kind": "valid",
+   "code": "getByLabelText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/10",
+   "kind": "valid",
+   "code": "getByPlaceholderText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/11",
+   "kind": "valid",
+   "code": "getByText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/12",
+   "kind": "valid",
+   "code": "getByAltText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/13",
+   "kind": "valid",
+   "code": "getByTitle",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/14",
+   "kind": "valid",
+   "code": "getByDisplayValue",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/15",
+   "kind": "valid",
+   "code": "getByRole",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/16",
+   "kind": "valid",
+   "code": "getByTestId",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/17",
+   "kind": "valid",
+   "code": "getByIcon",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/18",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByLabelText\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/19",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByPlaceholderText\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/20",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByText\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/21",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByAltText\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/22",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByTitle\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/23",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByDisplayValue\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/24",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByRole\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/25",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByTestId\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/26",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        utils.getByIcon\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/27",
+   "kind": "valid",
+   "code": "screen.getByLabelText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/28",
+   "kind": "valid",
+   "code": "screen.getByPlaceholderText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/29",
+   "kind": "valid",
+   "code": "screen.getByText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/30",
+   "kind": "valid",
+   "code": "screen.getByAltText",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/31",
+   "kind": "valid",
+   "code": "screen.getByTitle",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/32",
+   "kind": "valid",
+   "code": "screen.getByDisplayValue",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/33",
+   "kind": "valid",
+   "code": "screen.getByRole",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/34",
+   "kind": "valid",
+   "code": "screen.getByTestId",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/35",
+   "kind": "valid",
+   "code": "screen.getByIcon",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/36",
+   "kind": "valid",
+   "code": "expect(getByLabelText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/37",
+   "kind": "valid",
+   "code": "expect(getByPlaceholderText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/38",
+   "kind": "valid",
+   "code": "expect(getByText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/39",
+   "kind": "valid",
+   "code": "expect(getByAltText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/40",
+   "kind": "valid",
+   "code": "expect(getByTitle('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/41",
+   "kind": "valid",
+   "code": "expect(getByDisplayValue('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/42",
+   "kind": "valid",
+   "code": "expect(getByRole('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/43",
+   "kind": "valid",
+   "code": "expect(getByTestId('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/44",
+   "kind": "valid",
+   "code": "expect(getByIcon('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/45",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByLabelText('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/46",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByPlaceholderText('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/47",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByText('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/48",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByAltText('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/49",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByTitle('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/50",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByDisplayValue('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/51",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByRole('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/52",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByTestId('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/53",
+   "kind": "valid",
+   "code": "\n        const utils = render()\n        expect(utils.getByIcon('foo')).toBeDefined()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/54",
+   "kind": "valid",
+   "code": "expect(screen.getByLabelText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/55",
+   "kind": "valid",
+   "code": "expect(screen.getByPlaceholderText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/56",
+   "kind": "valid",
+   "code": "expect(screen.getByText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/57",
+   "kind": "valid",
+   "code": "expect(screen.getByAltText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/58",
+   "kind": "valid",
+   "code": "expect(screen.getByTitle('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/59",
+   "kind": "valid",
+   "code": "expect(screen.getByDisplayValue('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/60",
+   "kind": "valid",
+   "code": "expect(screen.getByRole('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/61",
+   "kind": "valid",
+   "code": "expect(screen.getByTestId('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/62",
+   "kind": "valid",
+   "code": "expect(screen.getByIcon('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/63",
+   "kind": "valid",
+   "code": "expect(getByByLabelText('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/64",
+   "kind": "valid",
+   "code": "expect(getByByPlaceholderText('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/65",
+   "kind": "valid",
+   "code": "expect(getByByText('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/66",
+   "kind": "valid",
+   "code": "expect(getByByAltText('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/67",
+   "kind": "valid",
+   "code": "expect(getByByTitle('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/68",
+   "kind": "valid",
+   "code": "expect(getByByDisplayValue('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/69",
+   "kind": "valid",
+   "code": "expect(getByByRole('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/70",
+   "kind": "valid",
+   "code": "expect(getByByTestId('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/71",
+   "kind": "valid",
+   "code": "expect(getByByIcon('foo').bar).toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/72",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByLabelText('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/73",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByPlaceholderText('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/74",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByText('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/75",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByAltText('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/76",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByTitle('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/77",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByDisplayValue('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/78",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByRole('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/79",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByTestId('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/80",
+   "kind": "valid",
+   "code": "\n        async () => { \n          await waitForElement(() => getByIcon('foo')) \n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/81",
+   "kind": "valid",
+   "code": "fireEvent.click(getByLabelText('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/82",
+   "kind": "valid",
+   "code": "fireEvent.click(getByPlaceholderText('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/83",
+   "kind": "valid",
+   "code": "fireEvent.click(getByText('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/84",
+   "kind": "valid",
+   "code": "fireEvent.click(getByAltText('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/85",
+   "kind": "valid",
+   "code": "fireEvent.click(getByTitle('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/86",
+   "kind": "valid",
+   "code": "fireEvent.click(getByDisplayValue('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/87",
+   "kind": "valid",
+   "code": "fireEvent.click(getByRole('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/88",
+   "kind": "valid",
+   "code": "fireEvent.click(getByTestId('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/89",
+   "kind": "valid",
+   "code": "fireEvent.click(getByIcon('bar'));",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/90",
+   "kind": "valid",
+   "code": "const quxElement = getByLabelText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/91",
+   "kind": "valid",
+   "code": "const quxElement = getByPlaceholderText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/92",
+   "kind": "valid",
+   "code": "const quxElement = getByText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/93",
+   "kind": "valid",
+   "code": "const quxElement = getByAltText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/94",
+   "kind": "valid",
+   "code": "const quxElement = getByTitle('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/95",
+   "kind": "valid",
+   "code": "const quxElement = getByDisplayValue('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/96",
+   "kind": "valid",
+   "code": "const quxElement = getByRole('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/97",
+   "kind": "valid",
+   "code": "const quxElement = getByTestId('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/98",
+   "kind": "valid",
+   "code": "const quxElement = getByIcon('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/99",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByLabelText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/100",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByPlaceholderText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/101",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/102",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByAltText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/103",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByTitle('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/104",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByDisplayValue('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/105",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByRole('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/106",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByTestId('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/107",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await findByIcon('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/108",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByLabelText('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/109",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByPlaceholderText('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/110",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByText('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/111",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByAltText('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/112",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByTitle('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/113",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByDisplayValue('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/114",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByRole('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/115",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByTestId('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/116",
+   "kind": "valid",
+   "code": "\n      async () => {\n        expect(await findByIcon('qux')).toBeInTheDocument();\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/117",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByLabelText('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/118",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByPlaceholderText('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/119",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByText('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/120",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByAltText('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/121",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByTitle('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/122",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByDisplayValue('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/123",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByRole('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/124",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByTestId('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/125",
+   "kind": "valid",
+   "code": "\n        async () => {\n          await findByIcon('foo')\n        }",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "includeFindQueries": false
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/126",
+   "kind": "valid",
+   "code": "const quxElement = findByLabelText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/127",
+   "kind": "valid",
+   "code": "const quxElement = findByPlaceholderText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/128",
+   "kind": "valid",
+   "code": "const quxElement = findByText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/129",
+   "kind": "valid",
+   "code": "const quxElement = findByAltText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/130",
+   "kind": "valid",
+   "code": "const quxElement = findByTitle('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/131",
+   "kind": "valid",
+   "code": "const quxElement = findByDisplayValue('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/132",
+   "kind": "valid",
+   "code": "const quxElement = findByRole('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/133",
+   "kind": "valid",
+   "code": "const quxElement = findByTestId('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/134",
+   "kind": "valid",
+   "code": "const quxElement = findByIcon('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/135",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByLabelText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/136",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByPlaceholderText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/137",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/138",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByAltText('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/139",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByTitle('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/140",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByDisplayValue('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/141",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByRole('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/142",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByTestId('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/143",
+   "kind": "valid",
+   "code": "const quxElement = screen.findByIcon('qux')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/144",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByLabelText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/145",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByPlaceholderText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/146",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/147",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByAltText('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/148",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByTitle('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/149",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByDisplayValue('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/150",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByRole('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/151",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByTestId('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/152",
+   "kind": "valid",
+   "code": "\n      async () => {\n        const quxElement = await screen.findByIcon('qux')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/153",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByLabelText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/154",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByPlaceholderText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/155",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/156",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByAltText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/157",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByTitle('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/158",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByDisplayValue('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/159",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByRole('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/160",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByTestId('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/161",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return screen.findByIcon('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/162",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByLabelText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/163",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByPlaceholderText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/164",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/165",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByAltText('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/166",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByTitle('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/167",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByDisplayValue('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/168",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByRole('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/169",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByTestId('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/170",
+   "kind": "valid",
+   "code": "\n      function findBySubmit() {\n        return findByIcon('foo')\n      }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/171",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByLabelText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/172",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByPlaceholderText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/173",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/174",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByAltText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/175",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByTitle('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/176",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByDisplayValue('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/177",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByRole('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/178",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByTestId('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/179",
+   "kind": "valid",
+   "code": "\n      () => { return screen.findByIcon('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/180",
+   "kind": "valid",
+   "code": "\n      () => { return findByLabelText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/181",
+   "kind": "valid",
+   "code": "\n      () => { return findByPlaceholderText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/182",
+   "kind": "valid",
+   "code": "\n      () => { return findByText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/183",
+   "kind": "valid",
+   "code": "\n      () => { return findByAltText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/184",
+   "kind": "valid",
+   "code": "\n      () => { return findByTitle('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/185",
+   "kind": "valid",
+   "code": "\n      () => { return findByDisplayValue('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/186",
+   "kind": "valid",
+   "code": "\n      () => { return findByRole('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/187",
+   "kind": "valid",
+   "code": "\n      () => { return findByTestId('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/188",
+   "kind": "valid",
+   "code": "\n      () => { return findByIcon('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/189",
+   "kind": "valid",
+   "code": "\n      () => screen.findByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/190",
+   "kind": "valid",
+   "code": "\n      () => screen.findByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/191",
+   "kind": "valid",
+   "code": "\n      () => screen.findByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/192",
+   "kind": "valid",
+   "code": "\n      () => screen.findByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/193",
+   "kind": "valid",
+   "code": "\n      () => screen.findByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/194",
+   "kind": "valid",
+   "code": "\n      () => screen.findByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/195",
+   "kind": "valid",
+   "code": "\n      () => screen.findByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/196",
+   "kind": "valid",
+   "code": "\n      () => screen.findByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/197",
+   "kind": "valid",
+   "code": "\n      () => screen.findByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/198",
+   "kind": "valid",
+   "code": "\n      () => findByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/199",
+   "kind": "valid",
+   "code": "\n      () => findByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/200",
+   "kind": "valid",
+   "code": "\n      () => findByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/201",
+   "kind": "valid",
+   "code": "\n      () => findByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/202",
+   "kind": "valid",
+   "code": "\n      () => findByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/203",
+   "kind": "valid",
+   "code": "\n      () => findByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/204",
+   "kind": "valid",
+   "code": "\n      () => findByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/205",
+   "kind": "valid",
+   "code": "\n      () => findByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/206",
+   "kind": "valid",
+   "code": "\n      () => findByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/207",
+   "kind": "valid",
+   "code": "() => { return getByLabelText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/208",
+   "kind": "valid",
+   "code": "() => { return getByPlaceholderText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/209",
+   "kind": "valid",
+   "code": "() => { return getByText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/210",
+   "kind": "valid",
+   "code": "() => { return getByAltText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/211",
+   "kind": "valid",
+   "code": "() => { return getByTitle('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/212",
+   "kind": "valid",
+   "code": "() => { return getByDisplayValue('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/213",
+   "kind": "valid",
+   "code": "() => { return getByRole('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/214",
+   "kind": "valid",
+   "code": "() => { return getByTestId('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/215",
+   "kind": "valid",
+   "code": "() => { return getByIcon('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/216",
+   "kind": "valid",
+   "code": "function bar() { return getByLabelText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/217",
+   "kind": "valid",
+   "code": "function bar() { return getByPlaceholderText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/218",
+   "kind": "valid",
+   "code": "function bar() { return getByText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/219",
+   "kind": "valid",
+   "code": "function bar() { return getByAltText('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/220",
+   "kind": "valid",
+   "code": "function bar() { return getByTitle('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/221",
+   "kind": "valid",
+   "code": "function bar() { return getByDisplayValue('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/222",
+   "kind": "valid",
+   "code": "function bar() { return getByRole('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/223",
+   "kind": "valid",
+   "code": "function bar() { return getByTestId('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/224",
+   "kind": "valid",
+   "code": "function bar() { return getByIcon('foo') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/225",
+   "kind": "valid",
+   "code": "const { getByLabelText } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/226",
+   "kind": "valid",
+   "code": "const { getByPlaceholderText } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/227",
+   "kind": "valid",
+   "code": "const { getByText } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/228",
+   "kind": "valid",
+   "code": "const { getByAltText } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/229",
+   "kind": "valid",
+   "code": "const { getByTitle } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/230",
+   "kind": "valid",
+   "code": "const { getByDisplayValue } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/231",
+   "kind": "valid",
+   "code": "const { getByRole } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/232",
+   "kind": "valid",
+   "code": "const { getByTestId } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/233",
+   "kind": "valid",
+   "code": "const { getByIcon } = render()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/234",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByLabelText } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/235",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByPlaceholderText } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/236",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByText } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/237",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByAltText } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/238",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByTitle } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/239",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByDisplayValue } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/240",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByRole } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/241",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByTestId } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/242",
+   "kind": "valid",
+   "code": "it('test', () => { const { getByIcon } = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/243",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByLabelText ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/244",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByPlaceholderText ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/245",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByText ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/246",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByAltText ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/247",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByTitle ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/248",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByDisplayValue ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/249",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByRole ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/250",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByTestId ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/251",
+   "kind": "valid",
+   "code": "it('test', () => { const [ getByIcon ] = render() })",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/252",
+   "kind": "valid",
+   "code": "const a = [ getByLabelText('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/253",
+   "kind": "valid",
+   "code": "const a = [ getByPlaceholderText('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/254",
+   "kind": "valid",
+   "code": "const a = [ getByText('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/255",
+   "kind": "valid",
+   "code": "const a = [ getByAltText('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/256",
+   "kind": "valid",
+   "code": "const a = [ getByTitle('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/257",
+   "kind": "valid",
+   "code": "const a = [ getByDisplayValue('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/258",
+   "kind": "valid",
+   "code": "const a = [ getByRole('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/259",
+   "kind": "valid",
+   "code": "const a = [ getByTestId('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/260",
+   "kind": "valid",
+   "code": "const a = [ getByIcon('foo') ]",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/261",
+   "kind": "valid",
+   "code": "const a = { foo: getByLabelText('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/262",
+   "kind": "valid",
+   "code": "const a = { foo: getByPlaceholderText('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/263",
+   "kind": "valid",
+   "code": "const a = { foo: getByText('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/264",
+   "kind": "valid",
+   "code": "const a = { foo: getByAltText('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/265",
+   "kind": "valid",
+   "code": "const a = { foo: getByTitle('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/266",
+   "kind": "valid",
+   "code": "const a = { foo: getByDisplayValue('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/267",
+   "kind": "valid",
+   "code": "const a = { foo: getByRole('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/268",
+   "kind": "valid",
+   "code": "const a = { foo: getByTestId('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/269",
+   "kind": "valid",
+   "code": "const a = { foo: getByIcon('bar') }",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/270",
+   "kind": "valid",
+   "code": "queryByLabelText(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/271",
+   "kind": "valid",
+   "code": "queryByPlaceholderText(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/272",
+   "kind": "valid",
+   "code": "queryByText(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/273",
+   "kind": "valid",
+   "code": "queryByAltText(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/274",
+   "kind": "valid",
+   "code": "queryByTitle(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/275",
+   "kind": "valid",
+   "code": "queryByDisplayValue(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/276",
+   "kind": "valid",
+   "code": "queryByRole(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/277",
+   "kind": "valid",
+   "code": "queryByTestId(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/278",
+   "kind": "valid",
+   "code": "queryByIcon(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/279",
+   "kind": "valid",
+   "code": "\n        expect(getByLabelText('foo')).toBeTruthy()\n        fireEvent.click(getByLabelText('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/280",
+   "kind": "valid",
+   "code": "\n        expect(getByPlaceholderText('foo')).toBeTruthy()\n        fireEvent.click(getByPlaceholderText('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/281",
+   "kind": "valid",
+   "code": "\n        expect(getByText('foo')).toBeTruthy()\n        fireEvent.click(getByText('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/282",
+   "kind": "valid",
+   "code": "\n        expect(getByAltText('foo')).toBeTruthy()\n        fireEvent.click(getByAltText('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/283",
+   "kind": "valid",
+   "code": "\n        expect(getByTitle('foo')).toBeTruthy()\n        fireEvent.click(getByTitle('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/284",
+   "kind": "valid",
+   "code": "\n        expect(getByDisplayValue('foo')).toBeTruthy()\n        fireEvent.click(getByDisplayValue('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/285",
+   "kind": "valid",
+   "code": "\n        expect(getByRole('foo')).toBeTruthy()\n        fireEvent.click(getByRole('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/286",
+   "kind": "valid",
+   "code": "\n        expect(getByTestId('foo')).toBeTruthy()\n        fireEvent.click(getByTestId('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/287",
+   "kind": "valid",
+   "code": "\n        expect(getByIcon('foo')).toBeTruthy()\n        fireEvent.click(getByIcon('bar'));\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeTruthy"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/288",
+   "kind": "valid",
+   "code": "expect(getByLabelText('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/289",
+   "kind": "valid",
+   "code": "expect(getByPlaceholderText('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/290",
+   "kind": "valid",
+   "code": "expect(getByText('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/291",
+   "kind": "valid",
+   "code": "expect(getByAltText('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/292",
+   "kind": "valid",
+   "code": "expect(getByTitle('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/293",
+   "kind": "valid",
+   "code": "expect(getByDisplayValue('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/294",
+   "kind": "valid",
+   "code": "expect(getByRole('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/295",
+   "kind": "valid",
+   "code": "expect(getByTestId('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/296",
+   "kind": "valid",
+   "code": "expect(getByIcon('foo')).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/valid/297",
+   "kind": "valid",
+   "code": "\n    // incomplete expect statement should be ignored\n    expect('something');\n    expect(getByText('foo'));\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/0",
+   "kind": "invalid",
+   "code": "getByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 15,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/1",
+   "kind": "invalid",
+   "code": "getByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 21,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/2",
+   "kind": "invalid",
+   "code": "getByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/3",
+   "kind": "invalid",
+   "code": "getByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 13,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/4",
+   "kind": "invalid",
+   "code": "getByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/5",
+   "kind": "invalid",
+   "code": "getByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/6",
+   "kind": "invalid",
+   "code": "getByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/7",
+   "kind": "invalid",
+   "code": "getByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 12,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/8",
+   "kind": "invalid",
+   "code": "getByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/9",
+   "kind": "invalid",
+   "code": "findByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/10",
+   "kind": "invalid",
+   "code": "findByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/11",
+   "kind": "invalid",
+   "code": "findByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/12",
+   "kind": "invalid",
+   "code": "findByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 14,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/13",
+   "kind": "invalid",
+   "code": "findByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 12,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/14",
+   "kind": "invalid",
+   "code": "findByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 19,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/15",
+   "kind": "invalid",
+   "code": "findByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/16",
+   "kind": "invalid",
+   "code": "findByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 13,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/17",
+   "kind": "invalid",
+   "code": "findByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/18",
+   "kind": "invalid",
+   "code": "screen.findByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 23,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/19",
+   "kind": "invalid",
+   "code": "screen.findByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/20",
+   "kind": "invalid",
+   "code": "screen.findByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/21",
+   "kind": "invalid",
+   "code": "screen.findByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 21,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/22",
+   "kind": "invalid",
+   "code": "screen.findByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 19,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/23",
+   "kind": "invalid",
+   "code": "screen.findByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/24",
+   "kind": "invalid",
+   "code": "screen.findByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/25",
+   "kind": "invalid",
+   "code": "screen.findByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/26",
+   "kind": "invalid",
+   "code": "screen.findByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/27",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByLabelText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/28",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByPlaceholderText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 45,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/29",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/30",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByAltText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/31",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByTitle('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/32",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByDisplayValue('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/33",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByRole('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/34",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByTestId('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/35",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await screen.findByIcon('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/36",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByLabelText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/37",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByPlaceholderText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/38",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/39",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByAltText('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 30,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/40",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByTitle('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 28,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/41",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByDisplayValue('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/42",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByRole('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/43",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByTestId('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/44",
+   "kind": "invalid",
+   "code": "\n        async () => {\n          await findByIcon('foo')\n        }\n          ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "findBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `findBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/45",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByLabelText('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/46",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByPlaceholderText('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/47",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByText('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/48",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByAltText('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/49",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByTitle('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/50",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByDisplayValue('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/51",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByRole('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/52",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByTestId('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/53",
+   "kind": "invalid",
+   "code": "\n        const utils = render()\n        utils.getByIcon('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "column": 15,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/54",
+   "kind": "invalid",
+   "code": "screen.getByLabelText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/55",
+   "kind": "invalid",
+   "code": "screen.getByPlaceholderText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 28,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/56",
+   "kind": "invalid",
+   "code": "screen.getByText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/57",
+   "kind": "invalid",
+   "code": "screen.getByAltText('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/58",
+   "kind": "invalid",
+   "code": "screen.getByTitle('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/59",
+   "kind": "invalid",
+   "code": "screen.getByDisplayValue('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/60",
+   "kind": "invalid",
+   "code": "screen.getByRole('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/61",
+   "kind": "invalid",
+   "code": "screen.getByTestId('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 19,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/62",
+   "kind": "invalid",
+   "code": "screen.getByIcon('foo')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 1,
+      "column": 8,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/63",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByLabelText('foo')\n          doSomething()\n\n          getByLabelText('bar')\n          const quxElement = getByLabelText('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/64",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByPlaceholderText('foo')\n          doSomething()\n\n          getByPlaceholderText('bar')\n          const quxElement = getByPlaceholderText('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/65",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByText('foo')\n          doSomething()\n\n          getByText('bar')\n          const quxElement = getByText('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/66",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByAltText('foo')\n          doSomething()\n\n          getByAltText('bar')\n          const quxElement = getByAltText('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 23,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 23,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/67",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByTitle('foo')\n          doSomething()\n\n          getByTitle('bar')\n          const quxElement = getByTitle('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 21,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 21,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/68",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByDisplayValue('foo')\n          doSomething()\n\n          getByDisplayValue('bar')\n          const quxElement = getByDisplayValue('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 28,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 28,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/69",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByRole('foo')\n          doSomething()\n\n          getByRole('bar')\n          const quxElement = getByRole('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/70",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByTestId('foo')\n          doSomething()\n\n          getByTestId('bar')\n          const quxElement = getByTestId('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/71",
+   "kind": "invalid",
+   "code": "\n        () => {\n          getByIcon('foo')\n          doSomething()\n\n          getByIcon('bar')\n          const quxElement = getByIcon('qux')\n        }\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 3,
+      "data": {
+       "queryType": "getBy*"
+      }
+     },
+     {
+      "messageId": "preferExplicitAssert",
+      "line": 6,
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 11,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 6,
+      "column": 11,
+      "endLine": 6,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/72",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByLabelText(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/73",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByPlaceholderText(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/74",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByText(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/75",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByAltText(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 23,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/76",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByTitle(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 21,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/77",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByDisplayValue(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 28,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/78",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByRole(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/79",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByTestId(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/80",
+   "kind": "invalid",
+   "code": "\n        import \"test-utils\"\n        getByByIcon(\"Hello\")\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssert",
+      "data": {
+       "queryType": "getBy*"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssert",
+      "message": "Wrap stand-alone `getBy*` query with `expect` function for better explicit assertion",
+      "fatal": false,
+      "line": 3,
+      "column": 9,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/81",
+   "kind": "invalid",
+   "code": "expect(getByLabelText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 31,
+      "endLine": 1,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/82",
+   "kind": "invalid",
+   "code": "expect(getByPlaceholderText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 37,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/83",
+   "kind": "invalid",
+   "code": "expect(getByText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/84",
+   "kind": "invalid",
+   "code": "expect(getByAltText('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 29,
+      "endLine": 1,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/85",
+   "kind": "invalid",
+   "code": "expect(getByTitle('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 27,
+      "endLine": 1,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/86",
+   "kind": "invalid",
+   "code": "expect(getByDisplayValue('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 34,
+      "endLine": 1,
+      "endColumn": 45,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/87",
+   "kind": "invalid",
+   "code": "expect(getByRole('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/88",
+   "kind": "invalid",
+   "code": "expect(getByTestId('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 28,
+      "endLine": 1,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/89",
+   "kind": "invalid",
+   "code": "expect(getByIcon('foo')).toBeDefined()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/90",
+   "kind": "invalid",
+   "code": "expect(getByLabelText('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 31,
+      "endLine": 1,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/91",
+   "kind": "invalid",
+   "code": "expect(getByPlaceholderText('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 37,
+      "endLine": 1,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/92",
+   "kind": "invalid",
+   "code": "expect(getByText('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/93",
+   "kind": "invalid",
+   "code": "expect(getByAltText('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 29,
+      "endLine": 1,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/94",
+   "kind": "invalid",
+   "code": "expect(getByTitle('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 27,
+      "endLine": 1,
+      "endColumn": 30,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/95",
+   "kind": "invalid",
+   "code": "expect(getByDisplayValue('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 34,
+      "endLine": 1,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/96",
+   "kind": "invalid",
+   "code": "expect(getByRole('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/97",
+   "kind": "invalid",
+   "code": "expect(getByTestId('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 28,
+      "endLine": 1,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/98",
+   "kind": "invalid",
+   "code": "expect(getByIcon('foo')).not.toBeNull()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/99",
+   "kind": "invalid",
+   "code": "expect(getByLabelText('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 31,
+      "endLine": 1,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/100",
+   "kind": "invalid",
+   "code": "expect(getByPlaceholderText('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 37,
+      "endLine": 1,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/101",
+   "kind": "invalid",
+   "code": "expect(getByText('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/102",
+   "kind": "invalid",
+   "code": "expect(getByAltText('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 29,
+      "endLine": 1,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/103",
+   "kind": "invalid",
+   "code": "expect(getByTitle('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 27,
+      "endLine": 1,
+      "endColumn": 30,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/104",
+   "kind": "invalid",
+   "code": "expect(getByDisplayValue('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 34,
+      "endLine": 1,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/105",
+   "kind": "invalid",
+   "code": "expect(getByRole('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/106",
+   "kind": "invalid",
+   "code": "expect(getByTestId('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 28,
+      "endLine": 1,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "prefer-explicit-assert/invalid/107",
+   "kind": "invalid",
+   "code": "expect(getByIcon('foo')).not.toBeFalsy()",
+   "filename": "MyComponent.test.js",
+   "options": [
+    {
+     "assertion": "toBeInTheDocument"
+    }
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "preferExplicitAssertAssertion",
+      "data": {
+       "assertion": "toBeInTheDocument"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/prefer-explicit-assert",
+      "messageId": "preferExplicitAssertAssertion",
+      "message": "`getBy*` queries must be asserted with `toBeInTheDocument`",
+      "fatal": false,
+      "line": 1,
+      "column": 26,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

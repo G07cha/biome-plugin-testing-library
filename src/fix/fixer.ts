@@ -88,11 +88,14 @@ export class Fixer {
 		return this;
 	}
 
-	/** Removes a token and its trivia. */
-	removeToken(tok: Token): this {
+	/**
+	 * Removes a token's text. Its leading/trailing trivia (incl. comments) is
+	 * kept; pass `{ trivia: true }` to drop the trivia as well.
+	 */
+	removeToken(tok: Token, { trivia = false }: { trivia?: boolean } = {}): this {
 		const e = this.edit(tok);
 		if (e.replacement !== undefined) throw new FixConflictError('token edited twice');
-		e.replacement = null;
+		e.replacement = trivia ? null : '';
 		return this;
 	}
 

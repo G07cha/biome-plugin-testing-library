@@ -1,0 +1,2544 @@
+{
+ "rule": "no-manual-cleanup",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-manual-cleanup/valid/0",
+   "kind": "valid",
+   "code": "import \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/1",
+   "kind": "valid",
+   "code": "import { cleanup } from \"test-utils\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/2",
+   "kind": "valid",
+   "code": "import { cleanup } from \"@testing-library/angular\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/3",
+   "kind": "valid",
+   "code": "import { render } from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/4",
+   "kind": "valid",
+   "code": "import { render } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/5",
+   "kind": "valid",
+   "code": "import { render } from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/6",
+   "kind": "valid",
+   "code": "import { render } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/7",
+   "kind": "valid",
+   "code": "import { render } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/8",
+   "kind": "valid",
+   "code": "import utils from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/9",
+   "kind": "valid",
+   "code": "import utils from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/10",
+   "kind": "valid",
+   "code": "import utils from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/11",
+   "kind": "valid",
+   "code": "import utils from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/12",
+   "kind": "valid",
+   "code": "import utils from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/13",
+   "kind": "valid",
+   "code": "\n        import utils from \"@testing-library/preact\"\n        utils.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/14",
+   "kind": "valid",
+   "code": "\n        import utils from \"@testing-library/react\"\n        utils.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/15",
+   "kind": "valid",
+   "code": "\n        import utils from \"@testing-library/svelte\"\n        utils.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/16",
+   "kind": "valid",
+   "code": "\n        import utils from \"@testing-library/vue\"\n        utils.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/17",
+   "kind": "valid",
+   "code": "\n        import utils from \"@marko/testing-library\"\n        utils.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/18",
+   "kind": "valid",
+   "code": "const { render, within } = require(\"@testing-library/preact\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/19",
+   "kind": "valid",
+   "code": "const { render, within } = require(\"@testing-library/react\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/20",
+   "kind": "valid",
+   "code": "const { render, within } = require(\"@testing-library/svelte\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/21",
+   "kind": "valid",
+   "code": "const { render, within } = require(\"@testing-library/vue\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/22",
+   "kind": "valid",
+   "code": "const { render, within } = require(\"@marko/testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/23",
+   "kind": "valid",
+   "code": "const { cleanup } = require(\"any-other-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/24",
+   "kind": "valid",
+   "code": "\n        const utils = require(\"any-other-library\")\n        utils.cleanup()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/25",
+   "kind": "valid",
+   "code": "const utils = render(\"something\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/valid/26",
+   "kind": "valid",
+   "code": "const utils = require(moduleName)",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/0",
+   "kind": "invalid",
+   "code": "import { render, cleanup } from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/1",
+   "kind": "invalid",
+   "code": "import { render, cleanup } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/2",
+   "kind": "invalid",
+   "code": "import { render, cleanup } from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/3",
+   "kind": "invalid",
+   "code": "import { render, cleanup } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/4",
+   "kind": "invalid",
+   "code": "import { render, cleanup } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/5",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/preact\"\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 24,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/6",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/react\"\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 24,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/7",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/svelte\"\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 24,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/8",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/vue\"\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 24,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/9",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport { render, cleanup } from \"@marko/testing-library\"\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 24,
+      "endLine": 2,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/10",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/preact\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/11",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/react\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/12",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/svelte\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/13",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t\timport { render, cleanup } from \"@testing-library/vue\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/14",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\t\timport userEvent from \"@testing-library/user-event\"\n\t\t\t\t\t\timport { render, cleanup } from \"@marko/testing-library\"\n\t\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 24,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 24,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/15",
+   "kind": "invalid",
+   "code": "import { cleanup, render } from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/16",
+   "kind": "invalid",
+   "code": "import { cleanup, render } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/17",
+   "kind": "invalid",
+   "code": "import { cleanup, render } from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/18",
+   "kind": "invalid",
+   "code": "import { cleanup, render } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/19",
+   "kind": "invalid",
+   "code": "import { cleanup, render } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/20",
+   "kind": "invalid",
+   "code": "\n        import { render, cleanup } from 'test-utils'\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 26,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 26,
+      "endLine": 2,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/21",
+   "kind": "invalid",
+   "code": "import { cleanup as myCustomCleanup } from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/22",
+   "kind": "invalid",
+   "code": "import { cleanup as myCustomCleanup } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/23",
+   "kind": "invalid",
+   "code": "import { cleanup as myCustomCleanup } from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/24",
+   "kind": "invalid",
+   "code": "import { cleanup as myCustomCleanup } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/25",
+   "kind": "invalid",
+   "code": "import { cleanup as myCustomCleanup } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 10,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/26",
+   "kind": "invalid",
+   "code": "\n        import { cleanup as myCustomCleanup } from 'test-utils'\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 18,
+      "endLine": 2,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/27",
+   "kind": "invalid",
+   "code": "import utils, { cleanup } from \"@testing-library/preact\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 17,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/28",
+   "kind": "invalid",
+   "code": "import utils, { cleanup } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 17,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/29",
+   "kind": "invalid",
+   "code": "import utils, { cleanup } from \"@testing-library/svelte\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 17,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/30",
+   "kind": "invalid",
+   "code": "import utils, { cleanup } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 17,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/31",
+   "kind": "invalid",
+   "code": "import utils, { cleanup } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 17,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/32",
+   "kind": "invalid",
+   "code": "\n        import utils, { cleanup } from 'test-utils'\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 25,
+      "endLine": 2,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/33",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/preact\"\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/34",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/react\"\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/35",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/svelte\"\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/36",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/vue\"\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/37",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@marko/testing-library\"\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/38",
+   "kind": "invalid",
+   "code": "\n        import utils from 'test-utils'\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/39",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/preact\"\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/40",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/react\"\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/41",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/svelte\"\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/42",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@testing-library/vue\"\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/43",
+   "kind": "invalid",
+   "code": "\n        import utils from \"@marko/testing-library\"\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/44",
+   "kind": "invalid",
+   "code": "const { cleanup } = require(\"@testing-library/preact\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 9,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/45",
+   "kind": "invalid",
+   "code": "const { cleanup } = require(\"@testing-library/react\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 9,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/46",
+   "kind": "invalid",
+   "code": "const { cleanup } = require(\"@testing-library/svelte\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 9,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/47",
+   "kind": "invalid",
+   "code": "const { cleanup } = require(\"@testing-library/vue\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 9,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/48",
+   "kind": "invalid",
+   "code": "const { cleanup } = require(\"@marko/testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 1,
+      "column": 9,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/49",
+   "kind": "invalid",
+   "code": "\n        const { render, cleanup } = require('test-utils')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 25,
+      "endLine": 2,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/50",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/preact\")\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/51",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/react\")\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/52",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/svelte\")\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/53",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/vue\")\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/54",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@marko/testing-library\")\n        afterEach(() => utils.cleanup())\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 31,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 31,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/55",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/preact\")\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/56",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/react\")\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/57",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/svelte\")\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/58",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@testing-library/vue\")\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/59",
+   "kind": "invalid",
+   "code": "\n        const utils = require(\"@marko/testing-library\")\n        afterEach(utils.cleanup)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/60",
+   "kind": "invalid",
+   "code": "\n        import { render } from \"@testing-library/preact\";\n        import { cleanup } from \"@testing-library/preact\";\n        afterEach(cleanup);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 18,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/61",
+   "kind": "invalid",
+   "code": "\n        import { render } from \"@testing-library/react\";\n        import { cleanup } from \"@testing-library/react\";\n        afterEach(cleanup);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 18,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/62",
+   "kind": "invalid",
+   "code": "\n        import { render } from \"@testing-library/svelte\";\n        import { cleanup } from \"@testing-library/svelte\";\n        afterEach(cleanup);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 18,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/63",
+   "kind": "invalid",
+   "code": "\n        import { render } from \"@testing-library/vue\";\n        import { cleanup } from \"@testing-library/vue\";\n        afterEach(cleanup);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 18,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/64",
+   "kind": "invalid",
+   "code": "\n        import { render } from \"@marko/testing-library\";\n        import { cleanup } from \"@marko/testing-library\";\n        afterEach(cleanup);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 18,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 18,
+      "endLine": 3,
+      "endColumn": 25,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-manual-cleanup/invalid/65",
+   "kind": "invalid",
+   "code": "\n\t\t\t\timport { cleanup as cleanupVue } from \"@testing-library/vue\";\n\t\t\t\timport { cleanup as cleanupReact } from \"@testing-library/react\";\n\t\t\t\tafterEach(() => { cleanupVue(); cleanupReact(); });\n\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "column": 14,
+      "messageId": "noManualCleanup"
+     },
+     {
+      "line": 3,
+      "column": 14,
+      "messageId": "noManualCleanup"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 2,
+      "column": 14,
+      "endLine": 2,
+      "endColumn": 35,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/no-manual-cleanup",
+      "messageId": "noManualCleanup",
+      "message": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups.",
+      "fatal": false,
+      "line": 3,
+      "column": 14,
+      "endLine": 3,
+      "endColumn": 37,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

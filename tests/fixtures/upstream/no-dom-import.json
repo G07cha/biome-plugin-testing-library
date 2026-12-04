@@ -1,0 +1,2532 @@
+{
+ "rule": "no-dom-import",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-dom-import/valid/0",
+   "kind": "valid",
+   "code": "import { foo } from \"foo\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/1",
+   "kind": "valid",
+   "code": "import \"foo\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/2",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"@testing-library/angular\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/3",
+   "kind": "valid",
+   "code": "import * as testing from \"@testing-library/angular\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/4",
+   "kind": "valid",
+   "code": "import \"@testing-library/angular\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/5",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"react-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/6",
+   "kind": "valid",
+   "code": "import * as testing from \"react-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/7",
+   "kind": "valid",
+   "code": "import \"react-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/8",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/9",
+   "kind": "valid",
+   "code": "import * as testing from \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/10",
+   "kind": "valid",
+   "code": "import \"@testing-library/react\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/11",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"vue-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/12",
+   "kind": "valid",
+   "code": "import * as testing from \"vue-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/13",
+   "kind": "valid",
+   "code": "import \"vue-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/14",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/15",
+   "kind": "valid",
+   "code": "import * as testing from \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/16",
+   "kind": "valid",
+   "code": "import \"@testing-library/vue\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/17",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/18",
+   "kind": "valid",
+   "code": "import * as testing from \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/19",
+   "kind": "valid",
+   "code": "import \"@marko/testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/20",
+   "kind": "valid",
+   "code": "const { foo } = require(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/21",
+   "kind": "valid",
+   "code": "require(\"foo\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/22",
+   "kind": "valid",
+   "code": "require(\"\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/23",
+   "kind": "valid",
+   "code": "require()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/24",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"@testing-library/angular\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/25",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"@testing-library/angular\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/26",
+   "kind": "valid",
+   "code": "require(\"@testing-library/angular\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/27",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"react-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/28",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"react-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/29",
+   "kind": "valid",
+   "code": "require(\"react-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/30",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"@testing-library/react\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/31",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"@testing-library/react\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/32",
+   "kind": "valid",
+   "code": "require(\"@testing-library/react\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/33",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"vue-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/34",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"vue-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/35",
+   "kind": "valid",
+   "code": "require(\"vue-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/36",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"@testing-library/vue\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/37",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"@testing-library/vue\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/38",
+   "kind": "valid",
+   "code": "require(\"@testing-library/vue\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/39",
+   "kind": "valid",
+   "code": "const { fireEvent } = require(\"@marko/testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/40",
+   "kind": "valid",
+   "code": "const { fireEvent: testing } = require(\"@marko/testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/41",
+   "kind": "valid",
+   "code": "require(\"@marko/testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/valid/42",
+   "kind": "valid",
+   "code": "import { fireEvent } from \"test-utils\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/0",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ],
+    "output": null
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/1",
+   "kind": "invalid",
+   "code": "\n      // case: dom-testing-library imported with custom module setting\n      import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "messageId": "noDomImport"
+     }
+    ],
+    "output": null
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/2",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('dom-testing-library')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/angular')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/angular')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/3",
+   "kind": "invalid",
+   "code": "import { fireEvent } from 'dom-testing-library'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/angular'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/angular'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/4",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/angular\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/angular\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/5",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/angular\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/angular\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/6",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('@testing-library/dom')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/angular')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/angular')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/7",
+   "kind": "invalid",
+   "code": "import { fireEvent } from '@testing-library/dom'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/angular'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/angular'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/8",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/angular\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/angular\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/9",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/angular\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/angular\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/10",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('dom-testing-library')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "react-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('react-testing-library')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from react-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('react-testing-library')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/11",
+   "kind": "invalid",
+   "code": "import { fireEvent } from 'dom-testing-library'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "react-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from 'react-testing-library'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from react-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from 'react-testing-library'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/12",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "react-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"react-testing-library\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from react-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"react-testing-library\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/13",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "react-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"react-testing-library\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from react-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"react-testing-library\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/14",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('@testing-library/dom')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/react"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/react')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/react instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/react')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/15",
+   "kind": "invalid",
+   "code": "import { fireEvent } from '@testing-library/dom'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/react"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/react'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/react instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/react'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/16",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/react"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/react\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/react instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/react\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/17",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/react"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/react\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/react instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/react\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/18",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('dom-testing-library')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "vue-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('vue-testing-library')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from vue-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('vue-testing-library')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/19",
+   "kind": "invalid",
+   "code": "import { fireEvent } from 'dom-testing-library'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "vue-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from 'vue-testing-library'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from vue-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from 'vue-testing-library'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/20",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "vue-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"vue-testing-library\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from vue-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"vue-testing-library\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/21",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "vue-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"vue-testing-library\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from vue-testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"vue-testing-library\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/22",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('@testing-library/dom')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/vue"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/vue')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/vue instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@testing-library/vue')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/23",
+   "kind": "invalid",
+   "code": "import { fireEvent } from '@testing-library/dom'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/vue"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/vue'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/vue instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@testing-library/vue'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/24",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/vue"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/vue\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/vue instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@testing-library/vue\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/25",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/vue"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/vue\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/vue instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@testing-library/vue\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/26",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('dom-testing-library')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@marko/testing-library')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@marko/testing-library')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/27",
+   "kind": "invalid",
+   "code": "import { fireEvent } from 'dom-testing-library'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@marko/testing-library'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@marko/testing-library'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/28",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@marko/testing-library\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@marko/testing-library\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/29",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@marko/testing-library\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@marko/testing-library\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/30",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require('@testing-library/dom')",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require('@marko/testing-library')"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require('@marko/testing-library')"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/31",
+   "kind": "invalid",
+   "code": "import { fireEvent } from '@testing-library/dom'",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from '@marko/testing-library'"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from '@marko/testing-library'"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/32",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@marko/testing-library\")"
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": true
+     }
+    ],
+    "output": "const { fireEvent } = require(\"@marko/testing-library\")"
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/33",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "import { fireEvent } from \"@marko/testing-library\""
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": true
+     }
+    ],
+    "output": "import { fireEvent } from \"@marko/testing-library\""
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/34",
+   "kind": "invalid",
+   "code": "import * as testing from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/35",
+   "kind": "invalid",
+   "code": "\n      // case: dom-testing-library wildcard imported with custom module setting\n      import * as testing from \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 53,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/36",
+   "kind": "invalid",
+   "code": "import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/37",
+   "kind": "invalid",
+   "code": "\n      // case: @testing-library/dom imported with custom module setting\n      import { fireEvent } from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 55,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/38",
+   "kind": "invalid",
+   "code": "import * as testing from \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/39",
+   "kind": "invalid",
+   "code": "import \"dom-testing-library\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 29,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/40",
+   "kind": "invalid",
+   "code": "import \"@testing-library/dom\"",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 30,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/41",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 53,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/42",
+   "kind": "invalid",
+   "code": "\n      // case: dom-testing-library required with custom module setting\n      const { fireEvent } = require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 3,
+      "column": 29,
+      "endLine": 3,
+      "endColumn": 59,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/43",
+   "kind": "invalid",
+   "code": "const { fireEvent } = require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 23,
+      "endLine": 1,
+      "endColumn": 54,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/44",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"dom-testing-library\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/angular\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 69,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/angular\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/45",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/dom\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "angular"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/angular"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/angular\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/angular instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 70,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/angular\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/46",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"dom-testing-library\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "react-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"react-testing-library\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from react-testing-library instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 69,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"react-testing-library\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/47",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/dom\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "react"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/react"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/react\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/react instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 70,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/react\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/48",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"dom-testing-library\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "vue-testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"vue-testing-library\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from vue-testing-library instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 69,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"vue-testing-library\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/49",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/dom\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "vue"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@testing-library/vue"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/vue\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @testing-library/vue instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 70,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/vue\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/50",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"dom-testing-library\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@marko/testing-library\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 69,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@marko/testing-library\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/51",
+   "kind": "invalid",
+   "code": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@testing-library/dom\")\n              ",
+   "filename": "MyComponent.test.js",
+   "options": [
+    "marko"
+   ],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "data": {
+       "module": "@marko/testing-library"
+      },
+      "messageId": "noDomImportFramework"
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@marko/testing-library\")\n              "
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImportFramework",
+      "message": "import from DOM Testing Library is restricted, import from @marko/testing-library instead",
+      "fatal": false,
+      "line": 3,
+      "column": 39,
+      "endLine": 3,
+      "endColumn": 70,
+      "hasFix": true
+     }
+    ],
+    "output": "\n                // case: @testing-library/dom required with custom module setting\n                const { fireEvent } = require(\"@marko/testing-library\")\n              "
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/52",
+   "kind": "invalid",
+   "code": "require(\"dom-testing-library\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/53",
+   "kind": "invalid",
+   "code": "require(\"@testing-library/dom\")",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 32,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/54",
+   "kind": "invalid",
+   "code": "\n\t\t\trequire(\"@testing-library/dom\");\n\t\t\trequire(\"@testing-library/react\");",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 2,
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 2,
+      "column": 4,
+      "endLine": 2,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-dom-import/invalid/55",
+   "kind": "invalid",
+   "code": "\n\t\t\timport { render } from '@testing-library/react';\n\t\t\timport { screen } from '@testing-library/dom';",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "messageId": "noDomImport"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-dom-import",
+      "messageId": "noDomImport",
+      "message": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+      "fatal": false,
+      "line": 3,
+      "column": 4,
+      "endLine": 3,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

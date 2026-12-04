@@ -68,6 +68,27 @@ export interface RunOptions {
 	bundlePath?: string;
 	/** Treat these case ids as known invalid JS for Biome (V26). */
 	invalidJs?: ReadonlySet<string>;
+	/** Coverage mode: the bundle must be built with `{ coverage: true }`; hits are added here. */
+	coverage?: CoverageHits;
+}
+
+/** Sparse counters per instrumented file, summed across cases. */
+export type CoverageHits = Record<
+	string,
+	{ s: Record<string, number>; f: Record<string, number>; b: Record<string, number[]> }
+>;
+
+function addHits(into: CoverageHits, from: CoverageHits): void {
+	for (const [file, fc] of Object.entries(from)) {
+		into[file] ??= { s: {}, f: {}, b: {} };
+		const t = into[file];
+		for (const [k, v] of Object.entries(fc.s)) t.s[k] = (t.s[k] ?? 0) + v;
+		for (const [k, v] of Object.entries(fc.f)) t.f[k] = (t.f[k] ?? 0) + v;
+		for (const [k, v] of Object.entries(fc.b)) {
+			const cur = t.b[k] ?? v.map(() => 0);
+			t.b[k] = cur.map((c, i) => c + (v[i] ?? 0));
+		}
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -76,16 +97,55 @@ export interface RunOptions {
 export async function buildBundle(outDir: string, options: { coverage?: boolean } = {}): Promise<string> {
 	const { build } = await import('rolldown');
 	mkdirSync(outDir, { recursive: true });
+	const file = join(outDir, 'factory.mjs');
 	await build({
 		input: join(REPO, 'src/factory.ts'),
 		external: ['@biomejs/runtime/plugin'],
 		platform: 'neutral',
 		logLevel: 'silent',
 		transform: { target: 'es2020' },
-		output: { file: join(outDir, 'factory.mjs'), format: 'esm' },
-		...(options.coverage ? {} : {}),
+		output: { file, format: 'esm', sourcemap: options.coverage ? true : undefined },
 	} as never);
-	return join(outDir, 'factory.mjs');
+	if (options.coverage) {
+		const { createInstrumenter } = await import('istanbul-lib-instrument');
+		const instrumenter = createInstrumenter({
+			esModules: true,
+			produceSourceMap: false,
+			coverageGlobalScope: 'globalThis',
+			coverageGlobalScopeFunc: false,
+		});
+		const map = JSON.parse(readFileSync(`${file}.map`, 'utf8'));
+		const code = instrumenter.instrumentSync(readFileSync(file, 'utf8'), file, map);
+		writeFileSync(file, code);
+		writeFileSync(join(outDir, 'coverage-map.json'), JSON.stringify(instrumenter.lastFileCoverage()));
+	}
+	return file;
+}
+
+/** Rule appended to each plugin in coverage mode: flushes the bundle's counters on the last visit (no exit hook exists). */
+function coverageFlushRule(bundle: string, rule: string): string {
+	return `
+import { defineRule as __d, ast as __a, nodeKinds as __k, registerDiagnostic as __r } from '@biomejs/runtime/plugin';
+import { RULES as __RULES } from ${JSON.stringify(bundle)};
+const __kinds = __RULES.find((r) => r.name === ${JSON.stringify(rule)}).visit;
+const __set = __k(...__kinds.filter((k) => k !== 'JS_MODULE' && k !== 'JS_SCRIPT'));
+let __total = 0, __seen = 0, __root;
+export const zzCoverageFlush = __d({ query: __a('JS_MODULE', 'JS_SCRIPT', ...__kinds), run(node) {
+  if (node.kind === 'JS_MODULE' || node.kind === 'JS_SCRIPT') { __root = node; __seen = 0; __total = 1 + node.descendants(__set).length; }
+  __seen++;
+  if (__seen !== __total) return;
+  const cov = globalThis.__coverage__ || {};
+  const out = {};
+  for (const [file, fc] of Object.entries(cov)) {
+    const s = {}, f = {}, b = {};
+    for (const [k, v] of Object.entries(fc.s)) if (v) s[k] = v;
+    for (const [k, v] of Object.entries(fc.f)) if (v) f[k] = v;
+    for (const [k, v] of Object.entries(fc.b)) if (v.some(Boolean)) b[k] = v;
+    out[file] = { s, f, b };
+  }
+  __r(__root, 'information', '__cov__' + JSON.stringify(out));
+}});
+`;
 }
 
 function caseRelPath(c: HarnessCase): string {
@@ -123,7 +183,9 @@ function writePlugins(dir: string, bundle: string, cases: HarnessCase[], opts: R
 		};
 		writeFileSync(
 			join(dir, 'plugins', `cfg${i}.mjs`),
-			`import { createRules } from ${JSON.stringify(bundle)};\nexport const { ${opts.biomeName} } = createRules(${JSON.stringify(cfg)});\n`,
+			`import { createRules } from ${JSON.stringify(bundle)};\nexport const { ${opts.biomeName} } = createRules(${JSON.stringify(cfg)});\n${
+				opts.coverage ? coverageFlushRule(bundle, opts.rule) : ''
+			}`,
 		);
 	});
 	const overrides = configs.map((_, i) => ({ includes: [`**/cfg${i}/**`], plugins: [`./plugins/cfg${i}.mjs`] }));
@@ -250,6 +312,10 @@ export async function runCases(cases: HarnessCase[], opts: RunOptions): Promise<
 		const byPath = new Map<string, RawDiagnostic[]>();
 		const global: RawDiagnostic[] = [];
 		for (const d of diags) {
+			if (d.message.startsWith('__cov__')) {
+				if (opts.coverage) addHits(opts.coverage, JSON.parse(d.message.slice(7)));
+				continue;
+			}
 			const p = d.location?.path?.replace(/\\/g, '/');
 			if (!p) {
 				global.push(d);

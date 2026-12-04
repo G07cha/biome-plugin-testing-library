@@ -1,0 +1,2764 @@
+{
+ "rule": "fake-rule",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "fake-rule/valid/0",
+   "kind": "valid",
+   "code": "\n      // case: nothing related to Testing Library at all\n      import { shallow } from 'enzyme';\n\n      const wrapper = shallow(<MyComponent />);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/1",
+   "kind": "valid",
+   "code": "\n      // case: nothing related to Testing Library at all (require version)\n      const { shallow } = require('enzyme');\n\n      const wrapper = shallow(<MyComponent />);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/2",
+   "kind": "valid",
+   "code": "\n      // case: render imported from other than custom module\n      import { render } from '@somewhere/else'\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/3",
+   "kind": "valid",
+   "code": "\n      // case: render imported from other than custom module (require version)\n      const { render } = require('@somewhere/else')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/4",
+   "kind": "valid",
+   "code": "\n      // case: prevent import which should trigger an error since it's imported\n      // from other than settings custom module\n      import { foo } from 'report-me'\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/5",
+   "kind": "valid",
+   "code": "\n      // case: prevent import which should trigger an error since it's imported\n      // from other than settings custom module (require version)\n      const { foo } = require('report-me')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/6",
+   "kind": "valid",
+   "code": "\n      // case: import custom module forced to be reported without custom module setting\n      import { foo } from 'custom-module-forced-report'\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/7",
+   "kind": "valid",
+   "code": "\n      // case: aggressive import switched off - imported from non-built-in module\n      import 'report-me';\n      require('report-me');\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/8",
+   "kind": "valid",
+   "code": "\n      import userEvent from 'somewhere-else'\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/9",
+   "kind": "valid",
+   "code": "\n      import '@testing-library/user-event'\n      userEvent.click()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/10",
+   "kind": "valid",
+   "code": "\n      import { click } from '@testing-library/user-event'\n      userEvent.click()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/11",
+   "kind": "valid",
+   "code": "\n      import * as incorrect from '@testing-library/user-event'\n      userEvent.click()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/12",
+   "kind": "valid",
+   "code": "\n      import { userEvent } from 'somewhere-else'\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/13",
+   "kind": "valid",
+   "code": "\n      // case: aggressive render enabled - method not containing \"render\"\n      import { somethingElse } from '@somewhere/else'\n\n      const utils = somethingElse()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/14",
+   "kind": "valid",
+   "code": "\n      // case: aggressive render disabled - method not matching valid render\n      import { customRender } from '@somewhere/else'\n\n      const utils = customRender()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "renderWithRedux"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/15",
+   "kind": "valid",
+   "code": "\n      // case: aggressive render enabled, but module disabled - not coming from TL\n      import { render } from 'somewhere-else'\n\n      const utils = render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/16",
+   "kind": "valid",
+   "code": "\n      // case (render util): aggressive reporting disabled - method with same name\n      // as TL method but not coming from TL module is valid\n      import { render as testingLibraryRender } from 'test-utils'\n      import { render } from 'somewhere-else'\n\n      const utils = render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/17",
+   "kind": "valid",
+   "code": "\n      // case: aggressive module disabled and render coming from non-related module\n      import * as somethingElse from '@somewhere/else'\n      import { render } from '@testing-library/react'\n\n      // somethingElse.render is not coming from any module related to TL\n      const utils = somethingElse.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/18",
+   "kind": "valid",
+   "code": "\n      // case: aggressive render disabled - method not matching custom-renders\n      import { renderWithProviders } from '@somewhere/else'\n\n      const utils = renderWithProviders()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender",
+     "renderWithRedux"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/19",
+   "kind": "valid",
+   "code": "\n      // case: aggressive render switched off\n      import { renderWithProviders } from '@somewhere/else'\n\n      const utils = renderWithProviders()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/20",
+   "kind": "valid",
+   "code": "expect(element).toBeDisabled()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/21",
+   "kind": "valid",
+   "code": "expect(element).toBeEnabled()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/22",
+   "kind": "valid",
+   "code": "element.toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/23",
+   "kind": "valid",
+   "code": "element.not.toBeInTheDocument()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/24",
+   "kind": "valid",
+   "code": "expect(element).not()",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/25",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"getBy*\" variant pattern\n      getSomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/26",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"getBy*\" variant pattern using within\n      within(container).getSomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/27",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"queryBy*\" variant pattern\n      querySomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/28",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"queryBy*\" variant pattern using within\n      within(container).querySomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/29",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"findBy*\" variant pattern\n      findSomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/30",
+   "kind": "valid",
+   "code": "\n      // case: custom method not matching \"findBy*\" variant pattern using within\n      within(container).findSomeElement('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/31",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"getBy*\" query not reported because custom module not imported\n      import { render } from 'other-module'\n      getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/32",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"getBy*\" query not reported because custom module not imported  using within\n      import { render } from 'other-module'\n      within(container).getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/33",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"queryBy*\" query not reported because custom module not imported\n      import { render } from 'other-module'\n      queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/34",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"queryBy*\" query not reported because custom module not imported using within\n      import { render } from 'other-module'\n      within(container).queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/35",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"findBy*\" query not reported because custom module not imported\n      import { render } from 'other-module'\n      findByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/36",
+   "kind": "valid",
+   "code": "\n      // case: built-in \"findBy*\" query not reported because custom module not imported using within\n      import { render } from 'other-module'\n      within(container).findByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/37",
+   "kind": "valid",
+   "code": "// case: custom \"queryBy*\" query not reported (custom-queries not matching)\n      queryByIcon('search')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByComplexText",
+     "findByIcon"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/38",
+   "kind": "valid",
+   "code": "// case: custom \"getBy*\" query not reported (custom-queries not matching)\n      getByIcon('search')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByComplexText",
+     "queryByIcon"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/39",
+   "kind": "valid",
+   "code": "// case: custom \"findBy*\" query not reported (custom-queries not matching)\n      findByIcon('search')",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByComplexText",
+     "getByIcon"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/40",
+   "kind": "valid",
+   "code": "// case: custom queries not reported (aggressive queries switched off)\n      getByIcon('search');\n      queryByIcon('search');\n      findByIcon('search');\n      getAllByIcon('search');\n      queryAllByIcon('search');\n      findAllByIcon('search');\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/41",
+   "kind": "valid",
+   "code": "\n        import { waitFor } from 'some-other-library';\n        test(\n          'aggressive reporting disabled - util waitFor not related to testing library is valid',\n          () => { waitFor() }\n        );\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/42",
+   "kind": "valid",
+   "code": "\n      // case (async util): aggressive reporting disabled - method with same name\n      // as TL method but not coming from TL module is valid\n      import { waitFor as testingLibraryWaitFor } from 'test-utils'\n      import { waitFor } from 'somewhere-else'\n\n        test('this should not be reported', () => {\n        waitFor()\n      });\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/43",
+   "kind": "valid",
+   "code": "\n      // case: not matching any of the custom settings\n      import { renderWithRedux } from 'test-utils'\n      import { render } from 'other-utils'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render()\n      renderWithRedux()\n      getBySomethingElse('foo')\n      queryBySomethingElse('foo')\n      findBySomethingElse('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils",
+    "testing-library/custom-renders": [
+     "customRender"
+    ],
+    "testing-library/custom-queries": [
+     "ByIcon",
+     "ByComplexText"
+    ]
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/44",
+   "kind": "valid",
+   "code": "\n      // case: all settings switched off + only custom utils used\n      import { renderWithRedux } from 'test-utils'\n      import { render } from 'other-utils'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render()\n      renderWithRedux()\n      getBySomethingElse('foo')\n      queryBySomethingElse('foo')\n      findBySomethingElse('foo')\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/45",
+   "kind": "valid",
+   "code": "(window as any).__THING = false;",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/46",
+   "kind": "valid",
+   "code": "thing.method.lastCall.args[0]();",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/47",
+   "kind": "valid",
+   "code": "// edge case when setting jest-dom up in jest config file - using require\n    require('@testing-library/jest-dom')\n\n    foo()\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/valid/48",
+   "kind": "valid",
+   "code": "// edge case when setting jest-dom up in jest config file - using import\n    import '@testing-library/jest-dom'\n\n    foo()\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/0",
+   "kind": "invalid",
+   "code": "\n      // case: import module forced to be reported\n      import { foo } from 'report-me'\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "fakeError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "fakeError",
+      "message": "fake error reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 38,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/1",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from any module by default (aggressive reporting)\n      import { render } from '@somewhere/else'\n      import { somethingElse } from 'another-module'\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 6,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 6,
+      "column": 21,
+      "endLine": 6,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/2",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from Testing Library module\n      import { render } from '@testing-library/react'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/3",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from Testing Library module\n      import { render } from '@marko/testing-library'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/4",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from Testing Library module (require version)\n      const { render } = require('@testing-library/react')\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/5",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from settings custom module\n      import { render } from 'test-utils'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/6",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from settings custom module (require version)\n      const { render } = require('test-utils')\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/7",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from Testing Library module with\n      // settings custom module\n      import { render } from '@testing-library/react'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 8,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 8,
+      "column": 21,
+      "endLine": 8,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/8",
+   "kind": "invalid",
+   "code": "\n      // case: render imported from Testing Library module with\n      // settings custom module (require version)\n      const { render } = require('@testing-library/react')\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 8,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 8,
+      "column": 21,
+      "endLine": 8,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/9",
+   "kind": "invalid",
+   "code": "\n      // case: import custom module forced to be reported with custom module setting\n      import { foo } from 'custom-module-forced-report'\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "custom-module-forced-report"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "fakeError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "fakeError",
+      "message": "fake error reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 56,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/10",
+   "kind": "invalid",
+   "code": "\n      import userEvent from 'somewhere-else'\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/11",
+   "kind": "invalid",
+   "code": "\n      import userEvent from '@testing-library/user-event'\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/12",
+   "kind": "invalid",
+   "code": "\n      import renamed from '@testing-library/user-event'\n      renamed.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 15,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/13",
+   "kind": "invalid",
+   "code": "\n      const userEvent = require('somewhere-else')\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/14",
+   "kind": "invalid",
+   "code": "\n      const userEvent = require('@testing-library/user-event')\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/15",
+   "kind": "invalid",
+   "code": "\n      const renamed = require('@testing-library/user-event')\n      renamed.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 15,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/16",
+   "kind": "invalid",
+   "code": "\n      import { userEvent } from 'test-utils'\n      userEvent.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 17,
+      "endLine": 3,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/17",
+   "kind": "invalid",
+   "code": "\n      import { userEvent as renamed } from 'test-utils'\n      renamed.click(element)\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 15,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 3,
+      "column": 15,
+      "endLine": 3,
+      "endColumn": 20,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/18",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render enabled - Testing Library render\n      import { render } from '@testing-library/react'\n\n      const utils = render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 21,
+      "endLine": 5,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/19",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render enabled - Testing Library render wildcard imported\n      import * as rtl from '@testing-library/react'\n\n      const utils = rtl.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 25,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 25,
+      "endLine": 5,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/20",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render enabled - any method containing \"render\"\n      import { someRender } from '@somewhere/else'\n\n      const utils = someRender()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 21,
+      "endLine": 5,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/21",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render disabled - Testing Library render\n      import { render } from '@testing-library/react'\n\n      const utils = render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 21,
+      "endLine": 5,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/22",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render disabled - valid custom render\n      import { customRender } from 'test-utils'\n\n      const utils = customRender()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender",
+     "renderWithRedux"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 21,
+      "endLine": 5,
+      "endColumn": 33,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/23",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive render disabled - default render from custom module\n      import { render } from 'test-utils'\n\n      const utils = render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender",
+     "renderWithRedux"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 21,
+      "endLine": 5,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/24",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive module disabled and render wildcard-imported from related module\n      import * as rtl from '@testing-library/react'\n\n      const utils = rtl.render()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 25,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 25,
+      "endLine": 5,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/25",
+   "kind": "invalid",
+   "code": "\n      // case: matching all custom settings\n      import { render } from 'test-utils'\n      import { somethingElse } from 'another-module'\n      const foo = require('bar')\n\n      const utils = render();\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 7,
+      "column": 21,
+      "messageId": "renderError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 7,
+      "column": 21,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/26",
+   "kind": "invalid",
+   "code": "\n      // case: presence matcher .toBeInTheDocument forced to be reported\n      expect(element).toBeInTheDocument()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "presenceAssertError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "presenceAssertError",
+      "message": "some error related to presence assert reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/27",
+   "kind": "invalid",
+   "code": "\n      // case: absence matcher .not.toBeInTheDocument forced to be reported\n      expect(element).not.toBeInTheDocument()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "absenceAssertError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "absenceAssertError",
+      "message": "some error related to absence assert reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/28",
+   "kind": "invalid",
+   "code": "\n      // case: presence matcher .not.toBeNull forced to be reported\n      expect(element).not.toBeNull()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "presenceAssertError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "presenceAssertError",
+      "message": "some error related to presence assert reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/29",
+   "kind": "invalid",
+   "code": "\n      // case: absence matcher .toBeNull forced to be reported\n      expect(element).toBeNull()\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "absenceAssertError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "absenceAssertError",
+      "message": "some error related to absence assert reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 31,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/30",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from 'test-utils';\n        test(\n          'aggressive reporting enabled - util waitFor reported no matter where is coming from',\n          () => { waitFor() }\n        );\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 19,
+      "messageId": "asyncUtilError",
+      "data": {
+       "utilName": "waitFor"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "asyncUtilError",
+      "message": "some error related to waitFor async util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 19,
+      "endLine": 5,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/31",
+   "kind": "invalid",
+   "code": "\n        import { waitFor } from 'test-utils';\n        test(\n          'aggressive reporting disabled - util waitFor related to testing library',\n          () => { waitFor() }\n        );\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 5,
+      "column": 19,
+      "messageId": "asyncUtilError",
+      "data": {
+       "utilName": "waitFor"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "asyncUtilError",
+      "message": "some error related to waitFor async util reported",
+      "fatal": false,
+      "line": 5,
+      "column": 19,
+      "endLine": 5,
+      "endColumn": 26,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/32",
+   "kind": "invalid",
+   "code": "\n        // case: aggressive reporting disabled - waitFor from wildcard import related to TL\n        import * as tl from 'test-utils'\n        tl.waitFor(() => {})\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "column": 12,
+      "messageId": "asyncUtilError",
+      "data": {
+       "utilName": "waitFor"
+      }
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "asyncUtilError",
+      "message": "some error related to waitFor async util reported",
+      "fatal": false,
+      "line": 4,
+      "column": 12,
+      "endLine": 4,
+      "endColumn": 19,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/33",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"getBy*\" query reported without import (aggressive reporting)\n      getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "getByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/34",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"getBy*\" query reported without import using within (aggressive reporting)\n      within(container).getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "getByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 34,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/35",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"queryBy*\" query reported without import (aggressive reporting)\n      queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "queryByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "queryByError",
+      "message": "some error related to queryBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/36",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"queryBy*\" query reported without import using within (aggressive reporting)\n      within(container).queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "queryByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "queryByError",
+      "message": "some error related to queryBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/37",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"findBy*\" query reported without import (aggressive reporting)\n      findByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "findByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "findByError",
+      "message": "some error related to findBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/38",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"findBy*\" query reported without import using within (aggressive reporting)\n      within(container).findByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "findByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "findByError",
+      "message": "some error related to findBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/39",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"queryBy*\" query reported (aggressive reporting disabled)\n      queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByIcon"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "queryByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "queryByError",
+      "message": "some error related to queryBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/40",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"queryBy*\" query reported (aggressive reporting disabled)\n      within(container).queryByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByIcon"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "queryByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "queryByError",
+      "message": "some error related to queryBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/41",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"findBy*\" query reported (aggressive reporting disabled)\n      findByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByIcon"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "findByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "findByError",
+      "message": "some error related to findBy reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/42",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"queryBy*\" query reported without import (aggressive reporting)\n      queryByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/43",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"queryBy*\" query reported without import using within (aggressive reporting)\n      within(container).queryByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/44",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"findBy*\" query reported without import (aggressive reporting)\n      findByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/45",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"findBy*\" query reported without import using within (aggressive reporting)\n      within(container).findByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/46",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"queryBy*\" query reported without import (custom-queries set)\n      queryByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "queryByIcon",
+     "ByComplexText"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 18,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/47",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"queryBy*\" query reported without import using within (custom-queries set)\n      within(container).queryByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByIcon",
+     "ByComplexText"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 36,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/48",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"findBy*\" query reported without import (custom-queries set)\n      findByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "queryByIcon",
+     "ByComplexText",
+     "findByIcon"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 17,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/49",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"findBy*\" query reported without import using within (custom-queries set)\n      within(container).findByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-queries": [
+     "ByIcon",
+     "ByComplexText"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 3,
+      "column": 25,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 35,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/50",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"getBy*\" query reported with custom module + Testing Library package import\n      import { render } from '@testing-library/react'\n      getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "column": 7,
+      "messageId": "getByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 4,
+      "column": 7,
+      "endLine": 4,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/51",
+   "kind": "invalid",
+   "code": "\n      // case: built-in \"getBy*\" query reported with custom module + custom module import\n      import { render } from 'test-utils'\n      getByRole('button')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "column": 7,
+      "messageId": "getByError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 4,
+      "column": 7,
+      "endLine": 4,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/52",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"getBy*\" query reported with custom module + Testing Library package import\n      import { render } from '@testing-library/react'\n      getByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 4,
+      "column": 7,
+      "endLine": 4,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/53",
+   "kind": "invalid",
+   "code": "\n      // case: custom \"getBy*\" query reported with custom module + custom module import\n      import { render } from 'test-utils'\n      getByIcon('search')\n    ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "test-utils"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 4,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 4,
+      "column": 7,
+      "endLine": 4,
+      "endColumn": 16,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/54",
+   "kind": "invalid",
+   "code": "\n      // case: aggressive reporting disabled - matching all custom settings\n      import { renderWithRedux, waitFor, screen } from 'test-utils'\n      import { findByComplexText } from 'custom-queries'\n\n      const { getByRole, getAllByIcon } = renderWithRedux()\n      const el = getByRole('button')\n      const iconButtons = getAllByIcon('search')\n      waitFor(() => {})\n      findByComplexText('foo')\n\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/custom-renders": [
+     "customRender",
+     "renderWithRedux"
+    ],
+    "testing-library/utils-module": "test-utils",
+    "testing-library/custom-queries": [
+     "ByIcon",
+     "findByComplexText"
+    ]
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 6,
+      "column": 43,
+      "messageId": "renderError"
+     },
+     {
+      "line": 7,
+      "column": 18,
+      "messageId": "getByError"
+     },
+     {
+      "line": 8,
+      "column": 27,
+      "messageId": "customQueryError"
+     },
+     {
+      "line": 9,
+      "column": 7,
+      "messageId": "asyncUtilError",
+      "data": {
+       "utilName": "waitFor"
+      }
+     },
+     {
+      "line": 10,
+      "column": 7,
+      "messageId": "customQueryError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 6,
+      "column": 43,
+      "endLine": 6,
+      "endColumn": 58,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 7,
+      "column": 18,
+      "endLine": 7,
+      "endColumn": 27,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 8,
+      "column": 27,
+      "endLine": 8,
+      "endColumn": 39,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "asyncUtilError",
+      "message": "some error related to waitFor async util reported",
+      "fatal": false,
+      "line": 9,
+      "column": 7,
+      "endLine": 9,
+      "endColumn": 14,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "customQueryError",
+      "message": "some error related to a customQuery reported",
+      "fatal": false,
+      "line": 10,
+      "column": 7,
+      "endLine": 10,
+      "endColumn": 24,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "fake-rule/invalid/55",
+   "kind": "invalid",
+   "code": "\n      // case: built-in utils reported when all aggressive reporting completely switched off\n      import { render, screen, waitFor } from '@testing-library/react';\n      import userEvent from '@testing-library/user-event'\n\n      const utils = render();\n      const el = utils.getByText('foo');\n      screen.findByRole('button');\n      waitFor();\n      userEvent.click(el);\n      ",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {
+    "testing-library/utils-module": "off",
+    "testing-library/custom-renders": "off",
+    "testing-library/custom-queries": "off"
+   },
+   "expected": {
+    "errors": [
+     {
+      "line": 6,
+      "column": 21,
+      "messageId": "renderError"
+     },
+     {
+      "line": 7,
+      "column": 24,
+      "messageId": "getByError"
+     },
+     {
+      "line": 8,
+      "column": 14,
+      "messageId": "findByError"
+     },
+     {
+      "line": 9,
+      "column": 7,
+      "messageId": "asyncUtilError"
+     },
+     {
+      "line": 10,
+      "column": 17,
+      "messageId": "userEventError"
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "renderError",
+      "message": "some error related to render util reported",
+      "fatal": false,
+      "line": 6,
+      "column": 21,
+      "endLine": 6,
+      "endColumn": 27,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "getByError",
+      "message": "some error related to getBy reported",
+      "fatal": false,
+      "line": 7,
+      "column": 24,
+      "endLine": 7,
+      "endColumn": 33,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "findByError",
+      "message": "some error related to findBy reported",
+      "fatal": false,
+      "line": 8,
+      "column": 14,
+      "endLine": 8,
+      "endColumn": 24,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "asyncUtilError",
+      "message": "some error related to waitFor async util reported",
+      "fatal": false,
+      "line": 9,
+      "column": 7,
+      "endLine": 9,
+      "endColumn": 14,
+      "hasFix": false
+     },
+     {
+      "ruleId": "tl/fake-rule",
+      "messageId": "userEventError",
+      "message": "some error related to userEvent reported",
+      "fatal": false,
+      "line": 10,
+      "column": 17,
+      "endLine": 10,
+      "endColumn": 22,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}

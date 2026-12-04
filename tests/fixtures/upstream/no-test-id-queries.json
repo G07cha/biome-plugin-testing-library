@@ -1,0 +1,2010 @@
+{
+ "rule": "no-test-id-queries",
+ "upstreamCommit": "6f5c603",
+ "cases": [
+  {
+   "id": "no-test-id-queries/valid/0",
+   "kind": "valid",
+   "code": "\n\t\timport { render } from '@testing-library/react';\n\n\t\ttest('test', async () => {\n\t\t\tconst { getByRole } = render(<MyComponent />);\n\n\t\t\texpect(getByRole('button')).toBeInTheDocument();\n\t\t});\n\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/valid/1",
+   "kind": "valid",
+   "code": "\n\t\timport { render } from '@testing-library/react';\n\n\t\ttest('test', async () => {\n\t\t\trender(<MyComponent />);\n\n\t\t\texpect(getTestId('button')).toBeInTheDocument();\n\t\t});\n\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "golden": {
+    "errors": [],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/0",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/1",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 46,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/2",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 41,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/3",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/4",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/5",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/6",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/7",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 51,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/8",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/9",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/10",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 43,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/11",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/dom';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/12",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/13",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 46,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/14",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 41,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/15",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/16",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/17",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/18",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/19",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 51,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/20",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/21",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/22",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 43,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/23",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/angular';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/24",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/25",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 46,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/26",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 41,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/27",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/28",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/29",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/30",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/31",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 51,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/32",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/33",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/34",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 43,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/35",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/react';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/36",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/37",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 46,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/38",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 41,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/39",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/40",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/41",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/42",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/43",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 51,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/44",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/45",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/46",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 43,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/47",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@testing-library/vue';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/48",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 39,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/49",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 46,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/50",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 41,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/51",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 48,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/52",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { getAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 42,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/53",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.getAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 49,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/54",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { queryAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 44,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/55",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.queryAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 51,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/56",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 40,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/57",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 47,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/58",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\tconst { findAllByTestId } = render(<MyComponent />);\n\n\t\t\t\t\t\texpect(findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 43,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  },
+  {
+   "id": "no-test-id-queries/invalid/59",
+   "kind": "invalid",
+   "code": "\n\t\t\t\t\timport { render, screen } from '@marko/testing-library';\n\n\t\t\t\t\ttest('test', async () => {\n\t\t\t\t\t\trender(<MyComponent />);\n\n\t\t\t\t\t\texpect(screen.findAllByTestId('my-test-id')).toBeInTheDocument();\n\t\t\t\t\t});\n\t\t\t\t",
+   "filename": "MyComponent.test.js",
+   "options": [],
+   "settings": {},
+   "expected": {
+    "errors": [
+     {
+      "messageId": "noTestIdQueries",
+      "line": 7,
+      "column": 14
+     }
+    ]
+   },
+   "golden": {
+    "errors": [
+     {
+      "ruleId": "tl/no-test-id-queries",
+      "messageId": "noTestIdQueries",
+      "message": "Using `data-testid` queries is not recommended. Use a more descriptive query instead.",
+      "fatal": false,
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 50,
+      "hasFix": false
+     }
+    ],
+    "output": null
+   }
+  }
+ ]
+}
