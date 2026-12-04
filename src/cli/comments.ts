@@ -42,7 +42,7 @@ function parseDirective(line: string): Directive | undefined {
 	if (!m || m.index === undefined) return undefined;
 	const block = m[1] === '/*';
 	if (block && !m[4]) return undefined; // multi-line block comments aren't handled
-	let body = m[3] ?? '';
+	let body = m[3]!; // `([^\n]*?)` always participates in the match
 	let reason: string | undefined;
 	const dash = body.search(/\s--\s/);
 	if (dash >= 0) {

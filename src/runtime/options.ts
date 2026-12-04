@@ -79,7 +79,7 @@ function deepMerge(base: Record<string, unknown>, override: Record<string, unkno
 
 /** typescript-eslint `applyDefault`: deep-merges user options over defaults, per position. */
 export function applyDefault<O extends readonly unknown[]>(defaults: O, user: readonly unknown[] | undefined): O {
-	const out = JSON.parse(JSON.stringify(defaults ?? [])) as unknown[];
+	const out = JSON.parse(JSON.stringify(defaults)) as unknown[];
 	if (!user) return out as unknown as O;
 	user.forEach((opt, i) => {
 		if (opt === undefined) return;

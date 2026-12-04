@@ -121,4 +121,114 @@ describe('buildConfiguredModule', () => {
 		expect(r.source).toContain('"no-node-access": [\n\t\t\t2,');
 		expect(r.source).toContain('"testing-library/utils-module": "test-utils"');
 	});
+
+	it('warns when no testing-library rule is enabled', () => {
+		const r = buildConfiguredModule({}, './f.js');
+		expect(r.exports).toEqual([]);
+		expect(r.warnings).toEqual(['no enabled testing-library rules found in the ESLint config']);
+		expect(r.source).toContain('\ncreateRules({\n\trules: {},\n});\n');
+	});
+});
+
+describe('migrateComments directive forms', () => {
+	const C = `${P}/noContainer`;
+
+	it('keeps non-testing-library rules and the description in block comments', () => {
+		expect(
+			migrateComments('/* eslint-disable-next-line testing-library/no-container, no-console -- why */\nx();').code,
+		).toBe(`// biome-ignore ${C}: why\n/* eslint-disable-next-line no-console -- why */\nx();`);
+	});
+
+	it('uses the default reason for an empty description', () => {
+		expect(migrateComments('/* eslint-disable-next-line testing-library/no-container --  */\nx();').code).toBe(
+			`// biome-ignore ${C}: migrated from eslint-disable\nx();`,
+		);
+	});
+
+	it('leaves unterminated block comments alone', () => {
+		const src = '/* eslint-disable testing-library/no-container\n */\nx();';
+		expect(migrateComments(src)).toEqual({ code: src, changed: 0, warnings: [] });
+	});
+
+	it('does not migrate eslint-disable-next-line after code', () => {
+		const src = 'x(); // eslint-disable-next-line testing-library/no-container';
+		const r = migrateComments(src);
+		expect(r.code).toBe(src);
+		expect(r.changed).toBe(0);
+		expect(r.warnings).toEqual(['line 1: eslint-disable-next-line after code; not migrated']);
+	});
+
+	it('keeps other rules of eslint-disable-line on the line', () => {
+		expect(migrateComments('x(); // eslint-disable-line testing-library/no-container, no-console').code).toBe(
+			`// biome-ignore ${C}: migrated from eslint-disable\nx(); // eslint-disable-line no-console`,
+		);
+	});
+
+	it('keeps other rules of a range disable and ends ranges on eslint-enable', () => {
+		const src = [
+			'x();',
+			'/* eslint-disable testing-library/no-container, no-console */',
+			'a();',
+			'/* eslint-enable testing-library/no-container, no-console */',
+			'b();',
+			'/* eslint-disable testing-library/no-container */',
+			'c();',
+			'/* eslint-enable testing-library/no-container */',
+			'/* eslint-enable no-console */',
+			'/* eslint-enable */',
+		].join('\n');
+		expect(migrateComments(src).code).toBe(
+			[
+				'x();',
+				`// biome-ignore-start ${C}: migrated from eslint-disable`,
+				'/* eslint-disable no-console */',
+				'a();',
+				`// biome-ignore-end ${C}: migrated from eslint-disable`,
+				'/* eslint-enable no-console */',
+				'b();',
+				`// biome-ignore-start ${C}: migrated from eslint-disable`,
+				'c();',
+				`// biome-ignore-end ${C}: migrated from eslint-disable`,
+				'/* eslint-enable no-console */',
+				'/* eslint-enable */',
+			].join('\n'),
+		);
+	});
+
+	it('ends every open range on a rule-less eslint-enable, keeping it for other rules', () => {
+		const src = ['x();', '// eslint-disable testing-library/no-container', 'a();', '// eslint-enable', 'b();'].join(
+			'\n',
+		);
+		expect(migrateComments(src).code).toBe(
+			[
+				'x();',
+				`// biome-ignore-start ${C}: migrated from eslint-disable`,
+				'a();',
+				`// biome-ignore-end ${C}: migrated from eslint-disable`,
+				'// eslint-enable',
+				'b();',
+			].join('\n'),
+		);
+	});
+
+	it('closes ranges still open at the end of a file without a final newline', () => {
+		expect(migrateComments('x();\n// eslint-disable testing-library/no-container\na();').code).toBe(
+			`x();\n// biome-ignore-start ${C}: migrated from eslint-disable\na();\n// biome-ignore-end ${C}: migrated from eslint-disable`,
+		);
+	});
+
+	it('treats code before an unrelated directive as code', () => {
+		const src = 'x(); // eslint-disable-line no-console\n// eslint-disable testing-library/no-container\na();\n';
+		expect(migrateComments(src).code).toBe(
+			`x(); // eslint-disable-line no-console\n// biome-ignore-start ${C}: migrated from eslint-disable\na();\n// biome-ignore-end ${C}: migrated from eslint-disable\n`,
+		);
+	});
+
+	it('warns only for rule-less directives that disable following lines', () => {
+		const r = migrateComments('x(); // eslint-disable-line\n// eslint-disable-next-line\ny();');
+		expect(r.changed).toBe(0);
+		expect(r.warnings).toEqual([
+			'line 2: eslint-disable-next-line without rules disables testing-library rules too; not migrated',
+		]);
+	});
 });

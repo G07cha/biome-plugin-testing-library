@@ -29,21 +29,54 @@ export async function writeBiomeCoverage(bundleDir: string, hits: CoverageHits, 
 }
 
 type FileData = libCoverage.FileCoverageData;
-const locKey = (l: { start: { line: number; column: number }; end: { line: number; column: number } }) =>
-	`${l.start.line}:${l.start.column}-${l.end.line}:${l.end.column}`;
+type Loc = { start: { line: number; column: number }; end: { line: number; column: number } };
+const locKey = (l: Loc) => `${l.start.line}:${l.start.column}-${l.end.line}:${l.end.column}`;
+const startKey = (l: Loc) => `${l.start.line}:${l.start.column}`;
+
+/**
+ * Finds `extra`'s value for a `base` location: the exact location, else the same start position
+ * when it is unique on both sides (the bundle's source map can end a multi-line statement on
+ * another line than the TypeScript source does).
+ */
+function locator<T>(base: Loc[], extra: [Loc, T][]): (l: Loc) => T | undefined {
+	const exact = new Map(extra.map(([l, v]) => [locKey(l), v]));
+	const count = (locs: Loc[]) => {
+		const n = new Map<string, number>();
+		for (const l of locs) n.set(startKey(l), (n.get(startKey(l)) ?? 0) + 1);
+		return n;
+	};
+	const baseStarts = count(base);
+	const extraStarts = count(extra.map(([l]) => l));
+	const byStart = new Map(extra.map(([l, v]) => [startKey(l), v]));
+	return (l) => {
+		const hit = exact.get(locKey(l));
+		if (hit !== undefined) return hit;
+		const s = startKey(l);
+		return baseStarts.get(s) === 1 && extraStarts.get(s) === 1 ? byStart.get(s) : undefined;
+	};
+}
 
 /**
  * Adds `extra`'s hits to `base` by source location: both come from different instrumentations
  * (source-mapped bundle vs. direct TS), so counter ids don't line up. Unmatched items are ignored.
  */
 function mergeByLocation(base: FileData, extra: FileData): void {
-	const stmts = new Map(Object.entries(extra.statementMap).map(([k, l]) => [locKey(l), extra.s[k] ?? 0]));
-	for (const [k, l] of Object.entries(base.statementMap)) base.s[k] = (base.s[k] ?? 0) + (stmts.get(locKey(l)) ?? 0);
-	const fns = new Map(Object.entries(extra.fnMap).map(([k, f]) => [locKey(f.loc), extra.f[k] ?? 0]));
-	for (const [k, f] of Object.entries(base.fnMap)) base.f[k] = (base.f[k] ?? 0) + (fns.get(locKey(f.loc)) ?? 0);
-	const branches = new Map(Object.entries(extra.branchMap).map(([k, b]) => [locKey(b.loc), extra.b[k] ?? []]));
+	const stmt = locator(
+		Object.values(base.statementMap),
+		Object.entries(extra.statementMap).map(([k, l]) => [l, extra.s[k] ?? 0]),
+	);
+	for (const [k, l] of Object.entries(base.statementMap)) base.s[k] = (base.s[k] ?? 0) + (stmt(l) ?? 0);
+	const fn = locator(
+		Object.values(base.fnMap).map((f) => f.loc),
+		Object.entries(extra.fnMap).map(([k, f]) => [f.loc, extra.f[k] ?? 0]),
+	);
+	for (const [k, f] of Object.entries(base.fnMap)) base.f[k] = (base.f[k] ?? 0) + (fn(f.loc) ?? 0);
+	const branch = locator(
+		Object.values(base.branchMap).map((b) => b.loc),
+		Object.entries(extra.branchMap).map(([k, b]) => [b.loc, extra.b[k] ?? []]),
+	);
 	for (const [k, b] of Object.entries(base.branchMap)) {
-		const other = branches.get(locKey(b.loc));
+		const other = branch(b.loc);
 		if (other && other.length === base.b[k]?.length) base.b[k] = base.b[k]!.map((v, i) => v + (other[i] ?? 0));
 	}
 }

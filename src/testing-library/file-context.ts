@@ -11,7 +11,7 @@ import {
 	SHORTHAND_IMPORT_SPECIFIER,
 	VARIABLE_DECLARATOR,
 } from '../cst/kinds';
-import { type AnyNode, callArgs, esParent, identName, isIdentifier, type Node, stringValue } from '../cst/nav';
+import { type AnyNode, callArgs, esParent, identName, isIdentifier, type Node, stringValue, unquote } from '../cst/nav';
 import type { SemanticModel } from '../runtime/api';
 import { nodeKinds } from '../runtime/api';
 import {
@@ -43,10 +43,8 @@ export interface FoundSpecifier {
 	node: Node;
 }
 
-function importSourceOf(imp: Node): string | undefined {
-	const clause = (imp as AnyNode).importClause as Node | undefined;
-	const tok = (clause as AnyNode)?.source?.token('valueToken');
-	return tok ? tok.text.slice(1, -1) : undefined;
+function importSourceOf(imp: Node): string {
+	return unquote((imp as AnyNode).importClause.source.text);
 }
 
 /** Per-file facts computed once on the root visit (§4.2). */
@@ -106,7 +104,6 @@ export class FileContext {
 		for (const node of this.root.descendants(IMPORT_OR_CALL)) {
 			if (IMPORT.has(node)) {
 				const source = importSourceOf(node);
-				if (source === undefined) continue;
 				const mod: ImportModule = { type: 'import', node, source };
 				if (isOfficialTestingLibraryModule(source)) this.importedTestingLibraryNodes.push(mod);
 				if (!this.importedCustomModuleNode && isCustomTestingLibraryModule(source, customModule)) {
@@ -149,10 +146,6 @@ export class FileContext {
 		return this.importedTestingLibraryNodes[0] ?? null;
 	}
 
-	getTestingLibraryImportName(): string | undefined {
-		return this.importedTestingLibraryNodes[0]?.source;
-	}
-
 	getCustomModuleImportName(): string | undefined {
 		return this.importedCustomModuleNode?.source;
 	}
@@ -193,8 +186,7 @@ export class FileContext {
 /** Upstream `findImportSpecifier`. */
 export function findImportSpecifier(name: string, mod: ImportModule): FoundSpecifier | undefined {
 	if (mod.type === 'import') {
-		const clause = (mod.node as AnyNode).importClause as Node | undefined;
-		if (!clause) return undefined;
+		const clause = (mod.node as AnyNode).importClause as Node;
 		const specs = clause.descendants(
 			nodeKinds('JS_NAMED_IMPORT_SPECIFIER', 'JS_SHORTHAND_NAMED_IMPORT_SPECIFIER', 'JS_NAMESPACE_IMPORT_SPECIFIER'),
 		);
@@ -203,26 +195,21 @@ export function findImportSpecifier(name: string, mod: ImportModule): FoundSpeci
 				const local = (s.localName as Node | undefined)?.text;
 				if (local === name) return { type: 'named', local, imported: local, node: s };
 			} else if (NAMED_IMPORT_SPECIFIER.has(s)) {
-				const nameTok = (s.name as Node | undefined)?.token('value');
-				if (nameTok?.kind !== 'IDENT') continue; // `import { "a" as b }` has no Identifier
-				const local = (s.localName as Node | undefined)?.text;
-				if (local === undefined) continue;
-				if (nameTok.text === name || local === name) {
-					return { type: 'named', local, imported: nameTok.text, node: s };
-				}
+				const imported = (s.name as Node).text;
+				if (imported.startsWith('"') || imported.startsWith("'")) continue; // `import { "a" as b }` has no Identifier
+				const local = (s.localName as Node).text;
+				if (imported === name || local === name) return { type: 'named', local, imported, node: s };
 			}
 		}
 		const ns = specs.find((s) => NAMESPACE_IMPORT_SPECIFIER.has(s));
 		if (ns) {
-			const local = ((ns as AnyNode).localName as Node | undefined)?.text ?? '';
-			return { type: 'namespace', local, node: ns };
+			return { type: 'namespace', local: (ns as AnyNode).localName.text as string, node: ns };
 		}
 		return undefined;
 	}
 	const declarator = esParent(mod.node);
 	if (!declarator || !VARIABLE_DECLARATOR.has(declarator)) return undefined;
-	const id = (declarator as AnyNode).id as Node | undefined;
-	if (!id) return undefined;
+	const id = (declarator as AnyNode).id as Node;
 	if (BINDING_IDENT.has(id)) return { type: 'identifier', local: id.text, node: id };
 	if (!OBJECT_BINDING_PATTERN.has(id)) return undefined;
 	for (const prop of (id as AnyNode).properties as readonly Node[]) {
@@ -242,11 +229,6 @@ export function findImportSpecifier(name: string, mod: ImportModule): FoundSpeci
 		}
 	}
 	return undefined;
-}
-
-/** Upstream `hasImportMatch`. */
-export function hasImportMatch(spec: FoundSpecifier, name: string): boolean {
-	return spec.local === name;
 }
 
 export { DEFAULT_IMPORT_SPECIFIER };

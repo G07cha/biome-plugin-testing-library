@@ -48,18 +48,15 @@ export class Fixer {
 
 	/** Inserts `text` right before `el` (after its leading trivia). */
 	insertTextBefore(el: Element, text: string): this {
-		const tok = firstToken(el);
-		if (!tok) throw new FixConflictError('insertTextBefore: element has no tokens');
-		const e = this.edit(tok);
+		// every node has at least one token
+		const e = this.edit(firstToken(el) as Token);
 		e.prefix = e.prefix + text;
 		return this;
 	}
 
 	/** Inserts `text` right after `el` (before its trailing trivia). */
 	insertTextAfter(el: Element, text: string): this {
-		const tok = lastToken(el);
-		if (!tok) throw new FixConflictError('insertTextAfter: element has no tokens');
-		const e = this.edit(tok);
+		const e = this.edit(lastToken(el) as Token);
 		e.suffix = text + e.suffix;
 		return this;
 	}
@@ -72,9 +69,7 @@ export class Fixer {
 			e.replacement = text;
 			return this;
 		}
-		const toks = tokens(el).filter((t) => t.kind !== 'EOF');
-		if (toks.length === 0) throw new FixConflictError('replaceText: node has no tokens');
-		const [first, ...rest] = toks as [Token, ...Token[]];
+		const [first, ...rest] = tokens(el).filter((t) => t.kind !== 'EOF') as [Token, ...Token[]];
 		const fe = this.edit(first);
 		if (fe.replacement !== undefined) throw new FixConflictError('token replaced twice');
 		fe.replacement = text;

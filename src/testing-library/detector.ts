@@ -1,4 +1,4 @@
-import { CALL, COMPUTED_MEMBER, MEMBER, STATIC_MEMBER } from '../cst/kinds';
+import { CALL, MEMBER, STATIC_MEMBER } from '../cst/kinds';
 import {
 	type AnyNode,
 	asIdentifier,
@@ -72,40 +72,23 @@ export class Detector {
 		return skipRuleReportingCheck || this.file.isTestingLibraryImported();
 	}
 
-	isAggressiveModuleReportingEnabled(): boolean {
-		return this.file.isAggressiveModuleReportingEnabled();
-	}
-
 	/**
-	 * Whether the root identifier of `node`'s chain is imported from a Testing
-	 * Library module (official or `utils-module`), resolved through its binding.
+	 * Resolves the root identifier of `node`'s chain through its binding:
+	 * `originalName` is the imported name of a renamed TL import (`import { a as b }`),
+	 * `fromTestingLibrary` whether it is imported (not type-only, not default) from a
+	 * Testing Library module (official or `utils-module`). Undefined without a root identifier.
 	 */
-	isNodeComingFromTestingLibrary(node: Node): boolean {
-		const ref = propertyIdentifier(node.kind === 'JS_NAME' ? referenceNode(node) : node);
-		if (!ref) return false;
-		const o = origin(this.file.model, ref);
-		if (!o || o === 'local' || o.typeOnly || o.kind === 'default') return false;
-		return isTestingLibraryModule(o.source, this.file.customModuleSetting);
-	}
-
-	/** Import origin of the chain root of `node` when it comes from a TL module. */
 	private testingLibraryOrigin(node: Node) {
-		const refNode = referenceNode(node);
-		const ref = propertyIdentifier(refNode);
-		if (!ref) return { ref: undefined, originalName: undefined };
+		const ref = propertyIdentifier(referenceNode(node));
+		if (!ref) return undefined;
 		const o = origin(this.file.model, ref);
-		let originalName: string | undefined;
-		if (
-			o &&
-			o !== 'local' &&
-			o.kind === 'named' &&
-			o.imported &&
-			o.imported !== o.local &&
-			isTestingLibraryModule(o.source, this.file.customModuleSetting)
-		) {
-			originalName = o.imported;
+		if (!o || o === 'local' || !isTestingLibraryModule(o.source, this.file.customModuleSetting)) {
+			return { originalName: undefined, fromTestingLibrary: false };
 		}
-		return { ref, originalName };
+		return {
+			originalName: o.kind === 'named' && o.imported !== o.local ? (o.imported as string) : undefined,
+			fromTestingLibrary: !o.typeOnly && o.kind !== 'default',
+		};
 	}
 
 	/** Upstream `isPotentialTestingLibraryFunction`. */
@@ -114,11 +97,10 @@ export class Detector {
 		matches: (name: string, originalName?: string) => boolean,
 	): boolean {
 		if (!node) return false;
-		const { ref, originalName } = this.testingLibraryOrigin(node);
-		if (!ref) return false;
-		if (!matches(identName(node), originalName)) return false;
-		if (this.file.isAggressiveModuleReportingEnabled()) return true;
-		return this.isNodeComingFromTestingLibrary(ref);
+		const tl = this.testingLibraryOrigin(node);
+		if (!tl) return false;
+		if (!matches(identName(node), tl.originalName)) return false;
+		return this.file.isAggressiveModuleReportingEnabled() || tl.fromTestingLibrary;
 	}
 
 	// -- queries --------------------------------------------------------------
@@ -272,9 +254,9 @@ export class Detector {
 				const objId = asIdentifier(obj);
 				if (objId) return this.isPotentialTestingLibraryFunction(objId, matches);
 				if (obj && MEMBER.has(obj)) {
+					// `x.createEvent.click()` / `x[createEvent].click()`
 					const prop = memberProperty(obj);
-					const propId = STATIC_MEMBER.has(obj) ? prop : COMPUTED_MEMBER.has(obj) ? asIdentifier(prop) : undefined;
-					if (propId && propId.kind === 'JS_NAME') return this.isPotentialTestingLibraryFunction(propId, matches);
+					const propId = STATIC_MEMBER.has(obj) ? prop : asIdentifier(prop);
 					if (propId) return this.isPotentialTestingLibraryFunction(propId, matches);
 				}
 			}
