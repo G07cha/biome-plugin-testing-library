@@ -28,6 +28,10 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			code: `${RTL}screen.getByText('a')!.click();`,
 		},
 		{
+			name: 'private name and member outside an expression statement or a declarator',
+			code: `${RTL}class A {\n  #firstChild;\n  m() {\n    return this.#firstChild;\n  }\n}\nfunction f() {\n  return node.firstChild;\n}`,
+		},
+		{
 			name: 'props member through parentheses',
 			code: `${RTL}const c = (props).children;`,
 		},
@@ -57,6 +61,11 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			name: 'member inside a declarator inside an expression statement is reported once',
 			code: `${RTL}test('a', () => {\n  const el = node.firstChild;\n});`,
 			errors: [{ messageId: 'noNodeAccess', line: 3, column: 19 }],
+		},
+		{
+			name: 'declarator in a callback of an expression statement: one error (upstream reports it twice)',
+			code: `${RTL}it('x', () => { const a = container.querySelector('d'); });`,
+			errors: [{ messageId: 'noNodeAccess', line: 2, column: 37, endLine: 2, endColumn: 50 }],
 		},
 		{
 			name: 'member assignment target',

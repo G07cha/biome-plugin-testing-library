@@ -3,7 +3,6 @@ import {
 	IDENT_EXPR,
 	LITERAL_MEMBER_NAME,
 	MEMBER,
-	OBJECT_BINDING_PATTERN,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
 	OBJECT_EXPR,
@@ -41,8 +40,7 @@ const OBJECT_PROPERTY = nodeKinds(
 
 /** Name of an object member whose ESTree key is a (non-computed) `Identifier`. */
 function objectMemberKeyName(member: Node): string | undefined {
-	const name = (member as AnyNode).name as Node | undefined;
-	if (!name) return undefined;
+	const name = (member as AnyNode).name as Node;
 	if (name.kind === 'JS_REFERENCE_IDENTIFIER') return name.text;
 	if (LITERAL_MEMBER_NAME.has(name) && name.token('value')?.kind === 'IDENT') return identName(name);
 	return undefined;
@@ -85,22 +83,19 @@ function isSafeDestructuredQuery(detector: Detector, id: Node): boolean {
 	const binding = bindingOf(detector.file.model, id);
 	if (!binding) return false;
 	const decl = binding.syntax();
-	const prop = decl.parent;
-	if (!prop) return false;
+	const prop = decl.parent as Node;
 	let key: string | undefined;
 	if (OBJECT_BINDING_SHORTHAND.has(prop)) key = decl.text;
 	else if (OBJECT_BINDING_PROPERTY.has(prop)) {
-		const member = (prop as AnyNode).member as Node | undefined;
-		if (member && LITERAL_MEMBER_NAME.has(member) && member.token('value')?.kind === 'IDENT') {
+		const member = (prop as AnyNode).member as Node;
+		if (LITERAL_MEMBER_NAME.has(member) && member.token('value')?.kind === 'IDENT') {
 			key = identName(member);
 		}
 	}
-	if (key === undefined || key !== identName(id)) return false;
+	if (key !== identName(id)) return false;
 	// property → property list → object pattern → declarator
-	const pattern = prop.parent?.parent;
-	if (!pattern || !OBJECT_BINDING_PATTERN.has(pattern)) return false;
-	const declarator = pattern.parent;
-	if (!declarator || !VARIABLE_DECLARATOR.has(declarator)) return false;
+	const declarator = prop.parent!.parent!.parent!;
+	if (!VARIABLE_DECLARATOR.has(declarator)) return false;
 	const init = unwrapParens((declarator as AnyNode).initializer?.expression as Node | undefined);
 	const calleeId = identifierCallee(init);
 	if (!init || !calleeId) return false;

@@ -33,6 +33,10 @@ Suppression:
 // biome-ignore lint/plugin/noManualCleanup: <reason>   (configured mode)
 ```
 
+## Biome notes
+
+- `const [x] = require(…)` binds an element of the module rather than the module itself, so `x.cleanup` is not reported (upstream reports it).
+
 ## Rule details
 
 `cleanup` is performed automatically if the testing framework you're using supports the `afterEach` global (like mocha, Jest, and Jasmine). In this case, it's unnecessary to do manual cleanups after each test unless you skip the auto-cleanup with environment variables such as `RTL_SKIP_AUTO_CLEANUP` for React.

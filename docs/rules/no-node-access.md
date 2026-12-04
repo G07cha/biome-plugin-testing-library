@@ -35,7 +35,7 @@ Suppression:
 
 ## Biome notes
 
-- A member access inside both an expression statement and a variable declarator (e.g. in a callback) is reported once; upstream reports it once per matching selector.
+- A member access matched by both of upstream's selectors (`ExpressionStatement MemberExpression` and `VariableDeclarator MemberExpression`), such as a variable initializer inside a callback of an expression statement (`it('x', () => { const a = container.querySelector('d'); })`), is reported twice at the same position by upstream; this plugin reports it once.
 
 ## Rule details
 

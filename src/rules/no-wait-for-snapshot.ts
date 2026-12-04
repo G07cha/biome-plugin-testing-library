@@ -1,5 +1,5 @@
-import { CALL, COMPUTED_MEMBER, STATIC_MEMBER } from '../cst/kinds';
-import { asIdentifier, callee, identName, type Node } from '../cst/nav';
+import { CALL, MEMBER } from '../cst/kinds';
+import { asIdentifier, callee, identName, memberProperty, type Node } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 import type { Detector } from '../testing-library/detector';
 
@@ -7,14 +7,10 @@ const SNAPSHOT_REGEXP = /^(toMatchSnapshot|toMatchInlineSnapshot)$/;
 
 /** Async util identifier called by `call` (`waitFor(…)` / `x.waitFor(…)`), if any. */
 function asyncUtilCallee(call: Node, detector: Detector): Node | undefined {
-	const c = callee(call);
-	if (!c) return undefined;
-	const id = asIdentifier(c);
-	if (id) return detector.isAsyncUtil(id) ? id : undefined;
-	let prop: Node | undefined;
-	if (STATIC_MEMBER.has(c)) prop = c.member?.kind === 'JS_NAME' ? c.member : undefined;
-	else if (COMPUTED_MEMBER.has(c)) prop = asIdentifier(c.member);
-	return prop && detector.isAsyncUtil(prop) ? prop : undefined;
+	const c = callee(call) as Node;
+	// the callee itself, or an ESTree `Identifier` member property (a private name is not one)
+	const id = asIdentifier(MEMBER.has(c) ? memberProperty(c) : c);
+	return id && detector.isAsyncUtil(id) ? id : undefined;
 }
 
 export default defineTestingLibraryRule({

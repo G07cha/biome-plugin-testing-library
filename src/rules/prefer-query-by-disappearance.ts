@@ -1,4 +1,4 @@
-import { ARROW, BLOCK, CALL, EXPRESSION_STATEMENT, FUNCTION_EXPR, MEMBER, RETURN, STATIC_MEMBER } from '../cst/kinds';
+import { ARROW, BLOCK, CALL, EXPRESSION_STATEMENT, FUNCTION_EXPR, MEMBER, RETURN } from '../cst/kinds';
 import { type AnyNode, bodyStatements, callArgs, type Node, propertyIdentifier, unwrapParens } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 
@@ -22,20 +22,10 @@ export default defineTestingLibraryRule({
 	visit: ['JS_CALL_EXPRESSION'],
 	create({ detector, report }) {
 		/** Reports `callee`'s query identifier if it's a `getBy*`/`findBy*` query. */
-		const reportExpression = (callee: Node | undefined): boolean => {
+		const reportExpression = (callee: Node): boolean => {
 			const n = unwrapParens(callee);
-			if (!n) return false;
-			let property: Node | undefined;
-			if (MEMBER.has(n)) {
-				const member = (n as AnyNode).member as Node | undefined;
-				property = STATIC_MEMBER.has(n)
-					? member?.kind === 'JS_NAME'
-						? member
-						: undefined
-					: propertyIdentifier(member);
-			} else {
-				property = propertyIdentifier(n);
-			}
+			// ESTree `getPropertyIdentifierNode(member.property)`: a `JS_NAME` is an identifier, a private name isn't
+			const property = propertyIdentifier(MEMBER.has(n) ? ((n as AnyNode).member as Node) : n);
 			if (!property) return false;
 			if (detector.isGetQueryVariant(property) || detector.isFindQueryVariant(property)) {
 				report({ node: property, messageId: 'preferQueryByDisappearance' });
@@ -48,8 +38,8 @@ export default defineTestingLibraryRule({
 		const checkCall = (expr: Node | undefined): boolean => {
 			const call = unwrapParens(expr);
 			if (!call || !CALL.has(call)) return false;
-			const c = unwrapParens((call as AnyNode).callee as Node | undefined);
-			if (!c || (!MEMBER.has(c) && !propertyIdentifier(c))) return false;
+			const c = unwrapParens((call as AnyNode).callee as Node);
+			if (!MEMBER.has(c) && !propertyIdentifier(c)) return false;
 			return reportExpression(c);
 		};
 

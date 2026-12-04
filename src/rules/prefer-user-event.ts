@@ -1,4 +1,4 @@
-import { CALL, IDENT_EXPR, MEMBER, STATIC_MEMBER, STRING_LITERAL_EXPR, VARIABLE_DECLARATOR } from '../cst/kinds';
+import { CALL, IDENT_EXPR, MEMBER, STRING_LITERAL_EXPR, VARIABLE_DECLARATOR } from '../cst/kinds';
 import {
 	type AnyNode,
 	asIdentifier,
@@ -57,11 +57,9 @@ const MAPPING_TO_USER_EVENT: Record<string, readonly UserEventMethod[]> = {
 
 const FIRE_EVENT_MAPPED_METHODS = Object.keys(MAPPING_TO_USER_EVENT);
 
+/** `fireEventMethod` is one of `FIRE_EVENT_MAPPED_METHODS` (reported methods are never allowed otherwise). */
 function buildErrorMessage(fireEventMethod: string): string {
-	const mapped = Object.hasOwn(MAPPING_TO_USER_EVENT, fireEventMethod)
-		? MAPPING_TO_USER_EVENT[fireEventMethod]
-		: undefined;
-	const methods = mapped?.map((m) => `userEvent.${m}`) ?? [];
+	const methods = MAPPING_TO_USER_EVENT[fireEventMethod]!.map((m) => `userEvent.${m}`);
 	return methods.join(', ').replace(/, ([a-zA-Z.]+)$/, ', or $1');
 }
 
@@ -102,11 +100,16 @@ function closestCall(identifier: Node): Node | undefined {
 	return undefined;
 }
 
+/** ESTree `MemberExpression.property.name` when the property is an identifier (`a.b` / `a[b]`). */
+function memberIdentifierName(member: Node): string | undefined {
+	const prop = asIdentifier(memberProperty(member));
+	return prop ? identName(prop) : undefined;
+}
+
 /** Value of an ESTree string `Literal` (template literals have no `value`). */
 function stringLiteralValue(node: Node | undefined): string | undefined {
 	if (!node || !STRING_LITERAL_EXPR.has(node)) return undefined;
-	const tok = node.token('valueToken');
-	return tok ? unquote(tok.text) : undefined;
+	return unquote(node.token('valueToken')!.text);
 }
 
 export default defineTestingLibraryRule({
@@ -145,22 +148,16 @@ export default defineTestingLibraryRule({
 	],
 	visit: ['JS_REFERENCE_IDENTIFIER', 'JS_NAME'],
 	create: ({ options, detector, model, report }) => {
-		const allowedMethods = (options[0]?.allowedMethods ?? []) as unknown[];
+		const allowedMethods = options[0]!.allowedMethods as unknown[];
 		const isAllowed = (methodName: string) =>
 			!FIRE_EVENT_MAPPED_METHODS.includes(methodName) || allowedMethods.includes(methodName);
 
 		/** Event name of a `createEvent(…)` call (upstream VariableDeclarator handler / inline handling). */
 		const createEventName = (call: Node): string | undefined => {
+			// `createEvent.click(…)` / `createEvent[click](…)`, else the first argument (`createEvent('click', …)`)
 			const c = callee(call);
-			if (c && STATIC_MEMBER.has(c)) {
-				const prop = memberProperty(c);
-				return prop ? identName(prop) : undefined;
-			}
-			if (c && MEMBER.has(c)) {
-				const prop = asIdentifier(memberProperty(c));
-				return prop ? identName(prop) : undefined;
-			}
-			return stringLiteralValue(callArgs(call)[0]);
+			const name = c && MEMBER.has(c) ? memberIdentifierName(c) : undefined;
+			return name ?? stringLiteralValue(callArgs(call)[0]);
 		};
 
 		/** A `const evt = createEvent…(…)` variable passed as the event: its event name if not allowed. */
@@ -176,8 +173,8 @@ export default defineTestingLibraryRule({
 		};
 
 		const fireEventMethodName = (call: Node, node: Node): string | undefined => {
-			const c = callee(call);
-			if (!c || (!IDENT_EXPR.has(c) && !MEMBER.has(c))) return identName(node);
+			const c = callee(call) as Node;
+			if (!IDENT_EXPR.has(c) && !MEMBER.has(c)) return identName(node);
 			const second = callArgs(call)[1];
 			const secondId = asIdentifier(second);
 			if (secondId) {
@@ -185,18 +182,12 @@ export default defineTestingLibraryRule({
 				if (name !== undefined) return name;
 			}
 			if (!second || !CALL.has(second) || !detector.isCreateEventUtil(second)) return identName(node);
-			const secondCallee = callee(second);
-			if (secondCallee && IDENT_EXPR.has(secondCallee)) {
-				// createEvent('click', foo)
-				return stringLiteralValue(callArgs(second)[0]);
-			}
+			// a `createEvent` util call has an identifier or member callee
+			const secondCallee = callee(second) as Node;
+			// createEvent('click', foo)
+			if (IDENT_EXPR.has(secondCallee)) return stringLiteralValue(callArgs(second)[0]);
 			// createEvent.click(foo)
-			if (secondCallee && STATIC_MEMBER.has(secondCallee)) {
-				const prop = memberProperty(secondCallee);
-				return prop ? identName(prop) : undefined;
-			}
-			const prop = secondCallee && MEMBER.has(secondCallee) ? asIdentifier(memberProperty(secondCallee)) : undefined;
-			return prop ? identName(prop) : undefined;
+			return memberIdentifierName(secondCallee);
 		};
 
 		return (node) => {
@@ -205,10 +196,8 @@ export default defineTestingLibraryRule({
 			if (!call) return;
 			const methodName = fireEventMethodName(call, node);
 			if (!methodName || isAllowed(methodName)) return;
-			const reportNode = callee(call);
-			if (!reportNode) return;
 			report({
-				node: reportNode,
+				node: callee(call) as Node,
 				messageId: 'preferUserEvent',
 				data: {
 					userEventMethods: buildErrorMessage(methodName),

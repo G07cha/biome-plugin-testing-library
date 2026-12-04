@@ -6,7 +6,6 @@ import {
 	esParent,
 	identName,
 	isIdentifier,
-	isStringNode,
 	memberPropertyName,
 	type Node,
 	sameNode,
@@ -24,17 +23,14 @@ const ES_MEMBER = nodeKinds(
 	'JS_STATIC_MEMBER_ASSIGNMENT',
 	'JS_COMPUTED_MEMBER_ASSIGNMENT',
 );
-const STATIC = nodeKinds('JS_STATIC_MEMBER_EXPRESSION', 'JS_STATIC_MEMBER_ASSIGNMENT');
 const MEMBER_EXPRESSION = nodeKinds('JS_STATIC_MEMBER_EXPRESSION', 'JS_COMPUTED_MEMBER_EXPRESSION');
 const RETURNING_NODES: ReadonlySet<string> = new Set(ALL_RETURNING_NODES);
 const HANDLER_METHODS: readonly string[] = EVENT_HANDLER_METHODS;
 
 /** ESTree `node.property` when it is an `Identifier` (static name, or computed `a[b]`). */
 function identifierProperty(member: Node): Node | undefined {
-	const m = (member as AnyNode).member as Node | undefined;
-	if (!m) return undefined;
-	if (STATIC.has(member)) return m.kind === 'JS_NAME' ? m : undefined;
-	return asIdentifier(m);
+	// a `JS_NAME` is an identifier, a private name is not
+	return asIdentifier((member as AnyNode).member as Node);
 }
 
 /** Whether `node` is the object of a member expression (ESTree parent check). */
@@ -55,7 +51,7 @@ export default defineTestingLibraryRule({
 	biomeName: 'noNodeAccess',
 	description: 'Disallow direct Node access',
 	notes: [
-		'A member access inside both an expression statement and a variable declarator (e.g. in a callback) is reported once; upstream reports it once per matching selector.',
+		"A member access matched by both of upstream's selectors (`ExpressionStatement MemberExpression` and `VariableDeclarator MemberExpression`), such as a variable initializer inside a callback of an expression statement (`it('x', () => { const a = container.querySelector('d'); })`), is reported twice at the same position by upstream; this plugin reports it once.",
 	],
 	recommended: {
 		dom: 'error',
@@ -92,22 +88,21 @@ export default defineTestingLibraryRule({
 		'JS_COMPUTED_MEMBER_ASSIGNMENT',
 	],
 	create({ options, file, report }) {
-		const allowContainerFirstChild = options[0]?.allowContainerFirstChild ?? false;
+		const allowContainerFirstChild = options[0]!.allowContainerFirstChild;
 		// This rule skips Aggressive Reporting for modules: some Testing Library
 		// package (or the `utils-module`) must be imported.
 		const strictImported = file.isTestingLibraryImported(true);
 
 		const checkCall = (call: Node) => {
-			const calleeNode = unwrapParens((call as AnyNode).callee as Node | undefined);
-			if (!calleeNode || !MEMBER_EXPRESSION.has(calleeNode)) return;
+			const calleeNode = unwrapParens((call as AnyNode).callee as Node);
+			if (!MEMBER_EXPRESSION.has(calleeNode)) return;
 			const method = memberPropertyName(calleeNode);
 			if (method === undefined || !HANDLER_METHODS.includes(method)) return;
 			const id = deepestIdentifier((calleeNode as AnyNode).object);
 			if (!id || !ALL_QUERIES_COMBINATIONS.includes(identName(id))) return;
 			if (!resolveToTestingLibraryFn(file, call)) return;
-			const property = unwrapParens((calleeNode as AnyNode).member as Node | undefined);
-			const target = property && isStringNode(property) ? property : deepestIdentifier(property);
-			report({ node: target ?? call, messageId: 'noNodeAccess' });
+			// a handler method name comes from a static name or a computed string: report that node
+			report({ node: unwrapParens((calleeNode as AnyNode).member as Node), messageId: 'noNodeAccess' });
 		};
 
 		const checkMember = (member: Node) => {

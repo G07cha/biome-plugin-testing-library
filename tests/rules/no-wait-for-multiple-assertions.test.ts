@@ -14,6 +14,10 @@ const error = (line: number, column: number, endLine: number, endColumn: number)
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: '`expect` statements that are not `expect(x).matcher()` calls',
+			code: "import { waitFor } from '@testing-library/react';\nawait waitFor(async () => {\n  expect;\n  expect;\n  expect(a);\n  expect(a);\n  await expect(a).resolves.toBe(1);\n  await expect(a).resolves.toBe(1);\n});",
+		},
+		{
 			name: 'different expect arguments',
 			code: 'async () => {\n  await waitFor(() => {\n    expect(a).toBe(1);\n    expect(b).toBe(2);\n  });\n};',
 		},

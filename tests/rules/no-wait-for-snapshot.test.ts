@@ -15,6 +15,10 @@ const error = (name: string, line: number, column: number, endColumn: number) =>
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'callees that are not an async util identifier, and a string object key',
+			code: "import { waitFor } from '@testing-library/react';\nclass A {\n  #waitFor(cb) {}\n  async m() {\n    await this.#waitFor(() => expect(a).toMatchSnapshot());\n  }\n}\nawait utils['waitFor'](() => expect(a).toMatchSnapshot());\nawait (a || b)(() => expect(a).toMatchSnapshot());\nawait waitFor(() => ({ 'toMatchSnapshot': 1 }));",
+		},
+		{
 			name: 'snapshot outside of waitFor',
 			code: "import { waitFor } from '@testing-library/react';\nasync () => {\n  await waitFor(() => expect(a).toBe(1));\n  expect(a).toMatchSnapshot();\n};",
 		},
@@ -34,6 +38,11 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'computed identifier async util and an identifier object key (ESTree Identifier)',
+			code: "import { waitFor } from '@testing-library/react';\nawait utils[waitFor](() => expect(a).toMatchSnapshot());\nawait waitFor(() => ({ toMatchSnapshot: 1 }));",
+			errors: [error('waitFor', 2, 38, 53), error('waitFor', 3, 24, 39)],
+		},
 		{
 			name: 'script source (require)',
 			code: "const { waitFor } = require('@testing-library/react');\nasync () => {\n  await waitFor(() => expect(a).toMatchSnapshot());\n};",

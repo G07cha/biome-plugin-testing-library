@@ -16,6 +16,10 @@ const imp = "import { waitFor, fireEvent } from '@testing-library/react';\n";
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'non side-effect statement, and a computed identifier `[then]` callback (ESTree Identifier property)',
+			code: `${imp}await waitFor(() => {\n  if (x) {}\n});\nawait waitFor(() => {})[then](() => {\n  fireEvent.click(el);\n});`,
+		},
+		{
 			name: 'TS-wrapped implicit return (ESTree TSAsExpression is not matched)',
 			code: `${imp}async () => {\n  await waitFor(() => fireEvent.click(b) as any);\n};`,
 		},
@@ -30,6 +34,18 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'computed string `then` is not a then callback (ESTree Literal property)',
+			code: `${imp}await waitFor(() => {})['then'](() => {\n  fireEvent.click(el);\n});`,
+			errors: [error(3, 3, 3, 23)],
+			output: `${imp}fireEvent.click(el);`,
+		},
+		{
+			name: 'waitFor outside a statement (export default)',
+			code: `${imp}export default waitFor(() => {\n  fireEvent.click(el);\n});`,
+			errors: [error(3, 3, 3, 23)],
+			output: `${imp}export default fireEvent.click(el);`,
+		},
 		{
 			name: 'leading comment moves with the side effect',
 			code: `${imp}async () => {\n  await waitFor(() => {\n    expect(a).toBe(1);\n    // click it\n    fireEvent.click(b);\n  });\n};`,

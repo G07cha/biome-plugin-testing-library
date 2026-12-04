@@ -6,6 +6,10 @@ describeUpstreamRule(rule.name);
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'string object key, query not called, expect without a matcher or with a string matcher',
+			code: "import { screen } from '@testing-library/react';\nfoo({ 'getByText': 1 });\nfoo(() => { const q = getByText; });\nexpect(getByText('a'));\nexpect(getByText('a'))['toBeInTheDocument']();",
+		},
+		{
 			name: 'TS wrapper between the query call and expect (same as upstream)',
 			code: "expect(screen.getByText('a') as HTMLElement).toBeInTheDocument();",
 		},

@@ -13,12 +13,18 @@ const error = (line: number, column: number, endLine: number, endColumn: number)
 
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
+		{ name: 'callee without a name', code: '(a || b)();' },
 		{ name: 'other query', code: "screen.getByText('a');" },
 		{ name: 'computed string key (no ESTree `name`)', code: "screen['getByTestId']('a');" },
 		{ name: 'TS-wrapped callee (no ESTree `name`)', code: "(getByTestId as any)('a');" },
 		{ name: 'not a call', code: 'const q = screen.getByTestId;' },
 	],
 	invalid: [
+		{
+			name: 'private name (ESTree PrivateIdentifier name)',
+			code: 'class A { #getByTestId() {} m() { this.#getByTestId(); } }',
+			errors: [error(1, 35, 1, 54)],
+		},
 		{
 			name: 'script source (require)',
 			code: "const { screen } = require('@testing-library/react');\nscreen.getByTestId('a');",

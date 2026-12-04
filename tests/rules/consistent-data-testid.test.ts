@@ -25,6 +25,19 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	],
 	invalid: [
 		{
+			name: 'numeric and named HTML entities in the value are decoded like ESTree (unknown or out-of-range ones kept)',
+			code: 'const a = <div data-testid="a&#65;b" />;\nconst b = <div data-testid="a&#x42;b" />;\nconst c = <div data-testid="a&#x110000;b" />;\nconst d = <div data-testid="a&foo;b" />;\nconst e = <div data-testid="a&amp;b" />;',
+			options: [{ testIdPattern: '^[a-z]+$' }],
+			errors: ['aAb', 'aBb', 'a&#x110000;b', 'a&foo;b', 'a&b'].map((value, i) => ({
+				messageId: 'consistentDataTestId',
+				data: { attr: 'data-testid', value, regex: '/^[a-z]+$/' },
+				line: i + 1,
+				column: 16,
+				endLine: i + 1,
+				endColumn: 27,
+			})),
+		},
+		{
 			name: 'JSX entities are decoded like ESTree Literal.value',
 			code: '<div data-testid="foo&amp;bar" />;',
 			options: [pattern],

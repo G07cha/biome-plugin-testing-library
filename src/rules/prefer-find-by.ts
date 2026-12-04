@@ -4,11 +4,9 @@ import {
 	CALL,
 	COMPUTED_MEMBER,
 	MEMBER,
-	OBJECT_BINDING_PATTERN,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
 	OBJECT_EXPR,
-	STATIC_MEMBER,
 	VARIABLE_DECLARATOR,
 	VARIABLE_STATEMENT,
 } from '../cst/kinds';
@@ -16,6 +14,7 @@ import {
 	type AnyNode,
 	asIdentifier,
 	bodyStatements,
+	callArgs,
 	deepestIdentifier,
 	esParent,
 	identName,
@@ -23,11 +22,13 @@ import {
 	isNode,
 	leadingTriviaText,
 	type Node,
+	type Token,
 	textRange,
 	trailingTriviaText,
 	unwrapParens,
 } from '../cst/nav';
 import type { Fixer } from '../fix/fixer';
+import { nodeKinds } from '../runtime/api';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { bindingOf } from '../semantic/origin';
 import type { Detector } from '../testing-library/detector';
@@ -76,14 +77,14 @@ function objectOf(member: Node): Node | undefined {
 	return unwrapParens((member as AnyNode).object);
 }
 
-/** ESTree `MemberExpression.property` when it is an `Identifier`. */
+const OBJECT_BINDING_REST = nodeKinds('JS_OBJECT_BINDING_PATTERN_REST');
+
+/** ESTree `MemberExpression.property` when it is an `Identifier` (`member` is a member expression). */
 function propertyId(member: Node): Node | undefined {
-	if (STATIC_MEMBER.has(member)) {
-		const m = (member as AnyNode).member as Node | undefined;
-		return m && m.kind === 'JS_NAME' ? m : undefined;
-	}
-	if (COMPUTED_MEMBER.has(member)) return asId((member as AnyNode).member);
-	return undefined;
+	const m = (member as AnyNode).member as Node;
+	if (COMPUTED_MEMBER.has(member)) return asId(m);
+	// static member: `JS_NAME`, or `JS_PRIVATE_NAME` (an ESTree `PrivateIdentifier`)
+	return m.kind === 'JS_NAME' ? m : undefined;
 }
 
 /** ESTree `MemberExpression.object` when it is an `Identifier`. */
@@ -91,14 +92,8 @@ function objectId(member: Node): Node | undefined {
 	return asId(objectOf(member));
 }
 
-function argsOf(call: Node): Node[] {
-	const args = (call as AnyNode).arguments;
-	if (!args) return [];
-	return (args.args as readonly Node[]).map((a) => unwrapParens(a));
-}
-
 function firstArg(call: Node): Node | undefined {
-	return argsOf(call)[0];
+	return callArgs(call)[0];
 }
 
 /** `expect(<call>)`'s inner call, given `expect(<call>)`. */
@@ -118,9 +113,9 @@ function fullSource(root: Node): string {
 // Upstream shape helpers, over the arrow function's expression body (a call).
 // ---------------------------------------------------------------------------
 
+/** `body`'s callee is a member expression (`isScreenSyncQuery` / `isSyncQueryShape` ensure it). */
 function getWrongQueryNameInAssertion(body: Node): Node | undefined {
-	const callee = asMember(calleeOf(body));
-	if (!callee) return undefined;
+	const callee = asMember(calleeOf(body)) as Node;
 	const object = objectOf(callee);
 
 	// expect(getByText).toBeInTheDocument() shape
@@ -157,9 +152,9 @@ function getWrongQueryName(detector: Detector, body: Node): Node | undefined {
 	return getWrongQueryNameInAssertion(body);
 }
 
+/** `body`'s callee is a member expression (`isScreenSyncQuery` ensures it). */
 function getCaller(body: Node): string | undefined {
-	const callee = asMember(calleeOf(body));
-	if (!callee) return undefined;
+	const callee = asMember(calleeOf(body)) as Node;
 	const object = objectOf(callee);
 
 	// () => screen.getByText
@@ -235,32 +230,28 @@ function getQueryArguments(call: Node): Node[] {
 	const callee = asMember(calleeOf(call));
 	if (callee) {
 		const inner = firstArgCall(asCall(objectOf(callee)));
-		if (inner) return argsOf(inner);
+		if (inner) return callArgs(inner);
 		const objectMember = asMember(objectOf(callee));
 		const negatedInner = objectMember ? firstArgCall(asCall(objectOf(objectMember))) : undefined;
-		if (negatedInner) return argsOf(negatedInner);
+		if (negatedInner) return callArgs(negatedInner);
 	}
-	return argsOf(call);
+	return callArgs(call);
 }
 
-/** Object binding pattern property key name, when it's an identifier (incl. shorthand). */
+/**
+ * Object binding pattern property key name, when it's an ESTree `Identifier`
+ * (shorthand, `name: x` or computed `[name]: x`).
+ */
 function patternPropertyKey(prop: Node): string | undefined {
-	if (OBJECT_BINDING_SHORTHAND.has(prop)) {
-		const id = (prop as AnyNode).identifier as Node | undefined;
-		return id ? id.text : undefined;
+	if (OBJECT_BINDING_SHORTHAND.has(prop)) return ((prop as AnyNode).identifier as Node).text;
+	if (!OBJECT_BINDING_PROPERTY.has(prop)) return undefined; // rest element
+	const key = (prop as AnyNode).member as Node;
+	if (key.kind === 'JS_COMPUTED_MEMBER_NAME') {
+		const id = asId((key as AnyNode).expression);
+		return id ? identName(id) : undefined;
 	}
-	if (OBJECT_BINDING_PROPERTY.has(prop)) {
-		const key = (prop as AnyNode).member as Node | undefined;
-		if (!key) return undefined;
-		if (key.kind === 'JS_LITERAL_MEMBER_NAME') {
-			return key.token('value')?.kind === 'IDENT' ? identName(key) : undefined;
-		}
-		if (key.kind === 'JS_COMPUTED_MEMBER_NAME') {
-			const id = asId((key as AnyNode).expression);
-			return id ? identName(id) : undefined;
-		}
-	}
-	return undefined;
+	// JS_LITERAL_MEMBER_NAME: identifier, string or number
+	return key.token('value')?.kind === 'IDENT' ? identName(key) : undefined;
 }
 
 /**
@@ -277,8 +268,8 @@ function declaringObjectPattern(detector: Detector, queryId: Node): Node | undef
 	// default value would make it an `AssignmentPattern`).
 	if (!prop || !(OBJECT_BINDING_SHORTHAND.has(prop) || OBJECT_BINDING_PROPERTY.has(prop))) return undefined;
 	if ((prop as AnyNode).init) return undefined;
-	const pattern = prop.parent?.parent;
-	return pattern && OBJECT_BINDING_PATTERN.has(pattern) ? pattern : undefined;
+	// property → property list → object pattern
+	return prop.parent?.parent;
 }
 
 export default defineTestingLibraryRule({
@@ -293,6 +284,9 @@ export default defineTestingLibraryRule({
 		svelte: 'error',
 		marko: 'error',
 	},
+	notes: [
+		'When the fix adds the `findBy*` query to the destructuring that declares the `getBy*` query, it is inserted before a rest element (`{ getByText, findByText, ...rest }`); upstream appends it after the rest element, which is a syntax error.',
+	],
 	messages: {
 		preferFindBy: 'Prefer `{{queryVariant}}{{queryMethod}}` query over using `waitFor` + `{{prevQuery}}`',
 	},
@@ -315,8 +309,7 @@ export default defineTestingLibraryRule({
 
 			const argument = firstArg(node);
 			if (!argument || !ARROW.has(argument)) return;
-			const arrowBody = (argument as AnyNode).body as Node | undefined;
-			if (!arrowBody) return;
+			const arrowBody = (argument as AnyNode).body as Node;
 
 			if (arrowBody.kind === 'JS_FUNCTION_BODY') {
 				if (!isAsyncFunction(argument)) return;
@@ -336,28 +329,26 @@ export default defineTestingLibraryRule({
 			reportSyncQuery(node, body);
 		};
 
-		function reportAsyncBlock(node: Node, awaitExpression: Node, block: Node) {
-			let init: Node | undefined;
+		/** The first `const x = await <findBy query>(…)` of the block: its query identifier. */
+		function findByDeclaratorQuery(block: Node): Node | undefined {
 			for (const statement of bodyStatements(block)) {
 				if (!VARIABLE_STATEMENT.has(statement)) continue;
-				const declarators = (statement as AnyNode).declaration?.declarators as readonly Node[] | undefined;
-				for (const declarator of declarators ?? []) {
-					if (!VARIABLE_DECLARATOR.has(declarator)) continue;
+				for (const declarator of (statement as AnyNode).declaration.declarators as readonly Node[]) {
 					const value = unwrapParens((declarator as AnyNode).initializer?.expression as Node | undefined);
 					if (!value || !AWAIT.has(value)) continue;
 					const call = asCall((value as AnyNode).argument);
 					if (!call) continue;
+					// upstream also checks `isAsyncQuery`, which is the same predicate
 					const id = deepestIdentifier(calleeOf(call));
-					if (id && detector.isFindQueryVariant(id)) {
-						init = call;
-						break;
-					}
+					if (id && detector.isFindQueryVariant(id)) return id;
 				}
-				if (init) break;
 			}
-			if (!init) return;
-			const queryIdentifier = deepestIdentifier(calleeOf(init));
-			if (!queryIdentifier || !detector.isAsyncQuery(queryIdentifier)) return;
+			return undefined;
+		}
+
+		function reportAsyncBlock(node: Node, awaitExpression: Node, block: Node) {
+			const queryIdentifier = findByDeclaratorQuery(block);
+			if (!queryIdentifier) return;
 
 			const fullQueryMethod = identName(queryIdentifier);
 			const queryMethod = fullQueryMethod.split('By')[1];
@@ -365,8 +356,7 @@ export default defineTestingLibraryRule({
 			const queryVariant = getFindByQueryVariant(fullQueryMethod);
 
 			reportInvalidUsage(node, { queryVariant, queryMethod, prevQuery: fullQueryMethod }, (fixer) => {
-				const statement = esParent(awaitExpression);
-				if (!statement) return false;
+				const statement = esParent(awaitExpression) as Node;
 				const bodyText = block.text.slice(1, -1).trim();
 				const source = fullSource(root);
 				const start = textRange(statement).start;
@@ -382,11 +372,11 @@ export default defineTestingLibraryRule({
 		function reportScreenQuery(node: Node, awaitExpression: Node, body: Node) {
 			const caller = getCaller(body);
 			if (!caller) return;
-			const fullQueryMethodNode = getWrongQueryName(detector, body);
-			if (!fullQueryMethodNode) return;
+			// the callee's property at least (`isScreenSyncQuery` ensures it's an identifier)
+			const fullQueryMethodNode = getWrongQueryName(detector, body) as Node;
 			const fullQueryMethod = identName(fullQueryMethodNode);
 
-			const waitOptions = argsOf(node)[1];
+			const waitOptions = callArgs(node)[1];
 			const waitOptionsSourceCode = waitOptions && OBJECT_EXPR.has(waitOptions) ? `, ${waitOptions.text}` : '';
 
 			const queryVariant = getFindByQueryVariant(fullQueryMethod);
@@ -399,8 +389,7 @@ export default defineTestingLibraryRule({
 					.map((arg) => arg.text)
 					.join(', ')}${waitOptionsSourceCode})`;
 
-				const callee = asMember(calleeOf(body));
-				if (!callee) return false;
+				const callee = asMember(calleeOf(body)) as Node;
 				const property = propertyId(callee);
 				const awaitParent = esParent(awaitExpression);
 				if (awaitParent && VARIABLE_DECLARATOR.has(awaitParent)) {
@@ -410,12 +399,9 @@ export default defineTestingLibraryRule({
 
 				const object = asCall(objectOf(callee));
 				if (!object) return false;
-				const expectArg = firstArg(object);
-				const originalExpect = body.text;
-				const newExpect = originalExpect.replace(
-					expectArg ? expectArg.text : fullSource(root),
-					`await ${findByCallText}`,
-				);
+				// `getCaller` found the caller in `object`'s first argument
+				const expectArg = firstArg(object) as Node;
+				const newExpect = body.text.replace(expectArg.text, `await ${findByCallText}`);
 				return fixer.replaceText(awaitExpression, newExpect);
 			});
 		}
@@ -437,13 +423,14 @@ export default defineTestingLibraryRule({
 
 				const pattern = declaringObjectPattern(detector, fullQueryMethodNode);
 				if (!pattern) return fixer;
-				const properties = ((pattern as AnyNode).properties ?? []) as readonly Node[];
+				const properties = (pattern as AnyNode).properties as readonly Node[];
 				if (properties.some((p) => patternPropertyKey(p) === findByMethod)) return fixer;
 
-				// The last token of a destructuring is always `}`: extend the pattern in front of it.
-				const closing = pattern.token('rCurlyToken');
-				if (!closing) return fixer;
-				return fixer.insertTextBefore(closing, `, ${findByMethod}`);
+				// A rest element must stay last: extend the pattern in front of it.
+				const rest = properties.find((p) => OBJECT_BINDING_REST.has(p));
+				if (rest) return fixer.insertTextBefore(rest, `${findByMethod}, `);
+				// Otherwise the last token of a destructuring is always `}`.
+				return fixer.insertTextBefore(pattern.token('rCurlyToken') as Token, `, ${findByMethod}`);
 			});
 		}
 	},

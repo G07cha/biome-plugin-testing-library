@@ -32,7 +32,7 @@ function jsxStringValue(raw: string): string {
 /** Upstream `getFileNameData`: the file name without extensions (`index` → parent directory). */
 function fileNameOf(filePath: string): string | undefined {
 	const splitPath = filePath.replace(/\\/g, '/').split('/');
-	const fileNameWithExtension = splitPath.pop() ?? '';
+	const fileNameWithExtension = splitPath.pop()!;
 	if (fileNameWithExtension.includes('[') || fileNameWithExtension.includes(']')) return undefined;
 	const parent = splitPath.pop();
 	const fileName = fileNameWithExtension.split('.').shift();
@@ -100,7 +100,7 @@ export default defineTestingLibraryRule({
 	create: ({ options: [options], filePath, report }) => {
 		const { testIdPattern, testIdAttribute: attr, customMessage } = options;
 		const isTestIdAttribute = (name: string) =>
-			typeof attr === 'string' ? attr === name : (attr?.includes(name) ?? false);
+			typeof attr === 'string' ? attr === name : (attr as string[]).includes(name);
 		let regex: RegExp | undefined;
 
 		return (name) => {

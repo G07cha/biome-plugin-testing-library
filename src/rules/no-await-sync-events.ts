@@ -24,7 +24,6 @@ import { bindingOf } from '../semantic/origin';
 const USER_EVENT_ASYNC_EXCEPTIONS = ['type', 'keyboard'];
 const FIRE_EVENT_OPTION = 'fire-event';
 const USER_EVENT_OPTION = 'user-event';
-const DEFAULT_EVENT_MODULES = [FIRE_EVENT_OPTION];
 
 const NUMBER_LITERAL = nodeKinds('JS_NUMBER_LITERAL_EXPRESSION');
 /** ESTree `Literal` with a non-null `value` (strings, numbers, booleans, regexes, bigints). */
@@ -122,7 +121,7 @@ export default defineTestingLibraryRule({
 	],
 	visit: ['JS_AWAIT_EXPRESSION'],
 	create: ({ options, detector, model, report }) => {
-		const eventModules = (options[0]?.eventModules ?? DEFAULT_EVENT_MODULES) as readonly string[];
+		const eventModules = options[0]!.eventModules as readonly string[];
 
 		/**
 		 * Whether the variable `ident` holds an integer greater than zero at `call`:
@@ -167,9 +166,7 @@ export default defineTestingLibraryRule({
 		const hasDelayGTZero = (call: Node, lastArg: Node | undefined): boolean => {
 			if (!lastArg || !OBJECT_EXPR.has(lastArg)) return false;
 			const members = [...((lastArg as AnyNode).members as Iterable<Node>)];
-			const delayProperties = members.filter(isDelayProperty);
-			if (delayProperties.length === 0) return false;
-			return delayProperties.some((property) => {
+			return members.filter(isDelayProperty).some((property) => {
 				if (SHORTHAND_PROPERTY_MEMBER.has(property)) {
 					return isVariableGTZeroAt((property as AnyNode).name as Node, call);
 				}
@@ -197,8 +194,9 @@ export default defineTestingLibraryRule({
 			const args = callArgs(call);
 			if (USER_EVENT_ASYNC_EXCEPTIONS.includes(name) && hasDelayGTZero(call, args[args.length - 1])) return;
 
-			const root = propertyIdentifier(call);
-			const fullName = root ? `${identName(root)}.${name}` : name;
+			// a fireEvent/userEvent method is always called on an identifier (or is `fireEvent` itself)
+			const root = propertyIdentifier(call)!;
+			const fullName = `${identName(root)}.${name}`;
 			report({ node: call, messageId: 'noAwaitSyncEvents', data: { name: fullName } });
 		};
 	},

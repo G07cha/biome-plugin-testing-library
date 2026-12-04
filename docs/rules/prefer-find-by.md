@@ -33,6 +33,10 @@ Suppression:
 // biome-ignore lint/plugin/preferFindBy: <reason>   (configured mode)
 ```
 
+## Biome notes
+
+- When the fix adds the `findBy*` query to the destructuring that declares the `getBy*` query, it is inserted before a rest element (`{ getByText, findByText, ...rest }`); upstream appends it after the rest element, which is a syntax error.
+
 ## Rule details
 
 `findBy*` queries are a simple combination of `getBy*` queries and `waitFor`. The `findBy*` queries accept the `waitFor` options as the last argument. (i.e. `screen.findByText('text', queryOptions, waitForOptions)`)

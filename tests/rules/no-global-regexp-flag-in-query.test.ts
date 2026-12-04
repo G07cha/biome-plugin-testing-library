@@ -29,8 +29,18 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			name: 'not a query',
 			code: 'screen.findSomething(/a/g);',
 		},
+		{
+			name: 'options without a literal identifier `name` property, and an undeclared argument',
+			code: "screen.getByRole('button', { ...opts, name, label: /a/g });\nscreen.getByRole('button', { 'name': /a/g });\nscreen.getByRole('button', { name: pattern });\nscreen.getByText(undeclared);",
+		},
 	],
 	invalid: [
+		{
+			name: 'computed identifier `[name]` key (ESTree Identifier key)',
+			code: "screen.getByRole('button', { [name]: /a/g });",
+			errors: [error(1, 38, 42)],
+			output: "screen.getByRole('button', { [name]: /a/ });",
+		},
 		{
 			name: 'script source (require)',
 			code: "const { screen } = require('@testing-library/react');\nscreen.getByText(/a/g);",

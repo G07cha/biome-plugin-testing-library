@@ -35,6 +35,10 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			name: 'render with a shorthand container option',
 			code: `${RTL}const { getByText } = render(<A />, { container });\ngetByText('a');`,
 		},
+		{
+			name: 'query destructured from within() with an explicit same-name key',
+			code: `${RTL}const { getByText: getByText } = within(el);\ngetByText('a');`,
+		},
 	],
 	invalid: [
 		{
@@ -66,6 +70,36 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			name: 'improvement: same variable name bound to within() in another scope',
 			code: `${RTL}test('a', () => {\n  const view = within(el);\n  view.getByText('a');\n});\ntest('b', () => {\n  const view = render(<A />);\n  view.getByText('a');\n});`,
 			errors: [err('getByText', 8, 8)],
+		},
+		{
+			name: 'query renamed from another query of within(): the safe name is the key',
+			code: `${RTL}const { getByText: getByRole } = within(el);\ngetByRole('a');`,
+			errors: [err('getByRole', 3, 1)],
+		},
+		{
+			name: 'string and computed keys of within() are not safe names (ESTree Literal keys)',
+			code: `${RTL}const { 'getByText': getByText } = within(el);\ngetByText('a');\nconst { ['getByRole']: getByRole } = within(el);\ngetByRole('a');`,
+			errors: [err('getByText', 3, 1), err('getByRole', 5, 1)],
+		},
+		{
+			name: 'undeclared query, and a query held in a plain variable',
+			code: `${RTL}getByText('a');\nconst getByRole = within(el).getByRole;\ngetByRole('a');`,
+			errors: [err('getByText', 2, 1), err('getByRole', 4, 1)],
+		},
+		{
+			name: 'query destructured in a parameter or a nested pattern',
+			code: `${RTL}function f({ getByText }) {\n  getByText('a');\n}\nconst { a: { getByRole } } = within(el);\ngetByRole('a');`,
+			errors: [err('getByText', 3, 3), err('getByRole', 6, 1)],
+		},
+		{
+			name: 'query destructured from a member call',
+			code: `${RTL}const { getByText } = utils.make();\ngetByText('a');`,
+			errors: [err('getByText', 3, 1)],
+		},
+		{
+			name: 'render options with a spread or a string key are not container options',
+			code: `${RTL}render(<A />, { ...opts }).getByText('a');\nrender(<A />, { 'container': c }).getByText('a');`,
+			errors: [err('getByText', 2, 28), err('getByText', 3, 35)],
 		},
 		{
 			name: 'script source: destructured from render via require',
