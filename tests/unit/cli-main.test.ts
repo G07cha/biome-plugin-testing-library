@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { main } from '../../src/cli/main.ts';
 
+const eslint = vi.hoisted(() => ({ printConfig: '{}' }));
+vi.mock('node:child_process', () => ({ execFileSync: vi.fn(() => eslint.printConfig) }));
+
 let dir: string;
 let cwd: string;
 let out: string[];
@@ -91,5 +94,38 @@ describe('cli main', () => {
 	it('migrate-comments validates arguments', () => {
 		expect(main(['migrate-comments'])).toBe(2);
 		expect(main(['migrate-comments', '--mode', 'bogus', '.'])).toBe(2);
+	});
+	it('migrate --file reads the config resolved by eslint --print-config', async () => {
+		const { execFileSync } = await import('node:child_process');
+		eslint.printConfig = JSON.stringify({ rules: { 'testing-library/no-container': ['error'] } });
+		expect(main(['migrate', '--file', 'src/a.test.ts'])).toBe(0);
+		expect(execFileSync).toHaveBeenCalledWith('npx', ['--no-install', 'eslint', '--print-config', 'src/a.test.ts'], {
+			encoding: 'utf8',
+		});
+		expect(readFileSync('testing-library.biome.ts', 'utf8')).toContain('noContainer');
+	});
+
+	it('migrate-comments skips dot directories and reports files without changes', () => {
+		mkdirSync('src/.cache', { recursive: true });
+		const src = '// eslint-disable-next-line testing-library/no-container\nx();\n';
+		writeFileSync('src/.cache/a.test.ts', src);
+		writeFileSync('src/b.test.ts', '// eslint-disable-next-line no-console\nx();\n');
+		expect(main(['migrate-comments', 'src'])).toBe(0);
+		expect(readFileSync('src/.cache/a.test.ts', 'utf8')).toBe(src);
+		expect(out.join('\n')).toContain('0 directive(s) in 0 file(s)');
+	});
+
+	it('runs main from the bin entry with the process arguments', async () => {
+		const argv = process.argv;
+		process.argv = ['node', 'cli', 'help'];
+		try {
+			vi.resetModules();
+			await import('../../src/cli/index.ts');
+			expect(process.exitCode).toBe(0);
+			expect(out.join('\n')).toContain('Usage:');
+		} finally {
+			process.argv = argv;
+			process.exitCode = undefined;
+		}
 	});
 });

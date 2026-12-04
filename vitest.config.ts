@@ -9,6 +9,7 @@ export default defineConfig({
 	},
 	test: {
 		include: ['tests/**/*.test.ts'],
+		exclude: ['tests/.tmp/**', '**/node_modules/**'],
 		globalSetup: ['tests/harness/global-setup.ts'],
 		testTimeout: 120_000,
 		hookTimeout: 600_000,

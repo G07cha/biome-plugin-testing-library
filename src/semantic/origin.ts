@@ -9,14 +9,28 @@ import {
 	NAMESPACE_IMPORT_SPECIFIER,
 	OBJECT_BINDING_PROPERTY,
 	OBJECT_BINDING_SHORTHAND,
-	SHORTHAND_IMPORT_SPECIFIER,
 	VARIABLE_DECLARATOR,
 } from '../cst/kinds';
-import { type AnyNode, callArgs, identName, isIdentifier, type Node, stringValue, unwrapParens } from '../cst/nav';
+import {
+	type AnyNode,
+	callArgs,
+	identName,
+	isIdentifier,
+	type Node,
+	stringValue,
+	unquote,
+	unwrapParens,
+} from '../cst/nav';
 import type { Binding, SemanticModel } from '../runtime/api';
 import { nodeKinds } from '../runtime/api';
 
 const REFERENCE = nodeKinds('JS_REFERENCE_IDENTIFIER', 'JSX_REFERENCE_IDENTIFIER', 'JS_IDENTIFIER_ASSIGNMENT');
+const IMPORT_SPECIFIER = nodeKinds(
+	'JS_SHORTHAND_NAMED_IMPORT_SPECIFIER',
+	'JS_NAMED_IMPORT_SPECIFIER',
+	'JS_DEFAULT_IMPORT_SPECIFIER',
+	'JS_NAMESPACE_IMPORT_SPECIFIER',
+);
 
 export type OriginKind =
 	/** `import { a } from 's'` / `import { a as b } from 's'` */
@@ -45,6 +59,8 @@ export interface ImportOrigin {
 /** Resolves an identifier (reference or declaration) to its binding. */
 export function bindingOf(model: SemanticModel, ident: Node | undefined): Binding | undefined {
 	if (!ident) return undefined;
+	// Never throws on a lint run, but does during Biome's fix iterations (without this, and the
+	// detached-declaration guard of describeBinding, prefer-find-by fixtures lose their fixes).
 	try {
 		if (REFERENCE.has(ident)) return model.binding(ident);
 		if (BINDING_IDENT.has(ident)) return model.asBinding(ident);
@@ -56,36 +72,13 @@ export function bindingOf(model: SemanticModel, ident: Node | undefined): Bindin
 
 /** The module specifier of a `require('x')` call or `import('x')` (optionally awaited). */
 export function requireSource(init: Node | undefined): string | undefined {
-	let n = unwrapParens(init);
+	const n = unwrapParens(init);
 	if (n && AWAIT.has(n)) {
 		const arg = unwrapParens(n.argument);
-		if (arg && IMPORT_CALL.has(arg)) {
-			const first = (arg as AnyNode).arguments?.args?.[0] as Node | undefined;
-			return stringValue(first);
-		}
-		return undefined;
+		return arg && IMPORT_CALL.has(arg) ? stringValue(callArgs(arg)[0]) : undefined;
 	}
-	if (n && CALL.has(n) && isIdentifier(n.callee, 'require')) {
-		return stringValue(callArgs(n)[0]);
-	}
-	n = undefined;
-	return n;
-}
-
-function importSource(spec: Node): { source: string; typeOnly: boolean } | undefined {
-	const imp = spec.ancestors().find((a) => IMPORT.has(a));
-	if (!imp) return undefined;
-	const clause = (imp as AnyNode).importClause as Node | undefined;
-	const sourceNode = (clause as AnyNode)?.source as Node | undefined;
-	const tok = sourceNode?.token('valueToken');
-	if (!tok) return undefined;
-	let typeOnly = false;
-	try {
-		typeOnly = !!clause?.token('typeToken');
-	} catch {
-		typeOnly = false;
-	}
-	return { source: tok.text.slice(1, -1), typeOnly };
+	if (n && CALL.has(n) && isIdentifier(n.callee, 'require')) return stringValue(callArgs(n)[0]);
+	return undefined;
 }
 
 /**
@@ -95,30 +88,20 @@ function importSource(spec: Node): { source: string; typeOnly: boolean } | undef
 export function describeBinding(binding: Binding): ImportOrigin | undefined {
 	const decl = binding.syntax();
 	const parent = decl.parent;
+	// detached declarations show up during Biome's fix iterations
 	if (!parent) return undefined;
 	const local = decl.text;
 
-	if (SHORTHAND_IMPORT_SPECIFIER.has(parent) || NAMED_IMPORT_SPECIFIER.has(parent)) {
-		const src = importSource(parent);
-		if (!src) return undefined;
-		const specType = !!(parent as AnyNode).typeToken;
-		let imported = local;
-		if (NAMED_IMPORT_SPECIFIER.has(parent)) {
-			const nameNode = parent.name as Node | undefined;
-			const tok = nameNode?.token('value');
-			imported = tok ? (tok.kind === 'IDENT' ? tok.text : tok.text.slice(1, -1)) : local;
-		}
-		return { kind: 'named', source: src.source, imported, local, typeOnly: src.typeOnly || specType };
-	}
-	if (DEFAULT_IMPORT_SPECIFIER.has(parent)) {
-		const src = importSource(parent);
-		if (!src) return undefined;
-		return { kind: 'default', source: src.source, imported: null, local, typeOnly: src.typeOnly };
-	}
-	if (NAMESPACE_IMPORT_SPECIFIER.has(parent)) {
-		const src = importSource(parent);
-		if (!src) return undefined;
-		return { kind: 'namespace', source: src.source, imported: null, local, typeOnly: src.typeOnly };
+	if (IMPORT_SPECIFIER.has(parent)) {
+		const clause = (parent.ancestors().find((a) => IMPORT.has(a)) as AnyNode).importClause;
+		const source = unquote(clause.source.text);
+		// `import type { a }` / `import { type a }`
+		const typeOnly = !!clause.typeToken || !!(parent as AnyNode).typeToken;
+		if (DEFAULT_IMPORT_SPECIFIER.has(parent)) return { kind: 'default', source, imported: null, local, typeOnly };
+		if (NAMESPACE_IMPORT_SPECIFIER.has(parent)) return { kind: 'namespace', source, imported: null, local, typeOnly };
+		// `import { a }` / `import { a as b }` / `import { 'a-b' as b }`
+		const imported = NAMED_IMPORT_SPECIFIER.has(parent) ? unquote((parent as AnyNode).name.text) : local;
+		return { kind: 'named', source, imported, local, typeOnly };
 	}
 	if (VARIABLE_DECLARATOR.has(parent)) {
 		const source = requireSource(parent.initializer?.expression);

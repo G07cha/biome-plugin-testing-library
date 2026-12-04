@@ -1,6 +1,5 @@
 import type { AnyJsAstNode, JsAstElement, JsAstToken } from '../runtime/api';
 import {
-	ARROW,
 	AWAIT,
 	BLOCK,
 	CALL,
@@ -29,10 +28,6 @@ export type AnyNode = any;
 
 export function isNode(el: Element | undefined | null): el is Node {
 	return !!el && typeof (el as Node).children === 'function';
-}
-
-export function isToken(el: Element | undefined | null): el is Token {
-	return !!el && typeof (el as Node).children !== 'function';
 }
 
 // ---------------------------------------------------------------------------
@@ -76,17 +71,6 @@ export function exprOf(node: Node): Node {
 	return node;
 }
 
-/** The child of `ancestor` on the path to `node` (ESTree-style, skipping transparent nodes). */
-export function esChildOf(node: Node, ancestor: Node): Node | undefined {
-	let current: Node | undefined = node;
-	while (current) {
-		const parent = esParent(current);
-		if (parent && sameNode(parent, ancestor)) return current;
-		current = parent;
-	}
-	return undefined;
-}
-
 // ---------------------------------------------------------------------------
 // Identifiers
 // ---------------------------------------------------------------------------
@@ -98,7 +82,7 @@ export function esChildOf(node: Node, ancestor: Node): Node | undefined {
 export function asIdentifier(node: Node | undefined): Node | undefined {
 	const n = unwrapParens(node);
 	if (!n) return undefined;
-	if (IDENT_EXPR.has(n)) return (n as AnyNode).name ?? undefined;
+	if (IDENT_EXPR.has(n)) return (n as AnyNode).name;
 	if (IDENTIFIER_LIKE.has(n)) {
 		if (LITERAL_MEMBER_NAME.has(n) && n.token('value')?.kind !== 'IDENT') return undefined;
 		return n;
@@ -113,12 +97,8 @@ export function isIdentifier(node: Node | undefined, name?: string): boolean {
 
 /** Name of an identifier-like node. */
 export function identName(node: Node): string {
-	if (LITERAL_MEMBER_NAME.has(node)) {
-		const tok = node.token('value');
-		if (tok && tok.kind !== 'IDENT') return unquote(tok.text);
-		return tok?.text ?? node.text;
-	}
-	return node.text;
+	// a literal member name's text is its single token (`a`, `'a'`, `1`)
+	return LITERAL_MEMBER_NAME.has(node) ? unquote(node.text) : node.text;
 }
 
 export function unquote(text: string): string {
@@ -136,10 +116,7 @@ export function unquote(text: string): string {
 export function stringValue(node: Node | undefined): string | undefined {
 	const n = unwrapParens(node);
 	if (!n) return undefined;
-	if (STRING_LITERAL_EXPR.has(n)) {
-		const tok = n.token('valueToken');
-		return tok ? unquote(tok.text) : undefined;
-	}
+	if (STRING_LITERAL_EXPR.has(n)) return unquote(n.text);
 	if (TEMPLATE_EXPR.has(n) && !(n as AnyNode).tag) {
 		const elements = (n as AnyNode).elements as readonly Node[];
 		if (elements.length === 0) return '';
@@ -150,9 +127,8 @@ export function stringValue(node: Node | undefined): string | undefined {
 	return undefined;
 }
 
-export function isStringNode(node: Node | undefined, value?: string): boolean {
-	const v = stringValue(node);
-	return v !== undefined && (value === undefined || v === value);
+export function isStringNode(node: Node | undefined): boolean {
+	return stringValue(node) !== undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -169,7 +145,7 @@ export function memberObject(member: Node): Node | undefined {
  * (paren-stripped) expression of `a[b]`.
  */
 export function memberProperty(member: Node): Node | undefined {
-	if (STATIC_MEMBER.has(member)) return member.member ?? undefined;
+	if (STATIC_MEMBER.has(member)) return member.member;
 	if (COMPUTED_MEMBER.has(member)) return unwrapParens(member.member);
 	return undefined;
 }
@@ -290,13 +266,10 @@ export function bodyStatements(node: Node | undefined): Node[] {
  */
 export function functionReturnedExpression(fn: Node): Node | undefined {
 	const body = (fn as AnyNode).body as Node | undefined;
-	if (!body) return undefined;
-	if (BLOCK.has(body)) {
-		const ret = bodyStatements(body).find((s) => RETURN.has(s));
-		return ret ? unwrapParens((ret as AnyNode).argument) : undefined;
-	}
-	if (ARROW.has(fn)) return unwrapParens(body);
-	return undefined;
+	// every FUNCTION_LIKE has a body; only an arrow's can be an expression
+	if (!body || !BLOCK.has(body)) return unwrapParens(body);
+	const ret = bodyStatements(body).find((s) => RETURN.has(s));
+	return ret ? unwrapParens((ret as AnyNode).argument) : undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -344,12 +317,10 @@ export function trailingTriviaText(el: Element): string {
 
 /** Indentation (whitespace after the last newline) in front of `el`. */
 export function indentationOf(el: Element): string {
-	const tok = firstToken(el);
-	if (!tok) return '';
-	const lead = leadingTriviaText(tok);
+	const lead = leadingTriviaText(firstToken(el) as Token); // every node has a token
 	const nl = lead.lastIndexOf('\n');
 	const tail = nl === -1 ? lead : lead.slice(nl + 1);
-	return /^[ \t]*/.exec(tail)?.[0] ?? '';
+	return tail.slice(0, tail.search(/[^ \t]|$/));
 }
 
 // ---------------------------------------------------------------------------
@@ -445,8 +416,4 @@ export function isWithin(inner: Element, outer: Element): boolean {
 	const ri = textRange(inner);
 	const ro = textRange(outer);
 	return ri.start >= ro.start && ri.end <= ro.end;
-}
-
-export function isBefore(a: Element, b: Element): boolean {
-	return textRange(a).start < textRange(b).start;
 }
