@@ -89,6 +89,8 @@ export const { awaitAsyncEvents, awaitAsyncQueries, noDebuggingUtils, noNodeAcce
 - `fixKind: 'safe'` makes fixes apply with `biome lint --write`. By default they are unsafe (`--write --unsafe`),
   since every fix changes runtime behaviour.
 - One configured file shares per-file analysis between its rules, so it is also the fastest setup for large repos.
+  Biome's JS plugin runtime is still young: see [docs/performance.md](docs/performance.md) before rolling this out
+  on a large codebase.
 
 Suppress with the exported name: `// biome-ignore lint/plugin/noNodeAccess: reason`.
 

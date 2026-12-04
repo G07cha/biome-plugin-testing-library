@@ -372,12 +372,15 @@ function fullStartIn(el: Element, ancestors: readonly Element[], index: number):
 	if (!parent) return 0;
 	const depth = ancestors.length - index - 1;
 	const parentStart = fullStartIn(parent, ancestors, index + 1);
-	const kind = el.kind;
+	// `el` is one of the parent's children: when its kind is unique among them, the kind
+	// identifies it without materialising its text (large for ancestors near the root).
+	const sameKind = childEntries(parent, depth, parentStart).filter((e) => e.kind === el.kind);
+	if (sameKind.length === 1) return sameKind[0]!.offset;
 	const text = el.text;
 	const lead = leadingTriviaText(el);
 	const trail = trailingTriviaText(el);
-	for (const e of childEntries(parent, depth, parentStart)) {
-		if (e.kind === kind && e.text === text && e.lead === lead && e.trail === trail) return e.offset;
+	for (const e of sameKind) {
+		if (e.text === text && e.lead === lead && e.trail === trail) return e.offset;
 	}
 	return parentStart;
 }

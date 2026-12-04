@@ -23,6 +23,16 @@ import {
 import { SETTING_OPTION_OFF, type TestingLibrarySettings } from './settings';
 
 const IMPORT_OR_CALL = nodeKinds('JS_IMPORT', 'JS_CALL_EXPRESSION');
+const IMPORT_ONLY = nodeKinds('JS_IMPORT');
+
+/**
+ * Whether the file may contain a `require(…)` call: scanning every call expression
+ * is a large part of the per-file cost, and most test files have none. A unicode
+ * escape could spell the identifier, so `\u` also forces the full scan.
+ */
+function mayRequire(source: string): boolean {
+	return source.includes('require') || source.includes('\\u');
+}
 
 /** An import declaration or a `require()` call (upstream `ImportModuleNode`). */
 export type ImportModule =
@@ -101,7 +111,9 @@ export class FileContext {
 
 	private collectImports(): void {
 		const customModule = this.getCustomModule();
-		for (const node of this.root.descendants(IMPORT_OR_CALL)) {
+		// IMPORT_ONLY is a subset of IMPORT_OR_CALL: the loop below handles both kinds.
+		const kinds = mayRequire(this.root.text) ? IMPORT_OR_CALL : (IMPORT_ONLY as unknown as typeof IMPORT_OR_CALL);
+		for (const node of this.root.descendants(kinds)) {
 			if (IMPORT.has(node)) {
 				const source = importSourceOf(node);
 				const mod: ImportModule = { type: 'import', node, source };
