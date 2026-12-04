@@ -29,7 +29,7 @@ describe('upstream corpus', () => {
 		}
 	});
 	it('reports implementation status', () => {
-		const implemented = new Set(RULES.map((r) => r.name));
+		const implemented = new Set(RULES.filter((r) => !r.pending).map((r) => r.name));
 		const pending = corpus.map((f) => f.rule).filter((r) => r !== 'fake-rule' && !implemented.has(r));
 		console.info(`rules implemented: ${implemented.size}/29; pending: ${pending.join(', ') || 'none'}`);
 		expect(implemented.size + pending.length).toBe(29);

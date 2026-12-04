@@ -1,5 +1,5 @@
 import type { Node } from './cst/nav';
-import { RULES } from './rules/index';
+import { INTERNAL_RULES, RULES } from './rules/index';
 import type { Rule, SemanticRuleContext, Severity } from './runtime/api';
 import { FRAMEWORKS, type Framework, instantiateRule, type RuleSpec } from './runtime/define';
 import { type TestingLibrarySettings, validateSettings } from './testing-library/settings';
@@ -28,7 +28,7 @@ export interface CreateRulesConfig {
 export type TestingLibraryRules = Record<string, Rule<Node, SemanticRuleContext>>;
 
 const BY_NAME = new Map<string, RuleSpec>();
-for (const spec of RULES) {
+for (const spec of [...RULES, ...INTERNAL_RULES]) {
 	BY_NAME.set(spec.name, spec);
 	BY_NAME.set(spec.biomeName, spec);
 }
@@ -70,6 +70,7 @@ export function createRules(config: CreateRulesConfig = {}): TestingLibraryRules
 
 	if (config.preset) {
 		for (const spec of RULES) {
+			if (spec.pending) continue;
 			const entry = spec.recommended[config.preset];
 			if (!entry) continue;
 			const [level, ...options] = Array.isArray(entry) ? entry : [entry];

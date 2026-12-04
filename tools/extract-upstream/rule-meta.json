@@ -1,0 +1,825 @@
+{
+	"await-async-events": {
+		"description": "Enforce promises from async event methods are handled",
+		"recommendedConfig": {
+			"dom": [
+				"error",
+				{
+					"eventModule": "userEvent"
+				}
+			],
+			"angular": [
+				"error",
+				{
+					"eventModule": "userEvent"
+				}
+			],
+			"react": [
+				"error",
+				{
+					"eventModule": "userEvent"
+				}
+			],
+			"vue": [
+				"error",
+				{
+					"eventModule": ["fireEvent", "userEvent"]
+				}
+			],
+			"svelte": [
+				"error",
+				{
+					"eventModule": ["fireEvent", "userEvent"]
+				}
+			],
+			"marko": [
+				"error",
+				{
+					"eventModule": ["fireEvent", "userEvent"]
+				}
+			]
+		},
+		"messages": {
+			"awaitAsyncEvent": "Promise returned from async event method `{{ name }}` must be handled",
+			"awaitAsyncEventWrapper": "Promise returned from `{{ name }}` wrapper over async event method must be handled"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"default": {},
+				"additionalProperties": false,
+				"properties": {
+					"eventModule": {
+						"default": "userEvent",
+						"oneOf": [
+							{
+								"enum": ["fireEvent", "userEvent"],
+								"type": "string"
+							},
+							{
+								"items": {
+									"type": "string",
+									"enum": ["fireEvent", "userEvent"]
+								},
+								"type": "array"
+							}
+						]
+					}
+				}
+			}
+		],
+		"fixable": true,
+		"defaultOptions": [
+			{
+				"eventModule": "userEvent"
+			}
+		],
+		"type": "problem"
+	},
+	"await-async-queries": {
+		"description": "Enforce promises from async queries to be handled",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"awaitAsyncQuery": "promise returned from `{{ name }}` query must be handled",
+			"asyncQueryWrapper": "promise returned from `{{ name }}` wrapper over async query must be handled"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"await-async-utils": {
+		"description": "Enforce promises from async utils to be awaited properly",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"awaitAsyncUtil": "Promise returned from `{{ name }}` must be handled",
+			"asyncUtilWrapper": "Promise returned from {{ name }} wrapper over async util must be handled"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"consistent-data-testid": {
+		"description": "Ensures consistent usage of `data-testid`",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"consistentDataTestId": "`{{attr}}` \"{{value}}\" should match `{{regex}}`",
+			"consistentDataTestIdCustomMessage": "`{{message}}`"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"default": {},
+				"additionalProperties": false,
+				"required": ["testIdPattern"],
+				"properties": {
+					"testIdPattern": {
+						"type": "string"
+					},
+					"testIdAttribute": {
+						"default": "data-testid",
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
+						]
+					},
+					"customMessage": {
+						"type": "string"
+					}
+				}
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"testIdPattern": "",
+				"testIdAttribute": "data-testid"
+			}
+		],
+		"type": "suggestion"
+	},
+	"no-await-sync-events": {
+		"description": "Disallow unnecessary `await` for sync events",
+		"recommendedConfig": {
+			"dom": [
+				"error",
+				{
+					"eventModules": ["fire-event"]
+				}
+			],
+			"angular": [
+				"error",
+				{
+					"eventModules": ["fire-event"]
+				}
+			],
+			"react": [
+				"error",
+				{
+					"eventModules": ["fire-event"]
+				}
+			],
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"noAwaitSyncEvents": "`{{ name }}` is sync and does not need `await` operator"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"eventModules": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": ["fire-event", "user-event"]
+						},
+						"minItems": 1,
+						"default": ["fire-event"]
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"eventModules": ["fire-event"]
+			}
+		],
+		"type": "problem"
+	},
+	"no-await-sync-queries": {
+		"description": "Disallow unnecessary `await` for sync queries",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noAwaitSyncQuery": "`{{ name }}` query is sync so it does not need to be awaited"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"no-container": {
+		"description": "Disallow the use of `container` methods",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noContainer": "Avoid using container methods. Prefer using the methods from Testing Library, such as \"getByRole()\""
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"no-debugging-utils": {
+		"description": "Disallow the use of debugging utilities like `debug`",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": "warn",
+			"react": "warn",
+			"vue": "warn",
+			"svelte": "warn",
+			"marko": "warn"
+		},
+		"messages": {
+			"noDebug": "Unexpected debug statement"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"utilsToCheckFor": {
+						"type": "object",
+						"properties": {
+							"prettyFormat": {
+								"type": "boolean"
+							},
+							"logDOM": {
+								"type": "boolean"
+							},
+							"logRoles": {
+								"type": "boolean"
+							},
+							"prettyDOM": {
+								"type": "boolean"
+							},
+							"logTestingPlaygroundURL": {
+								"type": "boolean"
+							},
+							"debug": {
+								"type": "boolean"
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"utilsToCheckFor": {
+					"debug": true,
+					"logTestingPlaygroundURL": true,
+					"prettyDOM": true,
+					"logRoles": true,
+					"logDOM": true,
+					"prettyFormat": true
+				}
+			}
+		],
+		"type": "problem"
+	},
+	"no-dom-import": {
+		"description": "Disallow importing from DOM Testing Library",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": ["error", "angular"],
+			"react": ["error", "react"],
+			"vue": ["error", "vue"],
+			"svelte": ["error", "svelte"],
+			"marko": ["error", "marko"]
+		},
+		"messages": {
+			"noDomImport": "import from DOM Testing Library is restricted, import from corresponding Testing Library framework instead",
+			"noDomImportFramework": "import from DOM Testing Library is restricted, import from {{module}} instead"
+		},
+		"schema": [
+			{
+				"type": "string"
+			}
+		],
+		"fixable": true,
+		"defaultOptions": [""],
+		"type": "problem"
+	},
+	"no-global-regexp-flag-in-query": {
+		"description": "Disallow the use of the global RegExp flag (/g) in queries",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noGlobalRegExpFlagInQuery": "Avoid using the global RegExp flag (/g) in queries"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"no-manual-cleanup": {
+		"description": "Disallow the use of `cleanup`",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": false
+		},
+		"messages": {
+			"noManualCleanup": "`cleanup` is performed automatically by your test runner, you don't need manual cleanups."
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"no-node-access": {
+		"description": "Disallow direct Node access",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noNodeAccess": "Avoid direct Node access. Prefer using the methods from Testing Library."
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"allowContainerFirstChild": {
+						"type": "boolean"
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"allowContainerFirstChild": false
+			}
+		],
+		"type": "problem"
+	},
+	"no-promise-in-fire-event": {
+		"description": "Disallow the use of promises passed to a `fireEvent` method",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noPromiseInFireEvent": "A promise shouldn't be passed to a `fireEvent` method, instead pass the DOM element"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"no-render-in-lifecycle": {
+		"description": "Disallow the use of `render` in testing frameworks setup functions",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noRenderInSetup": "Forbidden usage of `render` within testing framework `{{ name }}` setup"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"allowTestingFrameworkSetupHook": {
+						"enum": ["beforeEach", "beforeAll"],
+						"type": "string"
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"allowTestingFrameworkSetupHook": ""
+			}
+		],
+		"type": "problem"
+	},
+	"no-test-id-queries": {
+		"description": "Ensure no `data-testid` queries are used",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"noTestIdQueries": "Using `data-testid` queries is not recommended. Use a more descriptive query instead."
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"no-unnecessary-act": {
+		"description": "Disallow wrapping Testing Library utils or empty callbacks in `act`",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": "error",
+			"vue": false,
+			"svelte": false,
+			"marko": "error"
+		},
+		"messages": {
+			"noUnnecessaryActTestingLibraryUtil": "Avoid wrapping Testing Library util calls in `act`",
+			"noUnnecessaryActEmptyFunction": "Avoid wrapping empty function in `act`"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"isStrict": {
+						"type": "boolean"
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"isStrict": true
+			}
+		],
+		"type": "problem"
+	},
+	"no-wait-for-multiple-assertions": {
+		"description": "Disallow the use of multiple `expect` calls inside `waitFor`",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noWaitForMultipleAssertion": "Avoid using multiple assertions within `waitFor` callback"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"no-wait-for-side-effects": {
+		"description": "Disallow the use of side effects in `waitFor`",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noSideEffectsWaitFor": "Avoid using side effects within `waitFor` callback"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"no-wait-for-snapshot": {
+		"description": "Ensures no snapshot is generated inside of a `waitFor` call",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"noWaitForSnapshot": "A snapshot can't be generated inside of a `{{ name }}` call"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"prefer-explicit-assert": {
+		"description": "Suggest using explicit assertions rather than standalone queries",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"preferExplicitAssert": "Wrap stand-alone `{{queryType}}` query with `expect` function for better explicit assertion",
+			"preferExplicitAssertAssertion": "`getBy*` queries must be asserted with `{{assertion}}`"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"assertion": {
+						"type": "string",
+						"enum": ["toBeOnTheScreen", "toBeInTheDocument", "toBeTruthy", "toBeDefined"]
+					},
+					"includeFindQueries": {
+						"type": "boolean"
+					}
+				}
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"includeFindQueries": true
+			}
+		],
+		"type": "suggestion"
+	},
+	"prefer-find-by": {
+		"description": "Suggest using `find(All)By*` query instead of `waitFor` + `get(All)By*` to wait for elements",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"preferFindBy": "Prefer `{{queryVariant}}{{queryMethod}}` query over using `waitFor` + `{{prevQuery}}`"
+		},
+		"schema": [],
+		"fixable": true,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"prefer-implicit-assert": {
+		"description": "Suggest using implicit assertions for getBy* & findBy* queries",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"preferImplicitAssert": "Don't wrap `{{queryType}}` query with `expect` & presence matchers like `toBeInTheDocument` or `not.toBeNull` as `{{queryType}}` queries fail implicitly when element is not found"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"prefer-presence-queries": {
+		"description": "Ensure appropriate `get*`/`query*` queries are used with their respective matchers",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"wrongPresenceQuery": "Use `getBy*` queries rather than `queryBy*` for checking element is present",
+			"wrongAbsenceQuery": "Use `queryBy*` queries rather than `getBy*` for checking element is NOT present"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"presence": {
+						"type": "boolean"
+					},
+					"absence": {
+						"type": "boolean"
+					}
+				}
+			}
+		],
+		"fixable": true,
+		"defaultOptions": [
+			{
+				"presence": true,
+				"absence": true
+			}
+		],
+		"type": "suggestion"
+	},
+	"prefer-query-by-disappearance": {
+		"description": "Suggest using `queryBy*` queries when waiting for disappearance",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"preferQueryByDisappearance": "Prefer using queryBy* when waiting for disappearance"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "problem"
+	},
+	"prefer-query-matchers": {
+		"description": "Ensure the configured `get*`/`query*` query is used with the corresponding matchers",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"wrongQueryForMatcher": "Use `{{ query }}By*` queries for {{ matcher }}"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"validEntries": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"query": {
+									"type": "string",
+									"enum": ["get", "query"]
+								},
+								"matcher": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": false
+						}
+					}
+				}
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"validEntries": []
+			}
+		],
+		"type": "suggestion"
+	},
+	"prefer-screen-queries": {
+		"description": "Suggest using `screen` while querying",
+		"recommendedConfig": {
+			"dom": "error",
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"preferScreenQueries": "Avoid destructuring queries from `render` result, use `screen.{{ name }}` instead"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"prefer-user-event": {
+		"description": "Suggest using `userEvent` over `fireEvent` for simulating user interactions",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"preferUserEvent": "Prefer using {{userEventMethods}} over fireEvent.{{fireEventMethod}}"
+		},
+		"schema": [
+			{
+				"type": "object",
+				"properties": {
+					"allowedMethods": {
+						"type": "array"
+					}
+				},
+				"additionalProperties": false
+			}
+		],
+		"fixable": false,
+		"defaultOptions": [
+			{
+				"allowedMethods": []
+			}
+		],
+		"type": "suggestion"
+	},
+	"prefer-user-event-setup": {
+		"description": "Suggest using userEvent with setup() instead of direct methods",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": false,
+			"react": false,
+			"vue": false,
+			"svelte": false,
+			"marko": false
+		},
+		"messages": {
+			"preferUserEventSetup": "Prefer using userEvent with setup() instead of direct {{method}}() call. Use: const user = userEvent.setup(); await user.{{method}}(...)"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "suggestion"
+	},
+	"render-result-naming-convention": {
+		"description": "Enforce a valid naming for return value from `render`",
+		"recommendedConfig": {
+			"dom": false,
+			"angular": "error",
+			"react": "error",
+			"vue": "error",
+			"svelte": "error",
+			"marko": "error"
+		},
+		"messages": {
+			"renderResultNamingConvention": "`{{ renderResultName }}` is not a recommended name for `render` returned value. Instead, you should destructure it, or name it using one of: `view`, or `utils`"
+		},
+		"schema": [],
+		"fixable": false,
+		"defaultOptions": [],
+		"type": "suggestion"
+	}
+}

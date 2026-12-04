@@ -90,7 +90,7 @@ describe('factory', () => {
 	});
 	it('configures rules from presets and rule entries', () => {
 		const fromPreset = createRules({ preset: 'react' });
-		for (const spec of RULES) expect(spec.biomeName in fromPreset).toBe(!!spec.recommended.react);
+		for (const spec of RULES) expect(spec.biomeName in fromPreset).toBe(!spec.pending && !!spec.recommended.react);
 		const off = createRules({ preset: 'react', rules: { 'no-await-sync-queries': 'off' } });
 		expect('noAwaitSyncQueries' in off).toBe(false);
 		const only = createRules({ rules: { noAwaitSyncQueries: 'warn' } });

@@ -47,12 +47,18 @@ export interface RuleSpec<O extends readonly unknown[] = readonly unknown[]> {
 	/** Entry per upstream framework config; `false` = not in that preset. */
 	recommended: Record<Framework, PresetEntry>;
 	description: string;
+	/** Biome-specific behaviour notes for the docs page (deviations, improvements). */
+	notes?: readonly string[];
 	messages: Record<string, string>;
 	fixable?: boolean;
 	defaultOptions: O;
 	schema?: readonly Schema[];
 	/** Node kinds the visitor is called with (the root is always visited first). */
 	visit: readonly NodeKind[];
+	/** Not implemented yet: excluded from presets (development only). */
+	pending?: boolean;
+	/** Internal rules (test-only) are excluded from presets, exports and docs. */
+	internal?: boolean;
 	/** Run even when no Testing Library module is detected (upstream `skipRuleReportingCheck`). */
 	skipRuleReportingCheck?: boolean;
 	/** Called on the root visit of every file; returns the per-file visitor. */
