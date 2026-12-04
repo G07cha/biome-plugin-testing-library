@@ -32,9 +32,8 @@ export function isCallTo(call: Node, name: string): boolean {
  * a call to `name` (identifier callee).
  */
 export function findClosestCall(node: Node, name: string): Node | undefined {
-	if (!node.parent) return undefined;
-	if (isCallTo(node, name)) return node;
-	return node.ancestors().find((a) => !!a.parent && isCallTo(a, name));
+	// upstream stops at the Program node, which is never a call
+	return [node, ...node.ancestors()].find((a) => isCallTo(a, name));
 }
 
 /** Whether `node` is a descendant of a call expression (`'CallExpression Identifier'`). */

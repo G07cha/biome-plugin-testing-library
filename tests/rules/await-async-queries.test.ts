@@ -87,3 +87,82 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: promises', {
+	valid: [
+		{
+			name: 'call without an identifier chain (IIFE)',
+			code: "test('a', () => { (async () => {})(); });",
+		},
+		{
+			name: 'parenthesised optional callee: the ESTree ChainExpression stops the climb to the call (upstream)',
+			code: "test('a', () => { (screen?.findByText)('a'); });",
+		},
+		{
+			name: 'returned from the right of && through parentheses',
+			code: "function f(x) { return x && (screen.findByText('a')); }",
+		},
+		{
+			name: 'destructured promise: references of the first declared variable',
+			code: "test('a', async () => {\n  const [first] = screen.findAllByText('a');\n  await first;\n});",
+		},
+		{
+			name: 'chained then through a computed identifier key',
+			code: "const then = 'then';\ntest('a', () => { screen.findByText('a')[then](() => {}); });",
+		},
+	],
+	invalid: [
+		{
+			name: 'array passed to something other than Promise.all',
+			code: "test('a', async () => { foo([screen.findByText('a')]); });",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 1, column: 37, endLine: 1, endColumn: 47 }],
+			output: "test('a', async () => { foo([await screen.findByText('a')]); });",
+		},
+		{
+			name: 'empty object pattern declares no variable',
+			code: "test('a', async () => { const {} = screen.findByText('a'); });",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 1, column: 43, endLine: 1, endColumn: 53 }],
+			output: "test('a', async () => { const {} = await screen.findByText('a'); });",
+		},
+		{
+			name: 'optional call',
+			code: "test('a', async () => { screen.findByText?.('a'); });",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 1, column: 32, endLine: 1, endColumn: 42 }],
+			output: "test('a', async () => { await screen.findByText?.('a'); });",
+		},
+		{
+			name: 'optional chain used as a computed key',
+			code: "test('a', async () => { f()[screen?.findByText('a')]; });",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 1, column: 37, endLine: 1, endColumn: 47 }],
+			output: "test('a', async () => { f()[await screen?.findByText('a')]; });",
+		},
+		{
+			name: 'a private `#resolves` member is not the jest matcher',
+			code: "class A {\n  #resolves;\n  async m() {\n    expect(screen.findByText('a')).#resolves;\n  }\n}",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 4, column: 19, endLine: 4, endColumn: 29 }],
+			output: "class A {\n  #resolves;\n  async m() {\n    expect(await screen.findByText('a')).#resolves;\n  }\n}",
+		},
+		{
+			name: 'indexing the promise does not handle it',
+			code: "test('a', async () => { screen.findByText('a')[0]; });",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 1, column: 32, endLine: 1, endColumn: 42 }],
+		},
+		{
+			name: 'optional member access on the promise variable does not handle it',
+			code: "test('a', async () => {\n  const p = screen.findByText('a');\n  p?.foo;\n});",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 2, column: 20, endLine: 2, endColumn: 30 }],
+		},
+		{
+			name: 'promise variable reassigned before being handled: no fix (a write cannot be awaited)',
+			code: "test('a', async () => {\n  let p = screen.findByText('a');\n  p = null;\n});",
+			errors: [{ messageId: QUERY, data: { name: 'findByText' }, line: 2, column: 18, endLine: 2, endColumn: 28 }],
+			output: null,
+		},
+		{
+			name: 'wrapper called outside any function: no fix',
+			code: "const findWrapper = () => screen.findByText('a');\nfindWrapper();",
+			errors: [{ messageId: WRAPPER, data: { name: 'findWrapper' }, line: 2, column: 1, endLine: 2, endColumn: 12 }],
+			output: null,
+		},
+	],
+});

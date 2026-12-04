@@ -100,3 +100,65 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+const USER_EVENT = "import userEvent from '@testing-library/user-event';\n";
+const SETUP =
+	'function setup() {\n  const user = userEvent.setup();\n  return { user, direct: userEvent.setup(), other: 1, alias: helper, ...rest };\n}\n';
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: promises', {
+	valid: [
+		{
+			name: 'assigning to an event method is not a call',
+			code: `${USER_EVENT}test('a', () => { userEvent.click = jest.fn(); });`,
+		},
+		{
+			name: 'wrapper passed in a shorthand property is not called',
+			code: `${USER_EVENT}const clickWrapper = () => userEvent.click(el);\ntest('a', () => { register({ clickWrapper }); });`,
+		},
+		{
+			name: 'setup properties that are not user-event instances',
+			code: `${USER_EVENT}const helper = () => 1;\n${SETUP}test('a', () => {\n  const { other, alias, rest } = setup();\n  other.click(el);\n  alias.click(el);\n  rest.click(el);\n});`,
+		},
+		{
+			name: 'setup returns: other returns, nested functions, quoted and computed keys are skipped',
+			code: `${USER_EVENT}function setup() {\n  if (flag) return null;\n  const inner = () => {\n    return { nested: userEvent.setup() };\n  };\n  return { 'quoted': userEvent.setup(), ['computed']: userEvent.setup() };\n}\ntest('a', () => {\n  const { nested, quoted, computed } = setup();\n  nested.click(el);\n  quoted.click(el);\n  computed.click(el);\n});`,
+		},
+		{
+			name: 'destructured setup instances with defaults, quoted or computed keys are not tracked (upstream)',
+			code: `${USER_EVENT}${SETUP}test('a', () => {\n  const { user = fallback } = setup();\n  const { user: u1 = fallback } = setup();\n  const { 'user': u2 } = setup();\n  const { ['user']: u3 } = setup();\n  user.click(el);\n  u1.click(el);\n  u2.click(el);\n  u3.click(el);\n});`,
+		},
+		{
+			name: 'instances not destructured from a direct call of a setup function',
+			code: `${USER_EVENT}${SETUP}test('a', () => {\n  const { a: { user } } = setup();\n  const { user: u1 } = utils;\n  const { user: u2 } = utils.setup();\n  for (const { user: u3 } of list) u3.click(el);\n  user.click(el);\n  u1.click(el);\n  u2.click(el);\n});`,
+		},
+		{
+			name: 'self-referencing setup function is not resolved',
+			code: `${USER_EVENT}function setup() {\n  const { user } = setup();\n  return { user };\n}\ntest('a', () => {\n  const { user } = setup();\n  user.click(el);\n});`,
+		},
+	],
+	invalid: [
+		{
+			name: 'fireEvent called directly: no fix (upstream)',
+			options: FIRE,
+			code: "import { fireEvent } from '@testing-library/react';\ntest('a', () => { fireEvent(el, new MouseEvent('click')); });",
+			errors: [{ messageId: EVENT, data: { name: 'fireEvent' }, line: 2, column: 19, endLine: 2, endColumn: 28 }],
+			output: null,
+		},
+		{
+			name: 'explicitly undefined eventModule falls back to userEvent',
+			options: [{ eventModule: { $undefined: true } }],
+			code: `${USER_EVENT}test('a', () => { userEvent.click(el); });`,
+			errors: [{ messageId: EVENT, data: { name: 'click' }, line: 2, column: 19, endLine: 2, endColumn: 34 }],
+			output: `${USER_EVENT}test('a', async () => { await userEvent.click(el); });`,
+		},
+		{
+			name: 'instance returned by a setup function in a shorthand property',
+			code: `${USER_EVENT}const helper = () => 1;\n${SETUP}test('a', () => {\n  const { user, direct } = setup();\n  user.click(el);\n  direct.click(el);\n});`,
+			errors: [
+				{ messageId: EVENT, data: { name: 'click' }, line: 9, column: 3, endLine: 9, endColumn: 13 },
+				{ messageId: EVENT, data: { name: 'click' }, line: 10, column: 3, endLine: 10, endColumn: 15 },
+			],
+			output: `${USER_EVENT}const helper = () => 1;\n${SETUP}test('a', async () => {\n  const { user, direct } = setup();\n  await user.click(el);\n  await direct.click(el);\n});`,
+		},
+	],
+});

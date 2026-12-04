@@ -1,11 +1,12 @@
 import { CALL } from '../cst/kinds';
-import { callee, deepestIdentifier, esParent, identName } from '../cst/nav';
+import { callee, deepestIdentifier, identName } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 import {
 	addAsyncToFunction,
 	closestCallExpression,
 	closestFunction,
 	isPromiseHandled,
+	isWriteReference,
 	promiseVariableReferences,
 	referenceNodeOf,
 	WrapperResolver,
@@ -48,7 +49,7 @@ export default defineTestingLibraryRule({
 			if (!isAsyncUtil && !wrappers.isWrapper(callee(call))) return;
 
 			const closest = closestCallExpression(identifier);
-			if (!closest || !esParent(closest)) return;
+			if (!closest) return;
 			const references = promiseVariableReferences(model, closest);
 			const messageId = isAsyncUtil ? 'awaitAsyncUtil' : 'asyncUtilWrapper';
 			const data = { name: identName(identifier) };
@@ -74,6 +75,8 @@ export default defineTestingLibraryRule({
 				messageId,
 				data,
 				fix: (fixer) => {
+					// a write (`promise = …`) can't be prefixed with `await`
+					if (isWriteReference(unhandled)) return false;
 					fixer.insertTextBefore(unhandled, 'await ');
 					return addAsyncToFunction(fixer, closestFunction(call));
 				},

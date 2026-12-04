@@ -75,3 +75,37 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: resolve', {
+	valid: [
+		{
+			name: 'chain rooted at `this`',
+			code: `${RTL}class A {\n  m() {\n    this.getByText('a').click();\n  }\n}`,
+		},
+		{
+			name: 'chain rooted at a string literal',
+			code: `${RTL}'x'.getByText('a').click();`,
+		},
+		{
+			name: 'chain through a numeric computed key',
+			code: `${RTL}screen[0].getByText('a').click();`,
+		},
+		{
+			name: 'chain through a private name',
+			code: `${RTL}class A {\n  #s = screen;\n  m() {\n    screen.#s.getByText('a').click();\n  }\n}`,
+		},
+		{
+			name: 'type-only import',
+			code: "import type { screen } from '@testing-library/react';\nscreen.getByText('a').click();",
+		},
+		{
+			name: 'type-only import specifier',
+			code: "import { type screen } from '@testing-library/react';\nscreen.getByText('a').click();",
+		},
+		{
+			name: 'import from a non Testing Library module',
+			code: "import { screen } from 'other-lib';\nscreen.getByText('a').click();",
+		},
+	],
+	invalid: [],
+});

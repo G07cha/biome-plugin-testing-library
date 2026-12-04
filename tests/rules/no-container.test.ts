@@ -76,3 +76,13 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 });
+
+new BiomeRuleTester(rule.name, rule.messages).run('coverage: render', {
+	valid: [
+		{
+			name: 'computed key in the destructured render result is not followed (upstream)',
+			code: `${IMPORT}const { ['container']: c } = render(<App />);\nc.querySelector('x');`,
+		},
+	],
+	invalid: [],
+});

@@ -10,10 +10,9 @@ import type { FileContext } from './file-context';
  * (`screen.getByText('a').click()` → `screen`). Returns `undefined` when the
  * chain contains anything else (`this`, `await`, TS wrappers, numeric keys, …).
  */
-export function nodeChainRoot(node: Node | undefined): Node | undefined {
+export function nodeChainRoot(node: Node): Node | undefined {
 	const n = unwrapParens(node);
-	if (!n) return undefined;
-	if (IDENT_EXPR.has(n)) return (n as AnyNode).name ?? undefined;
+	if (IDENT_EXPR.has(n)) return (n as AnyNode).name;
 	if (isStringNode(n)) return n;
 	if (STATIC_MEMBER.has(n)) {
 		const member = (n as AnyNode).member as Node | undefined;
@@ -46,7 +45,7 @@ export function resolveToTestingLibraryFn(file: FileContext, call: Node): Resolv
 	const o = origin(file.model, root);
 	if (!o || o === 'local') return null;
 	if (o.kind === 'namespace' || o.kind === 'requireModule') return null;
-	if (o.kind === 'named' && o.typeOnly) return null;
+	// (type-only imports need no check: Biome binds no value reference to them)
 	if (!isTestingLibraryModule(o.source, file.customModuleSetting)) return null;
 	return { original: o.imported, local: o.local };
 }
