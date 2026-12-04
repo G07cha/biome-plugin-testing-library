@@ -356,29 +356,66 @@ export function indentationOf(el: Element): string {
 // Ranges and identity (the runtime exposes no ranges or stable identity, V12)
 // ---------------------------------------------------------------------------
 
-function fullLength(el: Element): number {
-	return leadingTriviaText(el).length + el.text.length + trailingTriviaText(el).length;
+interface ChildEntry {
+	kind: string;
+	text: string;
+	lead: string;
+	trail: string;
+	/** Full start (including leading trivia). */
+	offset: number;
 }
 
-function sameSurface(a: Element, b: Element): boolean {
-	return (
-		a.kind === b.kind &&
-		a.text === b.text &&
-		leadingTriviaText(a) === leadingTriviaText(b) &&
-		trailingTriviaText(a) === trailingTriviaText(b)
-	);
+/**
+ * Per-file cache of each parent's children with their full starts, keyed by
+ * `depth|kind|fullStart` of the parent. Two distinct nodes share a key only if both
+ * are empty, and then their children's offsets are identical anyway. Reset on every
+ * root visit (`resetRangeCache`), since module state can outlive a file (fix rounds).
+ */
+let childCache = new Map<string, ChildEntry[]>();
+
+/** Clears the range cache; called on every root visit. */
+export function resetRangeCache(): void {
+	childCache = new Map();
+}
+
+function childEntries(parent: Element, depth: number, parentStart: number): ChildEntry[] {
+	const key = `${depth}|${parent.kind}|${parentStart}`;
+	let entries = childCache.get(key);
+	if (entries) return entries;
+	entries = [];
+	let offset = parentStart;
+	for (const child of (parent as Node).childrenWithTokens()) {
+		const lead = leadingTriviaText(child);
+		const text = child.text;
+		const trail = trailingTriviaText(child);
+		entries.push({ kind: child.kind, text, lead, trail, offset });
+		offset += lead.length + text.length + trail.length;
+	}
+	childCache.set(key, entries);
+	return entries;
+}
+
+/** Full start of `el` (including leading trivia) given its ancestors, nearest first. */
+function fullStartIn(el: Element, ancestors: readonly Element[], index: number): number {
+	const parent = ancestors[index];
+	if (!parent) return 0;
+	const depth = ancestors.length - index - 1;
+	const parentStart = fullStartIn(parent, ancestors, index + 1);
+	const kind = el.kind;
+	const text = el.text;
+	const lead = leadingTriviaText(el);
+	const trail = trailingTriviaText(el);
+	for (const e of childEntries(parent, depth, parentStart)) {
+		if (e.kind === kind && e.text === text && e.lead === lead && e.trail === trail) return e.offset;
+	}
+	return parentStart;
 }
 
 /** Offset of the start of `el` including its leading trivia, in UTF-16 units. */
 function fullStart(el: Element): number {
-	const parent = el.parent;
-	if (!parent) return 0;
-	let offset = fullStart(parent);
-	for (const sibling of parent.childrenWithTokens()) {
-		if (sameSurface(sibling, el)) return offset;
-		offset += fullLength(sibling);
-	}
-	return offset;
+	const ancestors: Element[] = [];
+	for (let p = el.parent; p; p = p.parent) ancestors.push(p);
+	return fullStartIn(el, ancestors, 0);
 }
 
 export interface Range {

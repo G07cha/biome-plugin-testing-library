@@ -3,6 +3,7 @@ import {
 	firstToken,
 	isNode,
 	lastToken,
+	leadingTriviaText,
 	type Node,
 	type Range,
 	type Token,
@@ -36,8 +37,8 @@ export class Fixer {
 	private readonly edits = new Map<number, TokenEdit>();
 	private readonly removedNodes: { node: Node; range: Range }[] = [];
 
-	private edit(token: Token): TokenEdit {
-		const range = textRange(token);
+	private edit(token: Token, knownRange?: Range): TokenEdit {
+		const range = knownRange ?? textRange(token);
 		let e = this.edits.get(range.start);
 		if (!e) {
 			e = { token, range, prefix: '', suffix: '', replacement: undefined };
@@ -74,12 +75,20 @@ export class Fixer {
 		}
 		const toks = tokens(el).filter((t) => t.kind !== 'EOF');
 		if (toks.length === 0) throw new FixConflictError('replaceText: node has no tokens');
+		// One range computation for the node; token ranges follow from trivia/text lengths.
+		let offset = textRange(el).start;
+		const ranges = toks.map((t, i) => {
+			if (i > 0) offset += leadingTriviaText(t).length;
+			const range = { start: offset, end: offset + t.text.length };
+			offset = range.end + trailingTriviaText(t).length;
+			return range;
+		});
 		const [first, ...rest] = toks as [Token, ...Token[]];
-		const fe = this.edit(first);
+		const fe = this.edit(first, ranges[0]);
 		if (fe.replacement !== undefined) throw new FixConflictError('token replaced twice');
 		fe.replacement = text;
 		rest.forEach((t, i) => {
-			const e = this.edit(t);
+			const e = this.edit(t, ranges[i + 1]);
 			if (e.replacement !== undefined || e.prefix || e.suffix) throw new FixConflictError('overlapping edits');
 			const isLast = i === rest.length - 1;
 			// keep the last token's trailing trivia (comments after the node)

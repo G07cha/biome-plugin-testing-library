@@ -1,5 +1,5 @@
 import { ROOT } from '../cst/kinds';
-import type { Element, Node } from '../cst/nav';
+import { type Element, type Node, resetRangeCache } from '../cst/nav';
 import { Fixer } from '../fix/fixer';
 import { Detector } from '../testing-library/detector';
 import { FileContext } from '../testing-library/file-context';
@@ -120,6 +120,7 @@ export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rul
 
 	const run = (node: Node, ctx: SemanticRuleContext) => {
 		if (ROOT.has(node)) {
+			resetRangeCache();
 			visitor = undefined;
 			active = false;
 			if (shouldSkipFile(ctx)) return;
