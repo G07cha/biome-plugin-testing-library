@@ -36,6 +36,7 @@ Suppression:
 ## Biome notes
 
 - User-event instances (`const user = userEvent.setup()`) are resolved through semantic bindings: instances declared after the `act` call are recognised and shadowed bindings named like an instance don't match.
+- `act` is resolved through its import binding, so a renamed import (`import { act as actHook } from …`) is checked too; upstream matches the name `act` only.
 
 ## Rule details
 

@@ -11,3 +11,7 @@ First beta. Requires `@biomejs/biome >=2.6.10 <2.7.0` (the JS plugin API is a de
   rule per file, and option variants `noDomImport.<framework>` / `awaitAsyncEvents.allModules`.
 - Configured mode: `createRules()` with ESLint-shaped rule entries, shared settings, `messageSuffix` and `fixKind`.
 - `biome-plugin-testing-library migrate` and `migrate-comments` CLI commands.
+- Real-world differential against upstream ESLint on 8,756 Testing Library files from 109 open-source
+  repositories (`tools/real-world/run.ts`): 0 rule crashes, 107,813 matching diagnostics, 15 reported only by
+  this plugin and 1,228 only by upstream, all intended and documented in the rule notes (bindings resolved
+  instead of names: several render results, renamed `act` imports, a local `userEvent` variable).

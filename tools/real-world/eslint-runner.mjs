@@ -20,6 +20,8 @@ export const TEST_ID_PATTERN = '^{fileName}(__([A-Z]+[a-z]_?)+)_$';
 const eslint = new ESLint({
 	cwd: workspace,
 	overrideConfigFile: true,
+	// Biome does not read eslint-disable comments, so ESLint must not honour them either.
+	allowInlineConfig: false,
 	overrideConfig: [
 		{
 			files: ['**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}'],

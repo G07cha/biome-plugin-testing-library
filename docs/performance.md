@@ -10,10 +10,9 @@ median of 5 runs after a warm-up run; Apple Silicon laptop):
 | Configured mode, the same 22 rules                                            | ~3.0 s | ~27×                         |
 | For reference: ESLint + upstream plugin, all 29 rules (Node startup included) | ~2.6 s | —                            |
 
-On the real-world sample (8,669 Testing Library files from 107 repositories, `tools/real-world/run.ts`, all 29
-rules in configured mode) Biome took ~500 s and ESLint with the upstream plugin ~170 s, measured while other
-test suites were running on the same machine. In short: today the plugin is **slower than ESLint**, by roughly
-2–3×.
+On the real-world sample (8,756 Testing Library files from 109 repositories, `tools/real-world/run.ts
+--repos=210`, all 29 rules in configured mode) Biome took ~86 s and ESLint with the upstream plugin ~60 s. In
+short: today the plugin is **slower than ESLint**, by roughly 1.2–2×, depending on the mode.
 
 ## Why
 

@@ -146,17 +146,29 @@ const errored = biomeDiagnostics.filter((d) => d.category === 'plugin' && /^Rule
 const parseErrors = new Set(
 	biomeDiagnostics.filter((d) => d.category.startsWith('parse')).map((d) => d.location?.path ?? '?'),
 );
+/** Biome columns count code points; ESLint's count UTF-16 units. */
+const lineCache = new Map<string, string[]>();
+const utf16Column = (file: string, line: number, column: number): number => {
+	let lines = lineCache.get(file);
+	if (!lines) {
+		lines = readFileSync(join(WORKSPACE, 'files', file), 'utf8').split('\n');
+		lineCache.set(file, lines);
+	}
+	const text = lines[line - 1] ?? '';
+	return (
+		Array.from(text)
+			.slice(0, column - 1)
+			.join('').length + 1
+	);
+};
 const biome: Finding[] = [];
 for (const d of biomeDiagnostics) {
 	if (d.category !== 'plugin') continue;
 	const m = /\(testing-library\/([a-z-]+)\)$/.exec(d.message);
 	if (!m || !d.location?.path || !d.location.start) continue;
-	biome.push({
-		file: d.location.path.replace(/^files\//, ''),
-		rule: m[1]!,
-		line: d.location.start.line,
-		column: d.location.start.column,
-	});
+	const file = d.location.path.replace(/^files\//, '');
+	const { line, column } = d.location.start;
+	biome.push({ file, rule: m[1]!, line, column: utf16Column(file, line, column) });
 }
 
 // ── ESLint (upstream) ──────────────────────────────────────────────────────

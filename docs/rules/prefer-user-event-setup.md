@@ -36,6 +36,7 @@ Suppression:
 ## Biome notes
 
 - The `userEvent` object is resolved through its binding to the `@testing-library/user-event` default import or its named `userEvent` export: renamed named imports (`import { userEvent as ue }`) and TS-wrapped objects (`(userEvent as any).click()`) are reported, shadowing locals are not. As upstream, `require()` is not tracked.
+- A local variable named `userEvent` (for example `let userEvent = userEventLib.setup()`) is not the import, so calls on it are not reported; upstream matches the name and reports them.
 
 ## Rule details
 

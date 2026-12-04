@@ -124,6 +124,7 @@ export default defineTestingLibraryRule({
 	notes: [
 		'Queries destructured from `within(…)` or from an unrelated call, and variables holding `within(…)`, are recognised through their semantic binding rather than by name: a same-named query or variable in another scope is checked on its own.',
 		'Render wrappers (functions returning a `render` call) are resolved from the callee binding, so wrappers declared after their use (hoisted function declarations) are recognised too.',
+		'Queries destructured from a render called with `container`/`baseElement` are allowed per binding; upstream allows the query *name* file-wide, so a same-named query destructured from another, plain `render()` is reported here but not upstream.',
 	],
 	recommended: {
 		dom: 'error',

@@ -20,8 +20,12 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			code: "const { render } = require('@testing-library/react');\nconst { getByText } = render(component);\ngetByText('a');",
 		},
 		{
-			name: 'shadowed `container` parameter is not the render container',
-			code: `${IMPORT}const { container } = render(<App />);\nfunction helper(container) {\n  container.querySelector('a');\n}`,
+			name: 'names are matched only after the render declarator, as upstream (traversal order)',
+			code: `${IMPORT}function helper(container) {\n  container.querySelector('a');\n}\nconst { container } = render(<App />);`,
+		},
+		{
+			name: 'a container default is not a tracked name, as upstream (AssignmentPattern)',
+			code: `${IMPORT}const { container = document.body } = render(<App />);\nconst { container: c = document.body } = render(<App />);\nfunction f(container, c) {\n  container.querySelector('a');\n  c.querySelector('a');\n}`,
 		},
 		{
 			name: '`container` property access without a call',
@@ -53,6 +57,32 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'a shadowing `container` parameter matches by name, as upstream',
+			code: `${IMPORT}const { container } = render(<App />);\nfunction helper(container) {\n  container.querySelector('a');\n}`,
+			errors: [noContainer(4, 3, 4, 26)],
+		},
+		{
+			name: 'a renamed container name matches a callback parameter, as upstream',
+			code: `${IMPORT}const { container: wrapper } = render(<App />);\nstep((wrapper) => wrapper.querySelector('a'));`,
+			errors: [noContainer(3, 19, 3, 40)],
+		},
+		{
+			name: 'a render result name matches another binding, as upstream',
+			code: `${IMPORT}const view = render(<App />);\nfunction f(view) {\n  view.container.querySelector('a');\n}`,
+			errors: [noContainer(4, 8, 4, 17)],
+		},
+		{
+			name: 'a nested destructured container method name matches another binding, as upstream',
+			code: `${IMPORT}const { container: { querySelector, ['x']: y, getElementById: byId } } = render(<App />);\nfunction f(querySelector, byId) {\n  querySelector('a');\n  byId('b');\n}`,
+			// upstream records the property key (\`getElementById\`), not the local alias
+			errors: [noContainer(4, 3, 4, 21)],
+		},
+		{
+			name: 'a render wrapper returning the container: the container name wins, as upstream',
+			code: `${IMPORT}function renderIt() {\n  const { container } = render(<App />);\n  return container;\n}\ntest('a', () => {\n  const container = renderIt();\n  container.querySelector('a');\n});`,
+			errors: [noContainer(8, 3, 8, 26)],
+		},
 		{
 			name: 'script source (require)',
 			filename: 'MyComponent.test.cjs',
