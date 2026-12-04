@@ -1,11 +1,56 @@
+import { BINDING_IDENT, CALL, VARIABLE_DECLARATOR } from '../cst/kinds';
+import {
+	type AnyNode,
+	deepestIdentifier,
+	esParent,
+	exprOf,
+	identName,
+	type Node,
+	propertyIdentifier,
+	referenceNode,
+} from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
+import { bindingOf } from '../semantic/origin';
+import type { DEBUG_UTILS } from '../testing-library/constants';
+import type { Detector } from '../testing-library/detector';
+import { renderResultPath } from '../testing-library/render';
 
-// TODO: implement (pending). Behavioural baseline: upstream src/rules/no-debugging-utils.ts
+type DebugUtilName = (typeof DEBUG_UTILS)[number];
+
+/**
+ * The declarator declaring the binding of `ident`, climbing through
+ * destructuring patterns (ESTree `def.node` of a variable definition).
+ */
+function declaratorOf(detector: Detector, ident: Node): Node | undefined {
+	const binding = bindingOf(detector.file.model, ident);
+	if (!binding) return undefined;
+	let current = (binding.syntax() as Node).parent;
+	while (current) {
+		if (VARIABLE_DECLARATOR.has(current)) return current;
+		if (!current.kind.includes('BINDING_PATTERN')) return undefined;
+		current = current.parent;
+	}
+	return undefined;
+}
+
+/**
+ * Upstream `builtInConsoleNodes`: the callee is a variable declared by a
+ * declarator whose initializer chain ends in `console` (`const { debug } = console`).
+ */
+function isVariableFromBuiltInConsole(detector: Detector, callId: Node): boolean {
+	if (callId.kind !== 'JS_REFERENCE_IDENTIFIER') return false;
+	const declarator = declaratorOf(detector, callId);
+	const init = (declarator as AnyNode)?.initializer?.expression as Node | undefined;
+	const initId = init ? deepestIdentifier(init) : undefined;
+	return !!initId && identName(initId) === 'console';
+}
 export default defineTestingLibraryRule({
 	name: 'no-debugging-utils',
 	biomeName: 'noDebuggingUtils',
-	pending: true,
 	description: 'Disallow the use of debugging utilities like `debug`',
+	notes: [
+		"Render results, destructured debug utilities and `console`-derived variables are resolved through semantic bindings instead of names collected in traversal order: render wrappers declared after their use are recognised, shadowed bindings and same-named variables in other scopes don't match, and `x.debug()` is not reported just because a `debug` was destructured from a render result elsewhere.",
+	],
 	recommended: {
 		dom: false,
 		angular: 'warn',
@@ -61,6 +106,43 @@ export default defineTestingLibraryRule({
 			},
 		},
 	],
-	visit: [],
-	create: () => undefined,
+	visit: ['JS_CALL_EXPRESSION'],
+	create({ detector, options, report }) {
+		const { utilsToCheckFor = {} } = options[0] as { utilsToCheckFor?: Partial<Record<DebugUtilName, boolean>> };
+		const utilsToReport = Object.entries(utilsToCheckFor)
+			.filter(([, shouldCheckFor]) => shouldCheckFor)
+			.map(([name]) => name as DebugUtilName);
+
+		return (call) => {
+			const callId = deepestIdentifier(call);
+			if (!callId) return;
+			const referenceIdentifier = propertyIdentifier(referenceNode(call));
+			if (!referenceIdentifier) return;
+			const name = identName(callId);
+
+			const isDebugUtil = detector.isDebugUtil(callId, utilsToReport);
+
+			// const { debug } = render(); debug()
+			let isDeclaredDebugVariable = false;
+			if (!isDebugUtil && callId.kind === 'JS_REFERENCE_IDENTIFIER') {
+				const path = renderResultPath(detector, callId);
+				isDeclaredDebugVariable = !!path && path.length === 1 && utilsToReport.includes(path[0] as DebugUtilName);
+			}
+
+			// const utils = render(); utils.debug()
+			let isChainedReferenceDebug = false;
+			if (!isDebugUtil && !isDeclaredDebugVariable && utilsToReport.includes(name as DebugUtilName)) {
+				const ref = referenceIdentifier.kind === 'JS_REFERENCE_IDENTIFIER' ? referenceIdentifier : undefined;
+				const binding = ref ? bindingOf(detector.file.model, ref) : undefined;
+				isChainedReferenceDebug =
+					!!binding && BINDING_IDENT.has(binding.syntax() as Node) && renderResultPath(detector, ref)?.length === 0;
+			}
+
+			if (!(isDebugUtil || isDeclaredDebugVariable || isChainedReferenceDebug)) return;
+			// console-derived variables (`const { debug } = console`) called directly are fine
+			const parent = esParent(exprOf(callId));
+			if (parent && CALL.has(parent) && isVariableFromBuiltInConsole(detector, callId)) return;
+			report({ node: callId, messageId: 'noDebug' });
+		};
+	},
 });
