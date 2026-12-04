@@ -7,20 +7,20 @@ Biome CLI. Code-level similarity with upstream is _not_ a goal.
 
 ## Layout
 
-| Path                                  | What                                                                                         |
-| ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/runtime/api.ts`                  | The only import of `@biomejs/runtime/plugin`                                                 |
-| `src/runtime/define.ts`               | `RuleSpec`, `RuleContext`, `instantiateRule` (root visit → `FileContext`, gating, report)    |
-| `src/cst/kinds.ts`                    | Module-level `nodeKinds()` sets. Always test kinds with `SET.has(node)`                      |
-| `src/cst/nav.ts`                      | Navigation helpers (ESTree-equivalent parent, identifiers, chains, literals, tokens, ranges) |
-| `src/semantic/origin.ts`              | Binding resolution: `bindingOf`, `origin` (import/require description), `initializerOf`      |
-| `src/testing-library/file-context.ts` | Per-file facts: TL imports/requires, settings, upstream `findImportSpecifier`                |
-| `src/testing-library/detector.ts`     | Upstream detection helpers (`isSyncQuery`, `isAsyncUtil`, `isRenderUtil`, …) over CST nodes  |
-| `src/fix/fixer.ts`                    | Text-level fix builder compiled into one Biome mutation                                      |
-| `src/rules/<upstream-name>.ts`        | One rule per file. Registry: `src/rules/index.ts`                                            |
-| `tests/fixtures/upstream/<rule>.json` | Extracted upstream cases + golden diagnostics + fix-point outputs (generated, never edit)    |
-| `tests/fixtures/deviations/<rule>.json` | Reviewed exceptions (§7.4 of PLAN.md), one JSON array per rule                              |
-| `tests/harness/`                      | Batched Biome harness, vitest integration, CLI                                               |
+| Path                                    | What                                                                                         |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `src/runtime/api.ts`                    | The only import of `@biomejs/runtime/plugin`                                                 |
+| `src/runtime/define.ts`                 | `RuleSpec`, `RuleContext`, `instantiateRule` (root visit → `FileContext`, gating, report)    |
+| `src/cst/kinds.ts`                      | Module-level `nodeKinds()` sets. Always test kinds with `SET.has(node)`                      |
+| `src/cst/nav.ts`                        | Navigation helpers (ESTree-equivalent parent, identifiers, chains, literals, tokens, ranges) |
+| `src/semantic/origin.ts`                | Binding resolution: `bindingOf`, `origin` (import/require description), `initializerOf`      |
+| `src/testing-library/file-context.ts`   | Per-file facts: TL imports/requires, settings, upstream `findImportSpecifier`                |
+| `src/testing-library/detector.ts`       | Upstream detection helpers (`isSyncQuery`, `isAsyncUtil`, `isRenderUtil`, …) over CST nodes  |
+| `src/fix/fixer.ts`                      | Text-level fix builder compiled into one Biome mutation                                      |
+| `src/rules/<upstream-name>.ts`          | One rule per file. Registry: `src/rules/index.ts`                                            |
+| `tests/fixtures/upstream/<rule>.json`   | Extracted upstream cases + golden diagnostics + fix-point outputs (generated, never edit)    |
+| `tests/fixtures/deviations/<rule>.json` | Reviewed exceptions (§7.4 of PLAN.md), one JSON array per rule                               |
+| `tests/harness/`                        | Batched Biome harness, vitest integration, CLI                                               |
 
 ## Implementing a rule
 
@@ -146,3 +146,20 @@ Categories: `improvement` (needs a Biome-specific test of the new behaviour), `l
 (no equivalent CST node/token exists), `fix-shape` (equivalent fix, different structure;
 needs a test), `upstream-bug` (link). Messages always stay verbatim. A listed case that
 starts passing fails CI (stale entry). The target is ≥ 98 % of cases passing unmodified.
+
+## Packaging
+
+`node tools/generate.ts` (part of `pnpm build`; CI runs `pnpm generate:check`) derives everything published from the
+rule specs:
+
+- `src/entries/rules/<name>.ts`: one rule per file (Biome registers every export of a plugin file). Preset entries
+  that carry options become variants named `<biomeName>.<variant>` (`noDomImport.react`,
+  `awaitAsyncEvents.allModules`); add a name to `VARIANT_NAMES` in the generator for non-string options.
+- `biome-manifest.json`: the manifest rule names and the six framework presets.
+- `docs/rules/<rule>.md`: Biome configuration and suppression, the spec's `notes`, and the upstream rule docs
+  vendored in `tools/extract-upstream/docs` (refreshed by `pnpm extract`).
+- The rules tables in `README.md` and `docs/migrating-from-eslint.md`, and `src/cli/rule-map.json` for the CLI.
+
+`tsdown` bundles each rule entry on its own (minified, no shared chunks) to `dist/rules/`, plus `dist/factory.js`
+and `dist/cli.js`. `pnpm size` enforces the per-rule budget. `tests/package.test.ts` checks the manifest and presets
+against upstream, re-asserts V18/V25, and lints with the packed tarball in npm and pnpm layouts.

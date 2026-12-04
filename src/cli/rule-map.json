@@ -1,0 +1,157 @@
+[
+	{
+		"name": "await-async-events",
+		"biomeName": "awaitAsyncEvents",
+		"variants": {
+			"vue": "awaitAsyncEvents.allModules",
+			"svelte": "awaitAsyncEvents.allModules",
+			"marko": "awaitAsyncEvents.allModules"
+		}
+	},
+	{
+		"name": "await-async-queries",
+		"biomeName": "awaitAsyncQueries",
+		"variants": {}
+	},
+	{
+		"name": "await-async-utils",
+		"biomeName": "awaitAsyncUtils",
+		"variants": {}
+	},
+	{
+		"name": "consistent-data-testid",
+		"biomeName": "consistentDataTestid",
+		"variants": {}
+	},
+	{
+		"name": "no-await-sync-events",
+		"biomeName": "noAwaitSyncEvents",
+		"variants": {}
+	},
+	{
+		"name": "no-await-sync-queries",
+		"biomeName": "noAwaitSyncQueries",
+		"variants": {}
+	},
+	{
+		"name": "no-container",
+		"biomeName": "noContainer",
+		"variants": {}
+	},
+	{
+		"name": "no-debugging-utils",
+		"biomeName": "noDebuggingUtils",
+		"variants": {}
+	},
+	{
+		"name": "no-dom-import",
+		"biomeName": "noDomImport",
+		"variants": {
+			"angular": "noDomImport.angular",
+			"react": "noDomImport.react",
+			"vue": "noDomImport.vue",
+			"svelte": "noDomImport.svelte",
+			"marko": "noDomImport.marko"
+		}
+	},
+	{
+		"name": "no-global-regexp-flag-in-query",
+		"biomeName": "noGlobalRegexpFlagInQuery",
+		"variants": {}
+	},
+	{
+		"name": "no-manual-cleanup",
+		"biomeName": "noManualCleanup",
+		"variants": {}
+	},
+	{
+		"name": "no-node-access",
+		"biomeName": "noNodeAccess",
+		"variants": {}
+	},
+	{
+		"name": "no-promise-in-fire-event",
+		"biomeName": "noPromiseInFireEvent",
+		"variants": {}
+	},
+	{
+		"name": "no-render-in-lifecycle",
+		"biomeName": "noRenderInLifecycle",
+		"variants": {}
+	},
+	{
+		"name": "no-test-id-queries",
+		"biomeName": "noTestIdQueries",
+		"variants": {}
+	},
+	{
+		"name": "no-unnecessary-act",
+		"biomeName": "noUnnecessaryAct",
+		"variants": {}
+	},
+	{
+		"name": "no-wait-for-multiple-assertions",
+		"biomeName": "noWaitForMultipleAssertions",
+		"variants": {}
+	},
+	{
+		"name": "no-wait-for-side-effects",
+		"biomeName": "noWaitForSideEffects",
+		"variants": {}
+	},
+	{
+		"name": "no-wait-for-snapshot",
+		"biomeName": "noWaitForSnapshot",
+		"variants": {}
+	},
+	{
+		"name": "prefer-explicit-assert",
+		"biomeName": "preferExplicitAssert",
+		"variants": {}
+	},
+	{
+		"name": "prefer-find-by",
+		"biomeName": "preferFindBy",
+		"variants": {}
+	},
+	{
+		"name": "prefer-implicit-assert",
+		"biomeName": "preferImplicitAssert",
+		"variants": {}
+	},
+	{
+		"name": "prefer-presence-queries",
+		"biomeName": "preferPresenceQueries",
+		"variants": {}
+	},
+	{
+		"name": "prefer-query-by-disappearance",
+		"biomeName": "preferQueryByDisappearance",
+		"variants": {}
+	},
+	{
+		"name": "prefer-query-matchers",
+		"biomeName": "preferQueryMatchers",
+		"variants": {}
+	},
+	{
+		"name": "prefer-screen-queries",
+		"biomeName": "preferScreenQueries",
+		"variants": {}
+	},
+	{
+		"name": "prefer-user-event",
+		"biomeName": "preferUserEvent",
+		"variants": {}
+	},
+	{
+		"name": "prefer-user-event-setup",
+		"biomeName": "preferUserEventSetup",
+		"variants": {}
+	},
+	{
+		"name": "render-result-naming-convention",
+		"biomeName": "renderResultNamingConvention",
+		"variants": {}
+	}
+]

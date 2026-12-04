@@ -9,3 +9,6 @@ export UPSTREAM_COMMIT="$(git -C "$UPSTREAM_DIR" rev-parse --short HEAD)"
 cd "$UPSTREAM_DIR"
 "$UPSTREAM_DIR/node_modules/.bin/vitest" run --config "$HERE/vitest.extract.config.mjs" --passWithNoTests "$@"
 node "$HERE/stats.mjs" "$EXTRACT_OUT"
+# Vendor the upstream rule docs (MIT) used by tools/generate.ts for docs/rules/*.md.
+rm -f "$HERE/docs/"*.md && mkdir -p "$HERE/docs" && cp "$UPSTREAM_DIR/docs/rules/"*.md "$HERE/docs/"
+echo "$UPSTREAM_COMMIT" > "$HERE/docs/UPSTREAM_COMMIT"

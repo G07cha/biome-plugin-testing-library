@@ -5,8 +5,33 @@
 	"type": "module",
 	"license": "MIT",
 	"private": false,
+	"keywords": [
+		"biome",
+		"biome-plugin",
+		"testing-library",
+		"lint"
+	],
+	"files": [
+		"dist",
+		"biome-manifest.json",
+		"docs/rules",
+		"README.md",
+		"LICENSE"
+	],
+	"bin": {
+		"biome-plugin-testing-library": "./dist/cli.js"
+	},
+	"exports": {
+		"./factory": {
+			"types": "./dist/factory.d.ts",
+			"default": "./dist/factory.js"
+		},
+		"./biome-manifest.json": "./biome-manifest.json",
+		"./rules/*": "./dist/rules/*.js",
+		"./package.json": "./package.json"
+	},
 	"scripts": {
-		"build": "tsdown",
+		"build": "node tools/generate.ts && tsdown",
 		"typecheck": "tsc --noEmit",
 		"lint": "biome check .",
 		"test": "vitest run",
@@ -15,7 +40,10 @@
 		"gen:invalid-js": "node tools/gen-invalid-js.ts",
 		"cst": "node tools/cst-dump.mjs",
 		"size": "node tools/check-size.mjs",
-		"coverage": "node tools/coverage.ts"
+		"coverage": "node tools/coverage.ts",
+		"generate": "node tools/generate.ts",
+		"generate:check": "node tools/generate.ts --check",
+		"prepack": "pnpm build"
 	},
 	"peerDependencies": {
 		"@biomejs/biome": ">=2.6.10 <2.7.0"

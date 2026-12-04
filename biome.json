@@ -3,7 +3,16 @@
 	"root": true,
 	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
 	"files": {
-		"includes": ["**", "!tests/fixtures", "!dist", "!coverage", "!PLAN.md"]
+		"includes": [
+			"**",
+			"!tests/fixtures",
+			"!dist",
+			"!coverage",
+			"!PLAN.md",
+			"!src/entries",
+			"!biome-manifest.json",
+			"!tools/extract-upstream/docs"
+		]
 	},
 	"formatter": { "enabled": true, "indentStyle": "tab", "lineWidth": 120 },
 	"javascript": { "formatter": { "quoteStyle": "single" } },
