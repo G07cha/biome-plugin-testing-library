@@ -1,0 +1,78 @@
+import rule from '../../src/rules/no-container.ts';
+import { BiomeRuleTester, describeUpstreamRule } from '../harness/vitest.ts';
+
+describeUpstreamRule(rule.name);
+
+const IMPORT = "import { render } from '@testing-library/react';\n";
+const noContainer = (line: number, column: number, endLine: number, endColumn: number) => ({
+	messageId: 'noContainer',
+	line,
+	column,
+	endLine,
+	endColumn,
+});
+
+new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
+	valid: [
+		{
+			name: 'script source (require), no container use',
+			filename: 'MyComponent.test.cjs',
+			code: "const { render } = require('@testing-library/react');\nconst { getByText } = render(component);\ngetByText('a');",
+		},
+		{
+			name: 'shadowed `container` parameter is not the render container',
+			code: `${IMPORT}const { container } = render(<App />);\nfunction helper(container) {\n  container.querySelector('a');\n}`,
+		},
+		{
+			name: '`container` property access without a call',
+			code: `${IMPORT}const view = render(<App />);\nexpect(view.container).toBeDefined();`,
+		},
+		{
+			name: '`container` of something that is not a render result',
+			code: `${IMPORT}const view = makeView();\nview.container.querySelector('a');`,
+		},
+	],
+	invalid: [
+		{
+			name: 'script source (require)',
+			filename: 'MyComponent.test.cjs',
+			code: "const { render } = require('@testing-library/react');\nconst { container } = render(component);\ncontainer.querySelector('a');",
+			errors: [noContainer(3, 1, 3, 24)],
+		},
+		{
+			name: 'parenthesised container and optional chaining',
+			code: `${IMPORT}const { container } = render(<App />);\n(container)?.querySelector('a');`,
+			errors: [noContainer(3, 1, 3, 27)],
+		},
+		{
+			name: 'non-null assertion on the render result container (improvement)',
+			code: `${IMPORT}const view = render(<App />);\nview.container!.querySelector('a');`,
+			errors: [noContainer(3, 6, 3, 15)],
+		},
+		{
+			name: 'non-null assertion on a destructured container',
+			code: `${IMPORT}const { container } = render(<App />);\ncontainer!.querySelector('a');`,
+			errors: [noContainer(3, 1, 3, 25)],
+		},
+		{
+			name: 'renamed container with a default value (improvement)',
+			code: `${IMPORT}const { container: root = document.body } = render(<App />);\nroot.querySelector('a');`,
+			errors: [noContainer(3, 1, 3, 19)],
+		},
+		{
+			name: 'every render result is tracked, not only the last one (improvement)',
+			code: `${IMPORT}const view = render(<App />);\nconst other = render(<Other />);\nview.container.querySelector('a');`,
+			errors: [noContainer(4, 6, 4, 15)],
+		},
+		{
+			name: 'renamed nested destructuring resolves through the binding (improvement)',
+			code: `${IMPORT}const { container: { querySelector: qs } } = render(<App />);\nqs('a');`,
+			errors: [noContainer(3, 1, 3, 8)],
+		},
+		{
+			name: 'hoisted render wrapper declared after its use (improvement)',
+			code: `${IMPORT}test('a', () => {\n  const { container } = setup();\n  container.querySelector('a');\n});\nfunction setup() {\n  return render(<App />);\n}`,
+			errors: [noContainer(4, 3, 4, 26)],
+		},
+	],
+});

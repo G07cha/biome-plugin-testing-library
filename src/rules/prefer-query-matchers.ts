@@ -1,10 +1,13 @@
+import { MEMBER } from '../cst/kinds';
+import { esParent } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
+import { findClosestCall, IDENTIFIER_VISIT_KINDS, isEsIdentifier } from '../testing-library/expect';
 
-// TODO: implement (pending). Behavioural baseline: upstream src/rules/prefer-query-matchers.ts
+type Options = readonly [{ validEntries: readonly { query: 'get' | 'query'; matcher: string }[] }];
+
 export default defineTestingLibraryRule({
 	name: 'prefer-query-matchers',
 	biomeName: 'preferQueryMatchers',
-	pending: true,
 	description: 'Ensure the configured `get*`/`query*` query is used with the corresponding matchers',
 	recommended: {
 		dom: false,
@@ -45,7 +48,24 @@ export default defineTestingLibraryRule({
 		{
 			validEntries: [],
 		},
-	],
-	visit: [],
-	create: () => undefined,
+	] as Options,
+	visit: IDENTIFIER_VISIT_KINDS,
+	create: ({ options, detector, report }) => {
+		const { validEntries } = options[0];
+		if (validEntries.length === 0) return undefined;
+		return (node) => {
+			if (!isEsIdentifier(node) || !detector.isSyncQuery(node)) return;
+			const expectCall = findClosestCall(node, 'expect');
+			if (!expectCall) return;
+			const expectStatement = esParent(expectCall);
+			if (!expectStatement || !MEMBER.has(expectStatement)) return;
+			const actualQuery = detector.isGetQueryVariant(node) ? 'get' : 'query';
+			for (const { query, matcher } of validEntries) {
+				if (!detector.isMatchingAssert(expectStatement, matcher)) continue;
+				if (query !== actualQuery) {
+					report({ node, messageId: 'wrongQueryForMatcher', data: { query, matcher } });
+				}
+			}
+		};
+	},
 });

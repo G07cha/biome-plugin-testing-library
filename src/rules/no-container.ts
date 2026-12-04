@@ -1,10 +1,20 @@
+import { MEMBER, STATIC_MEMBER } from '../cst/kinds';
+import {
+	type AnyNode,
+	asIdentifier,
+	identName,
+	memberObject,
+	memberProperty,
+	type Node,
+	unwrapExpression,
+	unwrapParens,
+} from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
+import { renderResultPath } from '../testing-library/render';
 
-// TODO: implement (pending). Behavioural baseline: upstream src/rules/no-container.ts
 export default defineTestingLibraryRule({
 	name: 'no-container',
 	biomeName: 'noContainer',
-	pending: true,
 	description: 'Disallow the use of `container` methods',
 	recommended: {
 		dom: false,
@@ -14,11 +24,56 @@ export default defineTestingLibraryRule({
 		svelte: 'error',
 		marko: 'error',
 	},
+	notes: [
+		'Render results and destructured `container`s are resolved through bindings: every render result in the file is tracked (upstream only remembers the last one), shadowed `container` names are ignored, renamed nested destructuring (`{ container: { querySelector: qs } }`) and defaults (`{ container = x }`) are followed, render wrappers may be declared after their use, and TS non-null/`as` wrappers on the chain are seen through.',
+	],
 	messages: {
 		noContainer: 'Avoid using container methods. Prefer using the methods from Testing Library, such as "getByRole()"',
 	},
 	schema: [],
 	defaultOptions: [],
-	visit: [],
-	create: () => undefined,
+	visit: ['JS_CALL_EXPRESSION'],
+	create: ({ detector, report }) => {
+		/**
+		 * Upstream `showErrorIfChainedContainerMethod`: walks the callee's member
+		 * chain down to its root identifier, which is either a destructured
+		 * `container` (report the member) or a render result (report `.container`).
+		 */
+		const checkMemberChain = (callee: Node) => {
+			let member: Node | undefined = callee;
+			while (member && MEMBER.has(member)) {
+				const object: Node | undefined = unwrapExpression(memberObject(member));
+				const objectId = asIdentifier(object);
+				if (objectId) {
+					const path = renderResultPath(detector, objectId);
+					if (!path) return;
+					if (path.length === 1 && path[0] === 'container') {
+						report({ node: member, messageId: 'noContainer' });
+						return;
+					}
+					const property = memberProperty(member);
+					const propertyId = STATIC_MEMBER.has(member) ? property : asIdentifier(property);
+					if (path.length === 0 && propertyId && identName(propertyId) === 'container') {
+						report({ node: propertyId, messageId: 'noContainer' });
+					}
+					return;
+				}
+				member = object;
+			}
+		};
+
+		return (call) => {
+			const callee = unwrapParens((call as AnyNode).callee as Node | undefined);
+			if (!callee) return;
+			if (MEMBER.has(callee)) {
+				checkMemberChain(callee);
+				return;
+			}
+			const id = asIdentifier(callee);
+			if (!id) return;
+			// `const { container: { querySelector } } = render(); querySelector()`
+			const path = renderResultPath(detector, id);
+			if (path && path.length === 2 && path[0] === 'container') report({ node: call, messageId: 'noContainer' });
+		};
+	},
 });
