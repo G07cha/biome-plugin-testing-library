@@ -43,7 +43,10 @@ try {
 	for (let n = 0; n < FILES; n++) writeFileSync(join(dir, 'src', `Feature${n}.test.tsx`), testFile(n));
 
 	const config = (plugins: unknown[]) =>
-		writeFileSync(join(dir, 'biome.json'), JSON.stringify({ root: true, linter: { rules: { preset: 'recommended' } }, plugins }));
+		writeFileSync(
+			join(dir, 'biome.json'),
+			JSON.stringify({ root: true, linter: { rules: { preset: 'recommended' } }, plugins }),
+		);
 
 	config([]);
 	const base = lintTime(dir);

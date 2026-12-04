@@ -4,3 +4,4 @@ coverage/
 tests/.tmp/
 *.log
 .DS_Store
+.claude/

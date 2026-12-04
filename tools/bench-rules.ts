@@ -32,7 +32,9 @@ try {
 	const rows = (manifest.plugins.presets.react as string[]).map((r) => [r, time([`${PKG}/${r}`]) - base] as const);
 	rows.sort((a, b) => b[1] - a[1]);
 	for (const [r, ms] of rows) console.log(`${r.padEnd(32)} ${(ms / FILES).toFixed(2)} ms/file`);
-	console.log(`${'(sum)'.padEnd(32)} ${(rows.reduce((s, [, ms]) => s + ms, 0) / FILES).toFixed(2)} ms/file; baseline ${(base / FILES).toFixed(2)} ms/file`);
+	console.log(
+		`${'(sum)'.padEnd(32)} ${(rows.reduce((s, [, ms]) => s + ms, 0) / FILES).toFixed(2)} ms/file; baseline ${(base / FILES).toFixed(2)} ms/file`,
+	);
 } finally {
 	rmSync(dir, { recursive: true, force: true });
 }

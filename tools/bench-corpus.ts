@@ -45,4 +45,3 @@ function renderWithProviders(ui) {
 	for (let i = 0; body.split('\n').length < 300; i++) body += block(n * 100 + i);
 	return body;
 }
-
