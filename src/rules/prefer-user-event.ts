@@ -147,6 +147,7 @@ export default defineTestingLibraryRule({
 		},
 	],
 	visit: ['JS_REFERENCE_IDENTIFIER', 'JS_NAME'],
+	triggers: () => ['fireEvent', 'createEvent'],
 	create: ({ options, detector, model, report }) => {
 		const allowedMethods = options[0]!.allowedMethods as unknown[];
 		const isAllowed = (methodName: string) =>

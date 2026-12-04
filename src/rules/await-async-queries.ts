@@ -10,6 +10,7 @@ import {
 	promiseVariableReferences,
 	WrapperResolver,
 } from '../testing-library/promises';
+import { FIND_QUERY_TRIGGERS } from '../testing-library/triggers';
 
 export default defineTestingLibraryRule({
 	name: 'await-async-queries',
@@ -34,6 +35,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => FIND_QUERY_TRIGGERS,
 	create({ detector, model, root, report }) {
 		const wrappers = new WrapperResolver(
 			root,

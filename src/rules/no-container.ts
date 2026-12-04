@@ -41,6 +41,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_VARIABLE_DECLARATOR', 'JS_CALL_EXPRESSION'],
+	triggers: () => ['container'],
 	create: ({ detector, report }) => {
 		/**
 		 * Upstream tracks render results by *name*, in traversal order: the last

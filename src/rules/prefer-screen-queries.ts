@@ -26,6 +26,7 @@ import { bindingOf } from '../semantic/origin';
 import type { Detector } from '../testing-library/detector';
 import { isRenderOrWrapperCallee } from '../testing-library/render';
 import { resolveToTestingLibraryFn } from '../testing-library/resolve';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 const ALLOWED_RENDER_PROPERTIES_FOR_DESTRUCTURING = ['container', 'baseElement'];
 
@@ -140,6 +141,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => QUERY_TRIGGERS,
 	create({ detector, file, report }) {
 		const reportInvalidUsage = (id: Node) =>
 			report({ node: id, messageId: 'preferScreenQueries', data: { name: identName(id) } });

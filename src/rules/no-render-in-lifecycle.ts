@@ -50,6 +50,7 @@ export default defineTestingLibraryRule({
 		},
 	],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => ['beforeEach', 'beforeAll'],
 	create: ({ options, detector, report }) => {
 		const allowTestingFrameworkSetupHook = options[0]?.allowTestingFrameworkSetupHook;
 		const hooks = TESTING_FRAMEWORK_SETUP_HOOKS.filter((hook) => hook !== allowTestingFrameworkSetupHook);

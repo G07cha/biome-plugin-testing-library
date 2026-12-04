@@ -38,6 +38,7 @@ export default defineTestingLibraryRule({
 		'JS_IDENTIFIER_ASSIGNMENT',
 		'JS_LITERAL_MEMBER_NAME',
 	],
+	triggers: () => ['Snapshot'],
 	create:
 		({ detector, report }) =>
 		(node) => {

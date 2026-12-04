@@ -1,9 +1,9 @@
 {
 	"files": 100,
 	"runs": 5,
-	"baselineMs": 113,
-	"presetMs": 5016,
-	"configuredMs": 2999,
-	"presetRatio": 44.49,
-	"configuredRatio": 26.6
+	"baselineMs": 114,
+	"presetMs": 4760,
+	"configuredMs": 2781,
+	"presetRatio": 41.84,
+	"configuredRatio": 24.45
 }

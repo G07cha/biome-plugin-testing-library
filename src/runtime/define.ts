@@ -61,6 +61,12 @@ export interface RuleSpec<O extends readonly unknown[] = readonly unknown[]> {
 	internal?: boolean;
 	/** Run even when no Testing Library module is detected (upstream `skipRuleReportingCheck`). */
 	skipRuleReportingCheck?: boolean;
+	/**
+	 * Source-text prefilter: the rule can only report in a file whose text
+	 * contains one of these strings (or matches one of these patterns). Computed
+	 * once per configuration; files with escapes run unconditionally.
+	 */
+	triggers?(config: { options: O; settings: TestingLibrarySettings }): readonly (string | RegExp)[];
 	/** Called on the root visit of every file; returns the per-file visitor. */
 	create(context: RuleContext<O>): Visitor | undefined;
 }
@@ -90,6 +96,18 @@ function fileContextFor(root: Node, ctx: SemanticRuleContext, settings: TestingL
 	return file;
 }
 
+/** Escapes can spell an identifier or a string without its literal text. */
+const ESCAPES = ['\\u', '\\x', '\\\n', '\\\r'];
+
+/** Whether `text` may contain something the rule reports (see `RuleSpec.triggers`). */
+export function mayTrigger(text: string, triggers: readonly (string | RegExp)[] | undefined): boolean {
+	if (!triggers) return true;
+	for (const t of triggers) {
+		if (typeof t === 'string' ? text.includes(t) : t.test(text)) return true;
+	}
+	return ESCAPES.some((e) => text.includes(e));
+}
+
 function shouldSkipFile(ctx: SemanticRuleContext): boolean {
 	const st = ctx.sourceType;
 	if (st.embeddingKind.kind !== 'none') return true;
@@ -114,6 +132,7 @@ export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rul
 	validateRuleOptions(spec, config.options);
 	const options = applyDefault(spec.defaultOptions, config.options);
 	const suffix = config.messageSuffix ? ` (testing-library/${spec.name})` : '';
+	const triggers = spec.triggers?.({ options, settings: config.settings });
 
 	let visitor: Visitor | undefined;
 	let active = false;
@@ -124,6 +143,7 @@ export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rul
 			visitor = undefined;
 			active = false;
 			if (shouldSkipFile(ctx)) return;
+			if (!mayTrigger(node.text, triggers)) return;
 			const file = fileContextFor(node, ctx, config.settings);
 			const detector = new Detector(file);
 			active = detector.canReportErrors(spec.skipRuleReportingCheck);

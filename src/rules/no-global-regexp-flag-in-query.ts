@@ -14,6 +14,7 @@ import type { Fixer } from '../fix/fixer';
 import { nodeKinds } from '../runtime/api';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { bindingOf, initializerOf } from '../semantic/origin';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 const COMPUTED_MEMBER_NAME = nodeKinds('JS_COMPUTED_MEMBER_NAME');
 
@@ -84,6 +85,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => QUERY_TRIGGERS,
 	create: ({ detector, model, report }) => {
 		const reportLiteral = (literal: Node | undefined): boolean => {
 			if (!isGlobalRegex(literal)) return false;

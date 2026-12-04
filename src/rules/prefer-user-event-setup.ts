@@ -37,6 +37,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => ['userEvent', 'user-event'],
 	create: ({ model, report }) => {
 		/**
 		 * Whether `ident` is bound to the user-event default import or its named

@@ -11,6 +11,7 @@ import {
 	referenceNodeOf,
 	WrapperResolver,
 } from '../testing-library/promises';
+import { ASYNC_UTIL_TRIGGERS } from '../testing-library/triggers';
 
 export default defineTestingLibraryRule({
 	name: 'await-async-utils',
@@ -35,6 +36,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => ASYNC_UTIL_TRIGGERS,
 	create({ detector, model, root, report }) {
 		const wrappers = new WrapperResolver(
 			root,

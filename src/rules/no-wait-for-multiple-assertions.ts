@@ -9,6 +9,7 @@ import {
 	unwrapParens,
 } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
+import { ASYNC_UTIL_TRIGGERS } from '../testing-library/triggers';
 import {
 	insertionAnchorAfter,
 	movedStatementText,
@@ -49,6 +50,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_ARROW_FUNCTION_EXPRESSION', 'JS_FUNCTION_EXPRESSION'],
+	triggers: () => ASYNC_UTIL_TRIGGERS,
 	create:
 		({ detector, report }) =>
 		(fn) => {

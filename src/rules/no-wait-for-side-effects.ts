@@ -15,6 +15,7 @@ import {
 } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 import type { Detector } from '../testing-library/detector';
+import { ASYNC_UTIL_TRIGGERS } from '../testing-library/triggers';
 import { awaitedTarget, movedStatementText, statementIndentOf, waitForCallOf } from '../testing-library/wait-for';
 
 function isSideEffectUtil(detector: Detector, id: Node): boolean {
@@ -108,6 +109,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_ARROW_FUNCTION_EXPRESSION', 'JS_FUNCTION_EXPRESSION'],
+	triggers: () => ASYNC_UTIL_TRIGGERS,
 	create: ({ detector, report }) => {
 		const reportBlock = (call: Node, body: Node) => {
 			if (isThenCall(call)) return;

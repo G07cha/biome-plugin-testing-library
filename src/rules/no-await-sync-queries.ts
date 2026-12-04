@@ -1,6 +1,7 @@
 import { CALL } from '../cst/kinds';
 import { type AnyNode, deepestIdentifier, identName, unwrapParens } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 export default defineTestingLibraryRule({
 	name: 'no-await-sync-queries',
@@ -14,6 +15,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_AWAIT_EXPRESSION'],
+	triggers: () => QUERY_TRIGGERS,
 	create:
 		({ detector, report }) =>
 		(awaitExpression) => {

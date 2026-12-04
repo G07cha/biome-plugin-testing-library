@@ -2,6 +2,7 @@ import { MEMBER } from '../cst/kinds';
 import { esParent, identName } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { findClosestCall, IDENTIFIER_VISIT_KINDS, isEsIdentifier } from '../testing-library/expect';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 export default defineTestingLibraryRule({
 	name: 'prefer-presence-queries',
@@ -41,6 +42,7 @@ export default defineTestingLibraryRule({
 		},
 	] as readonly [{ presence?: boolean; absence?: boolean }],
 	visit: IDENTIFIER_VISIT_KINDS,
+	triggers: () => QUERY_TRIGGERS,
 	create: ({ options, detector, report }) => {
 		// both default to `true` (merged defaults)
 		const { presence, absence } = options[0] as { presence: boolean; absence: boolean };

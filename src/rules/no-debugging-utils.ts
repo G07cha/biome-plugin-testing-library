@@ -107,6 +107,10 @@ export default defineTestingLibraryRule({
 		},
 	],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: ({ options }) =>
+		Object.entries((options[0] as { utilsToCheckFor?: Record<string, boolean> }).utilsToCheckFor ?? {})
+			.filter(([, on]) => on)
+			.map(([name]) => name),
 	create({ detector, options, report }) {
 		const { utilsToCheckFor = {} } = options[0] as { utilsToCheckFor?: Partial<Record<DebugUtilName, boolean>> };
 		const utilsToReport = Object.entries(utilsToCheckFor)

@@ -32,6 +32,7 @@ import { nodeKinds } from '../runtime/api';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { bindingOf } from '../semantic/origin';
 import type { Detector } from '../testing-library/detector';
+import { ASYNC_UTIL_TRIGGERS } from '../testing-library/triggers';
 
 // ---------------------------------------------------------------------------
 // ESTree-shaped accessors. Optional chains are wrapped in a `ChainExpression`
@@ -294,6 +295,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_AWAIT_EXPRESSION'],
+	triggers: () => ASYNC_UTIL_TRIGGERS,
 	create: ({ detector, report, root }) => {
 		const reportInvalidUsage = (
 			node: Node,

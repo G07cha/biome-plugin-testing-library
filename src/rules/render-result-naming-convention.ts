@@ -2,6 +2,7 @@ import { BINDING_IDENT } from '../cst/kinds';
 import type { AnyNode, Node } from '../cst/nav';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { isRenderResultDeclarator } from '../testing-library/render';
+import { renderTriggers } from '../testing-library/triggers';
 
 const ALLOWED_VAR_NAMES = ['view', 'utils'];
 
@@ -27,6 +28,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_VARIABLE_DECLARATOR'],
+	triggers: ({ settings }) => renderTriggers(settings),
 	create:
 		({ detector, report }) =>
 		(declarator) => {

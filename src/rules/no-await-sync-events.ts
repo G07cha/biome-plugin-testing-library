@@ -20,6 +20,7 @@ import {
 import { nodeKinds } from '../runtime/api';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { bindingOf } from '../semantic/origin';
+import { EVENT_TRIGGERS } from '../testing-library/triggers';
 
 const USER_EVENT_ASYNC_EXCEPTIONS = ['type', 'keyboard'];
 const FIRE_EVENT_OPTION = 'fire-event';
@@ -120,6 +121,7 @@ export default defineTestingLibraryRule({
 		},
 	],
 	visit: ['JS_AWAIT_EXPRESSION'],
+	triggers: () => EVENT_TRIGGERS,
 	create: ({ options, detector, model, report }) => {
 		const eventModules = options[0]!.eventModules as readonly string[];
 

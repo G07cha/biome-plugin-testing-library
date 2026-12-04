@@ -3,6 +3,7 @@ import { asIdentifier, esParent, memberObject, memberProperty, type Node } from 
 import { defineTestingLibraryRule } from '../runtime/define';
 import type { Detector } from '../testing-library/detector';
 import { IDENTIFIER_VISIT_KINDS, isCallTo, isEsIdentifier } from '../testing-library/expect';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 /** `screen.getBy*` → the member expression, else the identifier itself (upstream `isCalledUsingSomeObject`). */
 function queryNode(id: Node): Node {
@@ -53,6 +54,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: IDENTIFIER_VISIT_KINDS,
+	triggers: () => QUERY_TRIGGERS,
 	create:
 		({ detector, report }) =>
 		(id) => {

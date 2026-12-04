@@ -3,6 +3,7 @@ import { asIdentifier, esParent, identName, memberProperty, type Node } from '..
 import { defineTestingLibraryRule } from '../runtime/define';
 import { ABSENCE_MATCHERS, PRESENCE_MATCHERS } from '../testing-library/constants';
 import { findClosestCall, hasCallAncestor, IDENTIFIER_VISIT_KINDS, isEsIdentifier } from '../testing-library/expect';
+import { QUERY_TRIGGERS } from '../testing-library/triggers';
 
 type Options = readonly [{ assertion?: string; includeFindQueries?: boolean }];
 
@@ -83,6 +84,7 @@ export default defineTestingLibraryRule({
 		},
 	] as Options,
 	visit: IDENTIFIER_VISIT_KINDS,
+	triggers: () => QUERY_TRIGGERS,
 	create: ({ options, detector, report }) => {
 		const { assertion, includeFindQueries } = options[0];
 		return (id) => {

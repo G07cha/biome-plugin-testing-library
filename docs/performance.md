@@ -5,14 +5,16 @@ median of 5 runs after a warm-up run; Apple Silicon laptop):
 
 | Setup                                                                         | Time   | vs. Biome without the plugin |
 | ----------------------------------------------------------------------------- | ------ | ---------------------------- |
-| Biome, recommended rules, no plugin                                           | 113 ms | 1×                           |
-| Package mode, `presets/react` (22 rules)                                      | ~5.0 s | ~44×                         |
-| Configured mode, the same 22 rules                                            | ~3.0 s | ~27×                         |
+| Biome, recommended rules, no plugin                                           | 114 ms | 1×                           |
+| Package mode, `presets/react` (22 rules)                                      | ~4.8 s | ~42×                         |
+| Configured mode, the same 22 rules                                            | ~2.8 s | ~24×                         |
 | For reference: ESLint + upstream plugin, all 29 rules (Node startup included) | ~2.6 s | —                            |
 
 On the real-world sample (8,756 Testing Library files from 109 repositories, `tools/real-world/run.ts
---repos=210`, all 29 rules in configured mode) Biome took ~86 s and ESLint with the upstream plugin ~60 s. In
-short: today the plugin is **slower than ESLint**, by roughly 1.2–2×, depending on the mode.
+--repos=210`, all 29 rules in configured mode) Biome took ~61 s and ESLint with the upstream plugin ~58 s
+(~86 s before the source-text triggers below). In short: on real code, configured mode is on par with ESLint;
+package mode is slower. The generated benchmark files use nearly every Testing Library API in every file, so
+triggers rarely skip a rule there.
 
 ## Why
 
@@ -29,6 +31,9 @@ runtime:
 ## What the plugin does about it
 
 - Native dispatch: rules only receive the node kinds they ask for; subtree searches use `descendants()`.
+- Source-text triggers: a rule that can only report when a name appears in the file (`waitFor`, `fireEvent`,
+  `beforeEach`, a query's `By`, …) is skipped after the root visit when the file text contains none of them.
+  Files with escapes (`\u`, `\x`, line continuations) always run every rule.
 - The per-file `FileContext` skips the call-expression scan for `require()` when the source has no `require`.
 - Source ranges are cached per file (child offsets per parent), matched by kind before text, and fixes derive
   token ranges from one node range.

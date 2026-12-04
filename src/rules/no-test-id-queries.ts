@@ -39,6 +39,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => ['TestId'],
 	create:
 		({ report }) =>
 		(call) => {

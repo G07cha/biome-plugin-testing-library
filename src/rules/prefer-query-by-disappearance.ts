@@ -20,6 +20,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_CALL_EXPRESSION'],
+	triggers: () => ['waitForElementToBeRemoved'],
 	create({ detector, report }) {
 		/** Reports `callee`'s query identifier if it's a `getBy*`/`findBy*` query. */
 		const reportExpression = (callee: Node): boolean => {

@@ -39,6 +39,7 @@ import {
 	resolveFunction,
 	WrapperResolver,
 } from '../testing-library/promises';
+import { EVENT_TRIGGERS } from '../testing-library/triggers';
 
 const FIRE_EVENT_NAME = 'fireEvent';
 const USER_EVENT_NAME = 'userEvent';
@@ -234,6 +235,7 @@ export default defineTestingLibraryRule({
 		},
 	],
 	visit: ['JS_REFERENCE_IDENTIFIER', 'JS_NAME'],
+	triggers: () => EVENT_TRIGGERS,
 	create({ detector, model, root, options, report }) {
 		const { eventModule = USER_EVENT_NAME } = options[0] as { eventModule?: EventModule | EventModule[] };
 		const eventModules = typeof eventModule === 'string' ? [eventModule] : eventModule;

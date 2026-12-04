@@ -97,6 +97,7 @@ export default defineTestingLibraryRule({
 	schema: [],
 	defaultOptions: [],
 	visit: ['JS_REFERENCE_IDENTIFIER', 'JS_NAME'],
+	triggers: () => ['fireEvent'],
 	create(context: RuleContext<readonly []>) {
 		const { detector, model } = context;
 
