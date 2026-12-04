@@ -52,6 +52,7 @@ export function validate(value: unknown, schema: Schema, path = 'options'): stri
 			if (!(key in obj)) errors.push(`${path}.${key} is required`);
 		}
 		for (const [key, v] of Object.entries(obj)) {
+			if (v === undefined) continue; // like ajv: an explicitly undefined property is absent
 			const prop = schema.properties?.[key];
 			if (prop) errors.push(...validate(v, prop, `${path}.${key}`));
 			else if (schema.additionalProperties === false) errors.push(`${path}.${key} is not allowed`);

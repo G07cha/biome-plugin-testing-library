@@ -183,7 +183,7 @@ function writePlugins(dir: string, bundle: string, cases: HarnessCase[], opts: R
 		};
 		writeFileSync(
 			join(dir, 'plugins', `cfg${i}.mjs`),
-			`import { createRules } from ${JSON.stringify(bundle)};\nexport const { ${opts.biomeName} } = createRules(${JSON.stringify(cfg)});\n${
+			`import { createRules } from ${JSON.stringify(bundle)};\nexport const { ${opts.biomeName} } = createRules(${JSON.stringify(cfg).replaceAll('{"$undefined":true}', 'undefined')});\n${
 				opts.coverage ? coverageFlushRule(bundle, opts.rule) : ''
 			}`,
 		);

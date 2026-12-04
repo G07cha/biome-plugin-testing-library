@@ -204,7 +204,11 @@
    "code": "\n        import { screen } from '@testing-library/dom'\n        screen.logTestingPlaygroundURL()\n      ",
    "filename": "MyComponent.test.js",
    "options": [
-    {}
+    {
+     "utilsToCheckFor": {
+      "$undefined": true
+     }
+    }
    ],
    "settings": {},
    "golden": {

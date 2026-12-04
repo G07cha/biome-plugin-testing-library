@@ -12,7 +12,11 @@ const req = createRequire(join(UPSTREAM, 'package.json'));
 const { Linter } = await import(pathToFileURL(req.resolve('eslint')).href);
 const { parser } = await import(pathToFileURL(req.resolve('typescript-eslint')).href);
 
-const plain = (v) => JSON.parse(JSON.stringify(v ?? null));
+// JSON can't hold `undefined`; option values that are explicitly undefined matter
+// (typescript-eslint's applyDefault keeps them), so they're marked and restored by the harness.
+const UNDEFINED = { $undefined: true };
+const plain = (v) => JSON.parse(JSON.stringify(v ?? null, (_k, x) => (x === undefined ? UNDEFINED : x)));
+const plainSettings = (v) => JSON.parse(JSON.stringify(v ?? null));
 
 function golden(ruleName, rule, tc) {
 	const linter = new Linter({ configType: 'flat', cwd: '/' });
@@ -94,8 +98,8 @@ export class RuleTester {
 				code: tc.code,
 				filename: tc.filename ?? 'MyComponent.test.js',
 				options: plain(tc.options ?? []),
-				settings: plain(tc.settings ?? {}),
-				languageOptions: tc.languageOptions ? plain({ ...tc.languageOptions, parser: undefined }) : undefined,
+				settings: plainSettings(tc.settings ?? {}),
+				languageOptions: tc.languageOptions ? plainSettings({ ...tc.languageOptions, parser: undefined }) : undefined,
 				expected:
 					kind === 'invalid'
 						? { errors: plain(tc.errors), output: tc.output === undefined ? undefined : tc.output }
