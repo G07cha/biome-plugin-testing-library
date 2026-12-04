@@ -43,7 +43,10 @@
 		"coverage": "node tools/coverage.ts",
 		"generate": "node tools/generate.ts",
 		"generate:check": "node tools/generate.ts --check",
-		"prepack": "pnpm build"
+		"prepack": "pnpm build",
+		"bench": "node tools/bench.ts",
+		"bench:rules": "node tools/bench-rules.ts",
+		"real-world": "node tools/real-world/run.ts"
 	},
 	"peerDependencies": {
 		"@biomejs/biome": ">=2.6.10 <2.7.0"
