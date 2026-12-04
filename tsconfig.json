@@ -16,5 +16,6 @@
 		"resolveJsonModule": true,
 		"types": ["node"]
 	},
-	"include": ["src", "tests", "tools"]
+	"include": ["src", "tests", "tools"],
+	"exclude": ["tools/extract-upstream/dump-meta.ts"]
 }
