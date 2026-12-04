@@ -19,6 +19,10 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			code: "const { screen, waitForElementToBeRemoved } = require('@testing-library/react');\nawait waitForElementToBeRemoved(() => screen.queryByText('a'));",
 		},
 		{
+			name: 'callees without a query identifier, non-call statements and no argument',
+			code: `${RTL}class A {\n  #getByText() {}\n  async m() {\n    await waitForElementToBeRemoved(() => this.#getByText('a'));\n  }\n}\nawait waitForElementToBeRemoved(() => screen['getByText']('a'));\nawait waitForElementToBeRemoved(() => (a || b)());\nawait waitForElementToBeRemoved(function () {\n  const el = screen.getByText('a');\n  return el;\n});\nawait waitForElementToBeRemoved(() => {\n  return (a || b)();\n});\nawait waitForElementToBeRemoved();`,
+		},
+		{
 			name: 'TS-wrapped implicit return is not a call expression',
 			code: `${RTL}await waitForElementToBeRemoved(() => screen.getByText('a') as HTMLElement);`,
 		},
@@ -28,6 +32,11 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'computed identifier property (ESTree Identifier property)',
+			code: `${RTL}await waitForElementToBeRemoved(() => screen[getByText]('a'));`,
+			errors: [err(2, 46)],
+		},
 		{
 			name: 'script source: getBy* via require',
 			code: "const { screen, waitForElementToBeRemoved } = require('@testing-library/react');\nawait waitForElementToBeRemoved(() => screen.getByText('a'));",

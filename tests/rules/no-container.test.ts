@@ -28,6 +28,26 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			code: `${IMPORT}const view = render(<App />);\nexpect(view.container).toBeDefined();`,
 		},
 		{
+			name: 'TS non-null assertion ends the chain, as upstream (MemberExpression recursion only)',
+			code: `${IMPORT}const { container } = render(<App />);\ncontainer.firstElementChild!.querySelector('x');\ncontainer.firstElementChild!.attributes.getNamedItem('x')!.textContent;`,
+		},
+		{
+			name: 'non-null assertion on the render result container',
+			code: `${IMPORT}const view = render(<App />);\nview.container!.querySelector('a');`,
+		},
+		{
+			name: 'non-null assertion on a destructured container',
+			code: `${IMPORT}const { container } = render(<App />);\ncontainer!.querySelector('a');`,
+		},
+		{
+			name: '`as` and `satisfies` wrappers end the chain',
+			code: `${IMPORT}const { container } = render(<App />);\n(container as HTMLElement).querySelector('a');\n(container satisfies HTMLElement).querySelector('a');`,
+		},
+		{
+			name: 'computed string `container` property, other properties and non-member callees',
+			code: `${IMPORT}const view = render(<App />);\nview['container'].querySelector('a');\nview.foo.querySelector('a');\n(a || b)();`,
+		},
+		{
 			name: '`container` of something that is not a render result',
 			code: `${IMPORT}const view = makeView();\nview.container.querySelector('a');`,
 		},
@@ -45,14 +65,19 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			errors: [noContainer(3, 1, 3, 27)],
 		},
 		{
-			name: 'non-null assertion on the render result container (improvement)',
-			code: `${IMPORT}const view = render(<App />);\nview.container!.querySelector('a');`,
+			name: 'parenthesised container in the chain',
+			code: `${IMPORT}const { container } = render(<App />);\n(container).querySelector('x');`,
+			errors: [noContainer(3, 1, 3, 26)],
+		},
+		{
+			name: 'computed identifier `container` property of a render result (ESTree Identifier property)',
+			code: `${IMPORT}const view = render(<App />);\nview[container].querySelector('a');`,
 			errors: [noContainer(3, 6, 3, 15)],
 		},
 		{
-			name: 'non-null assertion on a destructured container',
-			code: `${IMPORT}const { container } = render(<App />);\ncontainer!.querySelector('a');`,
-			errors: [noContainer(3, 1, 3, 25)],
+			name: 'chained member through the destructured container',
+			code: `${IMPORT}const { container } = render(<App />);\ncontainer.firstElementChild.querySelector('x');`,
+			errors: [noContainer(3, 1, 3, 28)],
 		},
 		{
 			name: 'renamed container with a default value (improvement)',

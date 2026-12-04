@@ -36,9 +36,9 @@ function declaratorOf(detector: Detector, ident: Node): Node | undefined {
 /**
  * Upstream `builtInConsoleNodes`: the callee is a variable declared by a
  * declarator whose initializer chain ends in `console` (`const { debug } = console`).
+ * `callId`'s ESTree parent is a call, so it is a reference identifier.
  */
 function isVariableFromBuiltInConsole(detector: Detector, callId: Node): boolean {
-	if (callId.kind !== 'JS_REFERENCE_IDENTIFIER') return false;
 	const declarator = declaratorOf(detector, callId);
 	const init = (declarator as AnyNode)?.initializer?.expression as Node | undefined;
 	const initId = init ? deepestIdentifier(init) : undefined;
@@ -132,10 +132,12 @@ export default defineTestingLibraryRule({
 			// const utils = render(); utils.debug()
 			let isChainedReferenceDebug = false;
 			if (!isDebugUtil && !isDeclaredDebugVariable && utilsToReport.includes(name as DebugUtilName)) {
-				const ref = referenceIdentifier.kind === 'JS_REFERENCE_IDENTIFIER' ? referenceIdentifier : undefined;
-				const binding = ref ? bindingOf(detector.file.model, ref) : undefined;
+				// the chain root of an expression is a reference identifier
+				const binding = bindingOf(detector.file.model, referenceIdentifier);
 				isChainedReferenceDebug =
-					!!binding && BINDING_IDENT.has(binding.syntax() as Node) && renderResultPath(detector, ref)?.length === 0;
+					!!binding &&
+					BINDING_IDENT.has(binding.syntax() as Node) &&
+					renderResultPath(detector, referenceIdentifier)?.length === 0;
 			}
 
 			if (!(isDebugUtil || isDeclaredDebugVariable || isChainedReferenceDebug)) return;

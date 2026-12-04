@@ -10,6 +10,11 @@ const UE = "import userEvent from '@testing-library/user-event';\n";
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'update expressions and non-literal assignments leave the declared delay (like upstream)',
+			code: `${UE}async () => {\n  let delay = 5;\n  delay++;\n  await userEvent.type(el, 'a', { delay });\n};\nasync () => {\n  let delay = 5;\n  delay = compute();\n  await userEvent.type(el, 'a', { delay });\n};`,
+			options: USER_EVENT,
+		},
+		{
 			name: 'TS-wrapped awaited call (upstream await argument is the TS node)',
 			code: "import { fireEvent } from '@testing-library/react';\nasync () => { await (fireEvent.click(el) as any); };",
 		},
@@ -35,6 +40,17 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'spread options, undeclared or parameter delay, method delay',
+			code: `${UE}async () => {\n  await userEvent.type(el, 'a', { ...opts });\n  await userEvent.type(el, 'a', { delay: undeclaredDelay });\n  await userEvent.type(el, 'a', { delay() {} });\n  await (a || b)();\n};\nasync (delay) => {\n  await userEvent.type(el, 'a', { delay });\n};`,
+			options: USER_EVENT,
+			errors: [
+				{ messageId: ID, data: { name: 'userEvent.type' }, line: 3, column: 9, endLine: 3, endColumn: 45 },
+				{ messageId: ID, data: { name: 'userEvent.type' }, line: 4, column: 9, endLine: 4, endColumn: 60 },
+				{ messageId: ID, data: { name: 'userEvent.type' }, line: 5, column: 9, endLine: 5, endColumn: 48 },
+				{ messageId: ID, data: { name: 'userEvent.type' }, line: 9, column: 9, endLine: 9, endColumn: 43 },
+			],
+		},
 		{
 			name: 'script source (require) in a .cjs file',
 			filename: 'MyComponent.test.cjs',

@@ -1,19 +1,10 @@
-import {
-	ARROW,
-	ASSIGNMENT_EXPR,
-	BLOCK,
-	CALL,
-	EXPRESSION_STATEMENT,
-	MEMBER,
-	SEQUENCE,
-	STATIC_MEMBER,
-	VARIABLE_STATEMENT,
-} from '../cst/kinds';
+import { ASSIGNMENT_EXPR, BLOCK, CALL, EXPRESSION_STATEMENT, MEMBER, SEQUENCE, VARIABLE_STATEMENT } from '../cst/kinds';
 import {
 	type AnyNode,
 	asIdentifier,
 	identName,
 	leadingTriviaText,
+	memberProperty,
 	type Node,
 	propertyIdentifier,
 	type Token,
@@ -39,23 +30,17 @@ function isRenderAssignment(detector: Detector, node: Node | undefined): boolean
 
 /** ESTree `SequenceExpression.expressions` (flattened, parens stripped). */
 function sequenceExpressions(node: Node): Node[] {
-	const out: Node[] = [];
-	let current: Node | undefined = node;
+	let current = node;
 	const rights: Node[] = [];
-	while (current && SEQUENCE.has(current)) {
-		const right = unwrapParens((current as AnyNode).right as Node | undefined);
-		if (right) rights.unshift(right);
-		current = (current as AnyNode).left as Node | undefined;
+	while (SEQUENCE.has(current)) {
+		rights.unshift(unwrapParens((current as AnyNode).right as Node));
+		current = (current as AnyNode).left as Node;
 	}
-	const left = unwrapParens(current);
-	if (left) out.push(left);
-	return [...out, ...rights];
+	return [unwrapParens(current), ...rights];
 }
 
 function declarators(statement: Node): Node[] {
-	const declaration = (statement as AnyNode).declaration as Node | undefined;
-	if (!declaration) return [];
-	return [...((declaration as AnyNode).declarators as readonly Node[])];
+	return [...((statement as AnyNode).declaration.declarators as readonly Node[])];
 }
 
 /** Upstream `getSideEffectNodes` predicate for one statement of the callback body. */
@@ -79,7 +64,8 @@ function isSideEffectStatement(detector: Detector, statement: Node): boolean {
 function isThenCall(call: Node): boolean {
 	const callee = unwrapParens((call as AnyNode).callee as Node | undefined);
 	if (!callee || !MEMBER.has(callee)) return false;
-	const property = STATIC_MEMBER.has(callee) ? (callee as AnyNode).member : asIdentifier((callee as AnyNode).member);
+	// ESTree `Identifier` property: a static name or a computed `[then]`
+	const property = asIdentifier(memberProperty(callee));
 	return !!property && identName(property) === 'then';
 }
 
@@ -168,19 +154,16 @@ export default defineTestingLibraryRule({
 		};
 
 		return (fn) => {
-			const rawBody = (fn as AnyNode).body as Node | undefined;
-			if (!rawBody) return;
+			const rawBody = (fn as AnyNode).body as Node;
 			const call = waitForCallOf(detector, fn);
 			if (!call) return;
 			if (BLOCK.has(rawBody)) {
 				reportBlock(call, rawBody);
 				return;
 			}
-			if (ARROW.has(fn)) {
-				// ESTree has no parentheses: `() => (a = render())` has an assignment body.
-				const body = unwrapParens(rawBody);
-				if (body) reportImplicitReturn(call, body);
-			}
+			// only arrow functions have an expression body; ESTree has no parentheses:
+			// `() => (a = render())` has an assignment body
+			reportImplicitReturn(call, unwrapParens(rawBody));
 		};
 	},
 });

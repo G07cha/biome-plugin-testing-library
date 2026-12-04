@@ -25,10 +25,7 @@ export default defineTestingLibraryRule({
 				node: id,
 				messageId: 'noAwaitSyncQuery',
 				data: { name: identName(id) },
-				fix: (fixer) => {
-					const awaitToken = awaitExpression.token('awaitToken');
-					return awaitToken ? fixer.removeToken(awaitToken) : false;
-				},
+				fix: (fixer) => fixer.removeToken(awaitExpression.token('awaitToken')!),
 			});
 		},
 });

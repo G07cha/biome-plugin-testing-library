@@ -35,7 +35,7 @@ Suppression:
 
 ## Biome notes
 
-- Render results and destructured `container`s are resolved through bindings: every render result in the file is tracked (upstream only remembers the last one), shadowed `container` names are ignored, renamed nested destructuring (`{ container: { querySelector: qs } }`) and defaults (`{ container = x }`) are followed, render wrappers may be declared after their use, and TS non-null/`as` wrappers on the chain are seen through.
+- Render results and destructured `container`s are resolved through bindings: every render result in the file is tracked (upstream only remembers the last one), shadowed `container` names are ignored, renamed nested destructuring (`{ container: { querySelector: qs } }`) and defaults (`{ container = x }`) are followed, and render wrappers may be declared after their use. As upstream, a TS wrapper (`!`, `as`, `satisfies`) in the callee chain stops the walk (`container!.querySelector(…)` is not reported).
 
 ## Rule details
 

@@ -18,10 +18,10 @@ import {
 
 /** Upstream `getExpectArgument`: first argument of `expect(x)` in `expect(x).matcher(…)`. */
 function expectArgument(expression: Node | undefined): Node | undefined {
-	const call = unwrapParens(expression);
-	if (!call || !CALL.has(call)) return undefined;
-	const callee = unwrapParens((call as AnyNode).callee as Node | undefined);
-	if (!callee || !MEMBER.has(callee)) return undefined;
+	const call = unwrapParens(expression) as Node;
+	if (!CALL.has(call)) return undefined;
+	const callee = unwrapParens((call as AnyNode).callee as Node);
+	if (!MEMBER.has(callee)) return undefined;
 	const object = memberObject(callee);
 	if (!object || !CALL.has(object)) return undefined;
 	return callArgs(object)[0];

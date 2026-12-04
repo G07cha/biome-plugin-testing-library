@@ -6,6 +6,10 @@ describeUpstreamRule(rule.name);
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'expect without a matcher',
+			code: "import { screen } from '@testing-library/react';\nexpect(queryByText('a'));\nexpect(getByText('a'));",
+		},
+		{
 			name: 'script source (require), correct queries',
 			code: "const { screen } = require('@testing-library/react');\nexpect(screen.getByText('a')).toBeInTheDocument();\nexpect(screen.queryByText('b')).toBeNull();",
 		},

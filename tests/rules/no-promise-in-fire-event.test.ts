@@ -8,6 +8,14 @@ const ERR = 'noPromiseInFireEvent';
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'fireEvent method outside a call',
+			code: "import * as rtl from '@testing-library/react';\nconst f = rtl.fireEvent.click;",
+		},
+		{
+			name: 'call argument without an identifier, no argument',
+			code: "import { fireEvent } from '@testing-library/react';\nfireEvent.click((a || b)());\nfireEvent.click();",
+		},
+		{
 			name: 'shadowed binding (parameter) is not followed',
 			code: "const p = screen.findByRole('a');\nfunction f(p) { fireEvent.click(p); }",
 		},

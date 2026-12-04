@@ -49,14 +49,15 @@ export default defineTestingLibraryRule({
 				continue;
 			}
 			const correct = correctModuleName(moduleName, framework);
-			const sourceNode: Node | undefined =
-				mod.type === 'import' ? (mod.node as AnyNode).importClause?.source : callArgs(mod.node)[0];
+			// the module source matched, so the import has a source / the require call an argument
+			const sourceNode = (
+				mod.type === 'import' ? (mod.node as AnyNode).importClause.source : callArgs(mod.node)[0]
+			) as Node;
 			report({
 				node: mod.node,
 				messageId: 'noDomImportFramework',
 				data: { module: correct },
-				fix: (fixer) =>
-					sourceNode ? fixer.replaceText(sourceNode, sourceNode.text.replace(moduleName, correct)) : false,
+				fix: (fixer) => fixer.replaceText(sourceNode, sourceNode.text.replace(moduleName, correct)),
 			});
 		}
 		return undefined;

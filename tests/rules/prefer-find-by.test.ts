@@ -3,6 +3,8 @@ import { BiomeRuleTester, describeUpstreamRule } from '../harness/vitest.ts';
 
 describeUpstreamRule(rule.name);
 
+const WF = "import { waitFor } from '@testing-library/react';\n";
+
 const data = (prevQuery: string, queryVariant = 'findBy') => ({
 	queryVariant,
 	queryMethod: prevQuery.split('By')[1],
@@ -22,6 +24,26 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		{
 			name: 'TS wrapper around the query call',
 			code: "import { waitFor, screen } from '@testing-library/react';\nasync () => {\n  await waitFor(() => screen.getByText('a') as HTMLElement);\n}",
+		},
+		{
+			name: 'private name callee (ESTree PrivateIdentifier property)',
+			code: `${WF}class A {\n  #getByText() {}\n  async m() {\n    await waitFor(() => this.#getByText('a'));\n  }\n}`,
+		},
+		{
+			name: 'negated presence matcher with a computed string property',
+			code: `${WF}async () => {\n  const { getByText } = render(<A />);\n  await waitFor(() => expect(getByText('a')).not['toBeNull']());\n}`,
+		},
+		{
+			name: 'query on an object without a resolvable caller',
+			code: `${WF}async () => {\n  await waitFor(() => foo(bar).getByText('a'));\n  await waitFor(() => foo(bar()).getByText('a'));\n  await waitFor(() => foo(a.b.c()).getByText('a'));\n  await waitFor(() => a.b.getByText('a'));\n  await waitFor(() => x(a.b.c()).not.getByText('a'));\n  await waitFor(() => this.getByText('a'));\n  await waitFor(() => screen['getByText']('a'));\n}`,
+		},
+		{
+			name: 'query name without a method after `By` (upstream throws for the direct and async-block shapes)',
+			code: `${WF}async () => {\n  await waitFor(() => screen.getByBy('a'));\n  await waitFor(() => getByBy('a'));\n  await waitFor(async () => {\n    const el = await findByBy('a');\n  });\n}`,
+		},
+		{
+			name: 'async block without an awaited findBy call declarator',
+			code: `${WF}async () => {\n  await waitFor(async () => {\n    let a;\n    const b = 1, c = await foo;\n    const d = await screen?.findByText('a');\n  });\n}`,
 		},
 		{
 			name: 'waitFor not awaited',
@@ -72,6 +94,30 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 			errors: [{ messageId: 'preferFindBy', data: data('getByText'), line: 4, column: 9, endLine: 4, endColumn: 38 }],
 			output:
 				"import { waitFor } from '@testing-library/react';\nasync () => {\n  const { getByText = fallback } = render(<A />);\n  await findByText('a');\n}",
+		},
+		{
+			name: 'computed identifier property on screen: reported without a fix',
+			code: "import { waitFor, screen } from '@testing-library/react';\nasync () => {\n  await waitFor(() => screen[getByText]('a'));\n}",
+			errors: [{ messageId: 'preferFindBy', data: data('getByText'), line: 3, column: 9, endLine: 3, endColumn: 46 }],
+			output: null,
+		},
+		{
+			name: 'destructuring with non-identifier and computed keys is extended',
+			code: `${WF}async () => {\n  const { getByText, k: v, 'a-b': ab, 1: one, [foo]: f, ['x']: y } = render(<A />);\n  await waitFor(() => getByText('a'));\n}`,
+			errors: [{ messageId: 'preferFindBy', data: data('getByText'), line: 4, column: 9, endLine: 4, endColumn: 38 }],
+			output: `${WF}async () => {\n  const { getByText, k: v, 'a-b': ab, 1: one, [foo]: f, ['x']: y, findByText } = render(<A />);\n  await findByText('a');\n}`,
+		},
+		{
+			name: 'computed identifier key naming the findBy query counts as declared (upstream)',
+			code: `${WF}async () => {\n  const { getByText, [findByText]: f } = render(<A />);\n  await waitFor(() => getByText('a'));\n}`,
+			errors: [{ messageId: 'preferFindBy', data: data('getByText'), line: 4, column: 9, endLine: 4, endColumn: 38 }],
+			output: `${WF}async () => {\n  const { getByText, [findByText]: f } = render(<A />);\n  await findByText('a');\n}`,
+		},
+		{
+			name: 'destructuring with a rest element is extended before it (improvement: upstream appends after it, a syntax error)',
+			code: `${WF}async () => {\n  const { getByText, ...rest } = render(<A />);\n  await waitFor(() => getByText('a'));\n}`,
+			errors: [{ messageId: 'preferFindBy', data: data('getByText'), line: 4, column: 9, endLine: 4, endColumn: 38 }],
+			output: `${WF}async () => {\n  const { getByText, findByText, ...rest } = render(<A />);\n  await findByText('a');\n}`,
 		},
 		{
 			name: 'already destructured findBy is not duplicated',

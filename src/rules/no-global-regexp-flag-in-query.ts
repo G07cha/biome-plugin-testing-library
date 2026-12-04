@@ -1,4 +1,4 @@
-import { CALL, MEMBER, OBJECT_EXPR, PROPERTY_MEMBER, REGEX_LITERAL_EXPR } from '../cst/kinds';
+import { CALL, OBJECT_EXPR, PROPERTY_MEMBER, REGEX_LITERAL_EXPR } from '../cst/kinds';
 import {
 	type AnyNode,
 	asIdentifier,
@@ -14,6 +14,8 @@ import type { Fixer } from '../fix/fixer';
 import { nodeKinds } from '../runtime/api';
 import { defineTestingLibraryRule } from '../runtime/define';
 import { bindingOf, initializerOf } from '../semantic/origin';
+
+const COMPUTED_MEMBER_NAME = nodeKinds('JS_COMPUTED_MEMBER_NAME');
 
 /** ESTree `Literal`. */
 const LITERAL = nodeKinds(
@@ -37,25 +39,23 @@ function removeGlobalFlag(fixer: Fixer, literal: Node): Fixer {
 	return fixer.replaceText(literal, `${raw.slice(0, splitter)}/${raw.slice(splitter + 1).replace('g', '')}`);
 }
 
-/** Upstream `getArguments`: the arguments of the call whose callee (or callee property) is `id`. */
+/**
+ * Upstream `getArguments`: the arguments of the call whose callee (or callee property) is `id`.
+ * `id` is the deepest identifier of a call, so it is either that call's callee or the property
+ * of its member callee.
+ */
 function queryArguments(id: Node): Node[] {
-	const parent = esParent(exprOf(id));
-	if (!parent) return [];
-	if (CALL.has(parent)) return callArgs(parent);
-	if (MEMBER.has(parent)) {
-		const grandParent = esParent(parent);
-		if (grandParent && CALL.has(grandParent)) return callArgs(grandParent);
-	}
-	return [];
+	const parent = esParent(exprOf(id))!;
+	return callArgs(CALL.has(parent) ? parent : esParent(parent)!);
 }
 
-/** First `name: <literal>` property of an object expression. */
+/** First `name: <literal>` property of an object expression (ESTree `Identifier` key, `[name]` included). */
 function namePropertyValue(object: Node): Node | undefined {
 	for (const member of (object as AnyNode).members as readonly Node[]) {
 		if (!PROPERTY_MEMBER.has(member)) continue;
-		const key = (member as AnyNode).name as Node | undefined;
-		if (key?.kind !== 'JS_LITERAL_MEMBER_NAME' || key.token('value')?.kind !== 'IDENT') continue;
-		if (identName(key) !== 'name') continue;
+		const key = (member as AnyNode).name as Node;
+		const keyId = asIdentifier(COMPUTED_MEMBER_NAME.has(key) ? (key as AnyNode).expression : key);
+		if (!keyId || identName(keyId) !== 'name') continue;
 		const value = unwrapParens((member as AnyNode).value as Node | undefined);
 		if (value && LITERAL.has(value)) return value;
 	}

@@ -6,6 +6,11 @@ describeUpstreamRule(rule.name);
 new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 	valid: [
 		{
+			name: 'string object key, find query in an array, and matchers that are not identifiers',
+			code: "import { screen } from '@testing-library/react';\nfoo({ 'getByText': 1 });\nfoo([findByText]);\nexpect(getByText('a'))['toBeInTheDocument']();\nexpect(getByText('a')).not;\nexpect(getByText('a')).not['toBeNull']();",
+			options: [{ assertion: 'toBeInTheDocument' }],
+		},
+		{
 			name: 'script source (require), asserted and assigned queries',
 			code: "const { screen } = require('@testing-library/react');\nasync () => {\n  expect(screen.getByText('a')).toBeInTheDocument();\n  const el = await screen.findByText('b');\n}",
 		},
@@ -19,6 +24,21 @@ new BiomeRuleTester(rule.name, rule.messages).run('Biome-specific cases', {
 		},
 	],
 	invalid: [
+		{
+			name: 'computed identifier matcher (ESTree Identifier property)',
+			code: "import { screen } from '@testing-library/react';\nexpect(getByText('a'))[toBeTruthy]();",
+			options: [{ assertion: 'toBeInTheDocument' }],
+			errors: [
+				{
+					messageId: 'preferExplicitAssertAssertion',
+					data: { assertion: 'toBeInTheDocument' },
+					line: 2,
+					column: 24,
+					endLine: 2,
+					endColumn: 34,
+				},
+			],
+		},
 		{
 			name: 'script source (require)',
 			code: "const { screen } = require('@testing-library/react');\nscreen.getByText('a');",

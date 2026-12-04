@@ -1,5 +1,4 @@
 import {
-	ARROW,
 	ASSIGNMENT_EXPR,
 	AWAIT,
 	BLOCK,
@@ -40,9 +39,9 @@ function statementCall(statement: Node): Node | undefined {
 	if (EXPRESSION_STATEMENT.has(statement)) return callFromNode((statement as AnyNode).expression);
 	if (RETURN.has(statement)) return callFromNode((statement as AnyNode).argument);
 	if (VARIABLE_STATEMENT.has(statement)) {
-		const declarators = (statement as AnyNode).declaration?.declarators as readonly Node[] | undefined;
-		const first = declarators?.[0];
-		return first ? callFromNode((first as AnyNode).initializer?.expression) : undefined;
+		// a declaration has at least one declarator
+		const first = ((statement as AnyNode).declaration.declarators as readonly Node[])[0] as AnyNode;
+		return callFromNode(first.initializer?.expression);
 	}
 	return undefined;
 }
@@ -94,9 +93,9 @@ function hasUserEventInstanceName(detector: Detector, identifier: Node): boolean
 
 /** Upstream `isEmptyFunction` for a block body (directives are statements in ESTree). */
 function isEmptyBody(body: Node): boolean {
-	const directives = (body as AnyNode).directives as readonly Node[] | undefined;
+	const directives = (body as AnyNode).directives as readonly Node[];
 	const statements = (body as AnyNode).statements as readonly Node[];
-	return statements.length === 0 && (directives?.length ?? 0) === 0;
+	return statements.length === 0 && directives.length === 0;
 }
 
 export default defineTestingLibraryRule({
@@ -136,7 +135,7 @@ export default defineTestingLibraryRule({
 	],
 	visit: ['JS_ARROW_FUNCTION_EXPRESSION', 'JS_FUNCTION_EXPRESSION'],
 	create({ detector, options, report }) {
-		const { isStrict = true } = options[0] as { isStrict?: boolean };
+		const { isStrict } = options[0] as { isStrict: boolean };
 
 		const isTestingLibraryStatementIdentifier = (identifier: Node) =>
 			detector.isTestingLibraryUtil(identifier) || hasUserEventInstanceName(detector, identifier);
@@ -156,8 +155,7 @@ export default defineTestingLibraryRule({
 		return (fn) => {
 			const call = esParent(fn);
 			if (!call || !CALL.has(call)) return;
-			const body = (fn as AnyNode).body as Node | undefined;
-			if (!body) return;
+			const body = (fn as AnyNode).body as Node;
 
 			if (BLOCK.has(body)) {
 				// `act(() => { … })` / `act(function () { … })`
@@ -177,8 +175,7 @@ export default defineTestingLibraryRule({
 				return;
 			}
 
-			// `act(() => util())`
-			if (!ARROW.has(fn)) return;
+			// `act(() => util())` (only arrow functions have an expression body)
 			const inner = unwrapParens(body);
 			if (!inner || !CALL.has(inner)) return;
 			const nodeIdentifier = deepestIdentifier(inner);

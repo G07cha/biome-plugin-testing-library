@@ -42,7 +42,8 @@ export default defineTestingLibraryRule({
 	] as readonly [{ presence?: boolean; absence?: boolean }],
 	visit: IDENTIFIER_VISIT_KINDS,
 	create: ({ options, detector, report }) => {
-		const { presence = true, absence = true } = options[0];
+		// both default to `true` (merged defaults)
+		const { presence, absence } = options[0] as { presence: boolean; absence: boolean };
 		return (node) => {
 			if (!isEsIdentifier(node) || !detector.isSyncQuery(node)) return;
 			const expectCall = findClosestCall(node, 'expect');
