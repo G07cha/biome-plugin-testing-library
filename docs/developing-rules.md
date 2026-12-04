@@ -19,7 +19,7 @@ Biome CLI. Code-level similarity with upstream is _not_ a goal.
 | `src/fix/fixer.ts`                    | Text-level fix builder compiled into one Biome mutation                                      |
 | `src/rules/<upstream-name>.ts`        | One rule per file. Registry: `src/rules/index.ts`                                            |
 | `tests/fixtures/upstream/<rule>.json` | Extracted upstream cases + golden diagnostics + fix-point outputs (generated, never edit)    |
-| `tests/fixtures/deviations.json`      | Reviewed exceptions (§7.4 of PLAN.md)                                                        |
+| `tests/fixtures/deviations/<rule>.json` | Reviewed exceptions (§7.4 of PLAN.md), one JSON array per rule                              |
 | `tests/harness/`                      | Batched Biome harness, vitest integration, CLI                                               |
 
 ## Implementing a rule
