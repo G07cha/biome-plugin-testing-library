@@ -1,0 +1,159 @@
+import { ROOT } from '../cst/kinds';
+import type { Element, Node } from '../cst/nav';
+import { Fixer } from '../fix/fixer';
+import { Detector } from '../testing-library/detector';
+import { FileContext } from '../testing-library/file-context';
+import type { TestingLibrarySettings } from '../testing-library/settings';
+import type { JsNodeByKind, Rule, SemanticModel, SemanticRuleContext, Severity } from './api';
+import { ast, defineRule, registerDiagnostic } from './api';
+import { applyDefault, type Schema, validate } from './options';
+import { interpolate } from './report';
+
+export type Framework = 'dom' | 'angular' | 'react' | 'vue' | 'svelte' | 'marko';
+export const FRAMEWORKS: readonly Framework[] = ['dom', 'angular', 'react', 'vue', 'svelte', 'marko'];
+
+export type NodeKind = keyof JsNodeByKind;
+export type PresetEntry = 'error' | 'warn' | false | readonly ['error' | 'warn', ...unknown[]];
+
+export interface ReportDescriptor {
+	/** Node or token to highlight (the CST equivalent of upstream's ESTree node). */
+	node: Element;
+	messageId: string;
+	data?: Record<string, unknown>;
+	/** Builds the fix. Return `false` (or leave the fixer empty) for no fix. */
+	fix?: (fixer: Fixer) => undefined | boolean | Fixer;
+}
+
+/** Everything a rule's visitor can use for one linted file. */
+export interface RuleContext<O extends readonly unknown[]> {
+	readonly options: O;
+	readonly settings: TestingLibrarySettings;
+	readonly file: FileContext;
+	readonly detector: Detector;
+	readonly model: SemanticModel;
+	readonly root: Node;
+	readonly filePath: string;
+	readonly sourceType: SemanticRuleContext['sourceType'];
+	report(descriptor: ReportDescriptor): void;
+}
+
+export type Visitor = (node: Node) => void;
+
+export interface RuleSpec<O extends readonly unknown[] = readonly unknown[]> {
+	/** Upstream rule name (fixtures, docs, migration). */
+	name: string;
+	/** Biome (camelCase) rule name, also the export name. */
+	biomeName: string;
+	/** Entry per upstream framework config; `false` = not in that preset. */
+	recommended: Record<Framework, PresetEntry>;
+	description: string;
+	messages: Record<string, string>;
+	fixable?: boolean;
+	defaultOptions: O;
+	schema?: readonly Schema[];
+	/** Node kinds the visitor is called with (the root is always visited first). */
+	visit: readonly NodeKind[];
+	/** Run even when no Testing Library module is detected (upstream `skipRuleReportingCheck`). */
+	skipRuleReportingCheck?: boolean;
+	/** Called on the root visit of every file; returns the per-file visitor. */
+	create(context: RuleContext<O>): Visitor | undefined;
+}
+
+/** Identity function that keeps the option type of a rule spec. */
+export function defineTestingLibraryRule<O extends readonly unknown[]>(spec: RuleSpec<O>): RuleSpec<O> {
+	return spec;
+}
+
+export interface InstantiateOptions {
+	severity: Severity;
+	options: readonly unknown[] | undefined;
+	settings: TestingLibrarySettings;
+	messageSuffix: boolean;
+	fixKind: 'safe' | 'unsafe';
+}
+
+// Shared per-file cache so rules instantiated from one module share FileContext (§4.8).
+let sharedFile: { key: string; settingsKey: string; file: FileContext } | undefined;
+
+function fileContextFor(root: Node, ctx: SemanticRuleContext, settings: TestingLibrarySettings): FileContext {
+	const key = `${ctx.filePath}\u0000${root.text}`;
+	const settingsKey = JSON.stringify(settings);
+	if (sharedFile && sharedFile.key === key && sharedFile.settingsKey === settingsKey) return sharedFile.file;
+	const file = new FileContext(root, ctx.model, settings, ctx.filePath);
+	sharedFile = { key, settingsKey, file };
+	return file;
+}
+
+function shouldSkipFile(ctx: SemanticRuleContext): boolean {
+	const st = ctx.sourceType;
+	if (st.embeddingKind.kind !== 'none') return true;
+	if (st.language.kind === 'typescript' && st.language.definitionFile) return true;
+	return false;
+}
+
+export function validateRuleOptions(spec: RuleSpec, options: readonly unknown[] | undefined): void {
+	if (!options || options.length === 0) return;
+	const schema = spec.schema ?? [];
+	if (options.length > schema.length) {
+		throw new TypeError(`testing-library/${spec.name}: expected at most ${schema.length} option(s)`);
+	}
+	options.forEach((opt, i) => {
+		const errors = validate(opt, schema[i] as Schema, `options[${i}]`);
+		if (errors.length) throw new TypeError(`testing-library/${spec.name}: ${errors.join('; ')}`);
+	});
+}
+
+/** Builds the Biome rule for a spec with resolved configuration. */
+export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rule<Node, SemanticRuleContext> {
+	validateRuleOptions(spec, config.options);
+	const options = applyDefault(spec.defaultOptions, config.options);
+	const suffix = config.messageSuffix ? ` (testing-library/${spec.name})` : '';
+
+	let visitor: Visitor | undefined;
+	let active = false;
+
+	const run = (node: Node, ctx: SemanticRuleContext) => {
+		if (ROOT.has(node)) {
+			visitor = undefined;
+			active = false;
+			if (shouldSkipFile(ctx)) return;
+			const file = fileContextFor(node, ctx, config.settings);
+			const detector = new Detector(file);
+			active = detector.canReportErrors(spec.skipRuleReportingCheck);
+			const context: RuleContext<readonly unknown[]> = {
+				options,
+				settings: config.settings,
+				file,
+				detector,
+				model: ctx.model,
+				root: node,
+				filePath: ctx.filePath,
+				sourceType: ctx.sourceType,
+				report(d) {
+					const template = spec.messages[d.messageId];
+					if (template === undefined) throw new Error(`unknown messageId ${d.messageId}`);
+					const message = interpolate(template, d.data) + suffix;
+					let fix: Parameters<typeof registerDiagnostic>[3];
+					if (d.fix) {
+						const fixer = new Fixer();
+						const result = d.fix(fixer);
+						if (result !== false && !fixer.isEmpty) {
+							fix = { mutation: fixer.toMutation(node), message: 'Apply the suggested fix', kind: config.fixKind };
+						}
+					}
+					registerDiagnostic(d.node, config.severity, message, fix);
+				},
+			};
+			// Upstream gates every listener on canReportErrors; it's per-file here.
+			if (!active) return;
+			visitor = spec.create(context);
+			if (visitor && spec.visit.some((k) => k === 'JS_MODULE' || k === 'JS_SCRIPT')) visitor(node);
+			return;
+		}
+		if (active && visitor) visitor(node);
+	};
+
+	const kinds = [...new Set<NodeKind>(['JS_MODULE', 'JS_SCRIPT', ...spec.visit])];
+	const query = (ast as any)(...kinds, { semantic: true });
+	return defineRule({ query, run }) as Rule<Node, SemanticRuleContext>;
+}
