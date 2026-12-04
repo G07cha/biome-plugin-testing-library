@@ -47,7 +47,7 @@ interface Diagnostic {
 async function lint(cwd: string, target = 'src'): Promise<Diagnostic[]> {
 	let stdout: string;
 	try {
-		({ stdout } = await exec(BIOME, ['lint', target, '--reporter=json', '--max-diagnostics=1000'], { cwd }));
+		({ stdout } = await exec(BIOME, ['lint', target, '--reporter=json', '--max-diagnostics=5000'], { cwd }));
 	} catch (e) {
 		stdout = (e as { stdout: string }).stdout;
 	}
@@ -134,18 +134,25 @@ describe('Biome behaviours the design relies on', () => {
 		mkdirSync(join(dir, 'src'));
 		writeFileSync(join(dir, 'src/a.js'), 'foo(bar(baz));\n');
 		writeFileSync(join(dir, 'src/b.js'), 'qux();\n');
+		// enough files for several to share a worker thread
+		mkdirSync(join(dir, 'src/many'));
+		for (let i = 0; i < 200; i++) writeFileSync(join(dir, `src/many/f${i}.js`), `f${i}(x${i});\n`);
 		writeFileSync(
 			join(dir, 'probe.js'),
 			`import { ast, defineRule, registerDiagnostic } from '@biomejs/runtime/plugin';
-let evaluations = 0;
-evaluations++;
+let roots = 0;
+let file;
 let order = [];
 export const probe = defineRule({
-	query: ast('JS_MODULE', 'JS_SCRIPT', 'JS_CALL_EXPRESSION', 'JS_REFERENCE_IDENTIFIER'),
-	run(node) {
+	query: ast('JS_MODULE', 'JS_SCRIPT', 'JS_CALL_EXPRESSION', 'JS_REFERENCE_IDENTIFIER', { semantic: true }),
+	run(node, ctx) {
 		if (node.kind === 'JS_MODULE' || node.kind === 'JS_SCRIPT') {
+			roots++;
+			file = ctx.filePath;
 			order = [];
-			registerDiagnostic(node, 'information', 'evaluations=' + evaluations);
+			registerDiagnostic(node, 'information', 'roots=' + roots);
+		} else if (ctx.filePath !== file) {
+			registerDiagnostic(node, 'information', 'interleaved');
 		}
 		order.push(node.kind === 'JS_REFERENCE_IDENTIFIER' ? node.text : node.kind);
 		registerDiagnostic(node, 'information', 'order=' + order.join(','));
@@ -159,16 +166,23 @@ export const probe = defineRule({
 		);
 	});
 
-	it('V18: the plugin module is evaluated once per linted file', async () => {
-		const evals = (await lint(dir)).filter((d) => d.message.startsWith('evaluations='));
-		expect(evals.map((d) => d.message)).toEqual(['evaluations=1', 'evaluations=1']);
+	it('V18: a module instance (one per plugin per worker thread) is reused across files, one file at a time', async () => {
+		const diagnostics = await lint(dir);
+		const roots = diagnostics.filter((d) => d.message.startsWith('roots=')).map((d) => Number(d.message.slice(6)));
+		expect(roots).toHaveLength(202);
+		// module state survives between files, so per-file state must reset on the root visit
+		expect(Math.max(...roots)).toBeGreaterThan(1);
+		// every node of a file is visited before the next file's root on that thread
+		expect(diagnostics.filter((d) => d.message === 'interleaved')).toEqual([]);
 	});
 
 	it('V25: root first, then source pre-order', async () => {
 		const orders = (await lint(dir))
 			.filter((d) => d.location.path.endsWith('a.js') && d.message.startsWith('order='))
 			.map((d) => d.message);
-		expect(orders.at(-1)).toBe('order=JS_MODULE,JS_CALL_EXPRESSION,foo,JS_CALL_EXPRESSION,bar,baz');
+		// diagnostics come back sorted by position, so take the message of the last visit
+		const last = orders.reduce((a, b) => (b.length > a.length ? b : a));
+		expect(last).toBe('order=JS_MODULE,JS_CALL_EXPRESSION,foo,JS_CALL_EXPRESSION,bar,baz');
 	});
 });
 

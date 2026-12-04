@@ -84,16 +84,38 @@ export interface InstantiateOptions {
 	fixKind: 'safe' | 'unsafe';
 }
 
-// Shared per-file cache so rules instantiated from one module share FileContext (§4.8).
-let sharedFile: { key: string; settingsKey: string; file: FileContext } | undefined;
+/**
+ * One value per analysis of a file, shared by the rules of one module (§4.8).
+ * The module outlives a file (it is evaluated once per worker thread, V18) and
+ * Biome may analyse an unchanged file again on the same thread, so a matching
+ * key alone doesn't identify the analysis: a rule that already took the value
+ * marks the start of a new analysis (each rule visits a file's root once).
+ */
+export class PerAnalysis<T> {
+	private current: { key: string; users: Set<object>; value: T } | undefined;
 
-function fileContextFor(root: Node, ctx: SemanticRuleContext, settings: TestingLibrarySettings): FileContext {
-	const key = `${ctx.filePath}\u0000${root.text}`;
-	const settingsKey = JSON.stringify(settings);
-	if (sharedFile && sharedFile.key === key && sharedFile.settingsKey === settingsKey) return sharedFile.file;
-	const file = new FileContext(root, ctx.model, settings, ctx.filePath);
-	sharedFile = { key, settingsKey, file };
-	return file;
+	get(key: string, user: object, create: () => T): T {
+		const c = this.current;
+		if (c && c.key === key && !c.users.has(user)) {
+			c.users.add(user);
+			return c.value;
+		}
+		const value = create();
+		this.current = { key, users: new Set([user]), value };
+		return value;
+	}
+}
+
+const sharedFile = new PerAnalysis<FileContext>();
+
+function fileContextFor(
+	root: Node,
+	ctx: SemanticRuleContext,
+	settings: TestingLibrarySettings,
+	user: object,
+): FileContext {
+	const key = `${ctx.filePath}\u0000${JSON.stringify(settings)}\u0000${root.text}`;
+	return sharedFile.get(key, user, () => new FileContext(root, ctx.model, settings, ctx.filePath));
 }
 
 /** Escapes can spell an identifier or a string without its literal text. */
@@ -144,7 +166,7 @@ export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rul
 			active = false;
 			if (shouldSkipFile(ctx)) return;
 			if (!mayTrigger(node.text, triggers)) return;
-			const file = fileContextFor(node, ctx, config.settings);
+			const file = fileContextFor(node, ctx, config.settings, run);
 			const detector = new Detector(file);
 			active = detector.canReportErrors(spec.skipRuleReportingCheck);
 			const context: RuleContext<readonly unknown[]> = {

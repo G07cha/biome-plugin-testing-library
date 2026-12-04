@@ -52,7 +52,7 @@ On the real-world sample, Biome (configured mode, all 29 rules) took ~61 s and E
 triggers brought Biome down from ~86 s: a rule is skipped in files that don't spell any name it can report on
 (`waitFor`, `fireEvent`, `beforeEach`, …). The generated benchmark files use nearly every API in every file, so it
 barely moves there. The plan's budget of 1.5× Biome's own lint is not reachable with Biome 2.6's JS plugin runtime
-(interpreter without JIT, plugin re-evaluated per file, no node ranges); see [performance.md](performance.md). The
+(interpreter without JIT, a root visit and node dispatch per rule file per file, no node ranges); see [performance.md](performance.md). The
 CI gate is regression-based (25 % over `tools/bench-baseline.json`).
 
 Per-rule cost on the bench corpus (`pnpm bench:rules`, ms per file, each rule alone, baseline 0.65), where every
