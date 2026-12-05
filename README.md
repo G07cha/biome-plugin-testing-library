@@ -84,8 +84,6 @@ export const { awaitAsyncEvents, awaitAsyncQueries, noDebuggingUtils, noNodeAcce
 - `rules` keys accept upstream names (`no-node-access`, `testing-library/no-node-access`) and Biome names
   (`noNodeAccess`). Values use ESLint's shape: `severity` or `[severity, ...options]`, where severity is
   `'error' | 'warn' | 'off' | 2 | 1 | 0` (or Biome's `'information'`).
-- `messageSuffix: false` drops the ` (testing-library/<rule>)` suffix from messages. It is on by default because Biome
-  doesn't show plugin rule names in diagnostics yet.
 - `fixKind: 'safe'` makes fixes apply with `biome lint --write`. By default they are unsafe (`--write --unsafe`),
   since every fix changes runtime behaviour.
 - One configured file shares per-file analysis between its rules, so it is also the fastest setup for large repos.

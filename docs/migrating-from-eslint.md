@@ -94,6 +94,6 @@ Rule names in suppressions depend on the mode:
 - **Fixes are unsafe by default.** Apply them with `biome lint --write --unsafe`, or set `fixKind: 'safe'` in
   configured mode for ESLint-like `--fix` behaviour with `biome lint --write`.
 - **Messages** keep upstream's wording and end with ` (testing-library/<rule>)`, since Biome doesn't display plugin
-  rule names yet. Configured mode can turn this off with `messageSuffix: false`.
+  rule names yet.
 - **No per-rule severity in `biome.json`.** Severity is part of each published rule (upstream preset severity) or set
   in configured mode.

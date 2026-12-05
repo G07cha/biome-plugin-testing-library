@@ -80,7 +80,6 @@ export interface InstantiateOptions {
 	severity: Severity;
 	options: readonly unknown[] | undefined;
 	settings: TestingLibrarySettings;
-	messageSuffix: boolean;
 	fixKind: 'safe' | 'unsafe';
 }
 
@@ -153,7 +152,6 @@ export function validateRuleOptions(spec: RuleSpec, options: readonly unknown[] 
 export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rule<Node, SemanticRuleContext> {
 	validateRuleOptions(spec, config.options);
 	const options = applyDefault(spec.defaultOptions, config.options);
-	const suffix = config.messageSuffix ? ` (testing-library/${spec.name})` : '';
 	const triggers = spec.triggers?.({ options, settings: config.settings });
 
 	let visitor: Visitor | undefined;
@@ -181,7 +179,7 @@ export function instantiateRule(spec: RuleSpec, config: InstantiateOptions): Rul
 				report(d) {
 					const template = spec.messages[d.messageId];
 					if (template === undefined) throw new Error(`unknown messageId ${d.messageId}`);
-					const message = interpolate(template, d.data) + suffix;
+					const message = `${interpolate(template, d.data)} (testing-library/${spec.name})`;
 					let fix: Parameters<typeof registerDiagnostic>[3];
 					if (d.fix) {
 						const fixer = new Fixer();

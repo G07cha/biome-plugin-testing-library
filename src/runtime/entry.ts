@@ -11,5 +11,5 @@ export function ruleEntry(
 	severity: Severity,
 	options?: readonly unknown[],
 ): Rule<Node, SemanticRuleContext> {
-	return instantiateRule(spec, { severity, options, settings: {}, messageSuffix: true, fixKind: 'unsafe' });
+	return instantiateRule(spec, { severity, options, settings: {}, fixKind: 'unsafe' });
 }

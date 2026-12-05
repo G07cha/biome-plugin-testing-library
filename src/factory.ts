@@ -19,8 +19,6 @@ export interface CreateRulesConfig {
 	settings?: TestingLibrarySettings;
 	/** Rule configuration keyed by upstream name (`no-node-access`) or Biome name (`noNodeAccess`). */
 	rules?: Record<string, RuleEntry>;
-	/** Append ` (testing-library/<rule>)` to messages (default `true`; Biome doesn't show plugin rule names). */
-	messageSuffix?: boolean;
 	/** Kind of the fixes (default `unsafe`: every fix changes runtime behaviour). */
 	fixKind?: 'safe' | 'unsafe';
 }
@@ -95,7 +93,6 @@ export function createRules(config: CreateRulesConfig = {}): TestingLibraryRules
 			severity,
 			options,
 			settings,
-			messageSuffix: config.messageSuffix ?? true,
 			fixKind: config.fixKind ?? 'unsafe',
 		});
 	}

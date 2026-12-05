@@ -41,7 +41,7 @@ const fakeContext = (
 	model: {},
 	sourceType: { embeddingKind: { kind: embedding }, language: { kind: language, definitionFile } },
 });
-const config = { severity: 'error', options: undefined, settings: {}, messageSuffix: true, fixKind: 'unsafe' } as const;
+const config = { severity: 'error', options: undefined, settings: {}, fixKind: 'unsafe' } as const;
 
 // the stub's defineRule returns `{ query, run }`
 type StubRule = { run: (node: any, ctx: any) => void };

@@ -179,7 +179,6 @@ function writePlugins(dir: string, bundle: string, cases: HarnessCase[], opts: R
 		const cfg = {
 			settings: c.settings,
 			rules: { [opts.rule]: ['error', ...c.options] },
-			messageSuffix: false,
 		};
 		writeFileSync(
 			join(dir, 'plugins', `cfg${i}.mjs`),
@@ -345,7 +344,7 @@ export async function runCases(cases: HarnessCase[], options: RunOptions): Promi
 			const actual: ActualDiagnostic[] = own
 				.filter((d) => d.category === 'plugin' && !errored.includes(d))
 				.map((d) => ({
-					message: d.message,
+					message: d.message.replace(/ \(testing-library\/[a-z-]+\)$/, ''),
 					severity: d.severity,
 					category: d.category,
 					line: d.location?.start?.line ?? 0,

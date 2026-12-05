@@ -9,7 +9,7 @@ First beta. Requires `@biomejs/biome >=2.6.10 <2.7.0` (the JS plugin API is a de
   and fix output matches after formatting.
 - Package mode: `biome-manifest.json` with the `dom`, `angular`, `react`, `vue`, `svelte` and `marko` presets, one
   rule per file, and option variants `noDomImport.<framework>` / `awaitAsyncEvents.allModules`.
-- Configured mode: `createRules()` with ESLint-shaped rule entries, shared settings, `messageSuffix` and `fixKind`.
+- Configured mode: `createRules()` with ESLint-shaped rule entries, shared settings and `fixKind`.
 - `biome-plugin-testing-library migrate` and `migrate-comments` CLI commands.
 - Source-text triggers: rules are skipped in files that don't mention any name they can report on (~30 %
   faster on real-world test files).
