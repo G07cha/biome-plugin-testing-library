@@ -1,6 +1,6 @@
 {
 	"name": "@g07cha/biome-plugin-testing-library",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Testing Library lint rules as a native Biome plugin",
 	"type": "module",
 	"license": "MIT",

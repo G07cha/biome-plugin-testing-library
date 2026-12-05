@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Docs and CLI used the unscoped package name; the published package is `@g07cha/biome-plugin-testing-library`.
+  Fixed the preset and rule specifiers in the README and rule docs, the factory import path written by `migrate`,
+  and the `biome-ignore` category written by `migrate-comments` in package mode.
+
 ## 0.1.0
 
 First beta. Requires `@biomejs/biome >=2.6.10 <2.7.0` (the JS plugin API is a developer preview).
