@@ -14,14 +14,14 @@ Disallow the use of debugging utilities like `debug`.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noDebuggingUtils"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noDebuggingUtils"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noDebuggingUtils } = createRules({ rules: { 'no-debugging-utils': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noDebuggingUtils } = createRules({ rules: { 'no-debugging-utils':
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noDebuggingUtils: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noDebuggingUtils: <reason>   (package mode)
 // biome-ignore lint/plugin/noDebuggingUtils: <reason>   (configured mode)
 ```
 

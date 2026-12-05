@@ -14,14 +14,14 @@ Enforce a valid naming for return value from `render`.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/renderResultNamingConvention"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/renderResultNamingConvention"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { renderResultNamingConvention } = createRules({ rules: { 'render-result-naming-convention': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { renderResultNamingConvention } = createRules({ rules: { 'render-r
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/renderResultNamingConvention: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/renderResultNamingConvention: <reason>   (package mode)
 // biome-ignore lint/plugin/renderResultNamingConvention: <reason>   (configured mode)
 ```
 

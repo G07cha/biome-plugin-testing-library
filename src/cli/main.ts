@@ -2,15 +2,15 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { migrateComments, PACKAGE } from './comments';
+import { BIN, migrateComments, PACKAGE } from './comments';
 import { buildConfiguredModule, type EslintPrintedConfig } from './migrate';
 
 const USAGE = `Usage:
-  ${PACKAGE} migrate [--file <test file>] [--config <print-config.json>] [--out <file>] [--force]
+  ${BIN} migrate [--file <test file>] [--config <print-config.json>] [--out <file>] [--force]
       Writes a configured-mode plugin file (default: testing-library.biome.ts) from the ESLint config
       resolved for <test file> (runs \`npx eslint --print-config <file>\`), or from a saved JSON.
 
-  ${PACKAGE} migrate-comments [--mode package|configured] [--preset <framework>] [--dry-run] <paths...>
+  ${BIN} migrate-comments [--mode package|configured] [--preset <framework>] [--dry-run] <paths...>
       Rewrites \`eslint-disable*\` comments for testing-library rules into \`biome-ignore*\` comments.
 `;
 
@@ -85,7 +85,7 @@ function migrate(flags: Flags): number {
 			2,
 		),
 	);
-	console.log(`\nThen run \`npx ${PACKAGE} migrate-comments --mode configured <src>\` for eslint-disable comments.`);
+	console.log(`\nThen run \`npx ${BIN} migrate-comments --mode configured <src>\` for eslint-disable comments.`);
 	return 0;
 }
 

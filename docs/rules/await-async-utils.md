@@ -14,14 +14,14 @@ Enforce promises from async utils to be awaited properly.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/awaitAsyncUtils"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/awaitAsyncUtils"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { awaitAsyncUtils } = createRules({ rules: { 'await-async-utils': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { awaitAsyncUtils } = createRules({ rules: { 'await-async-utils': '
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/awaitAsyncUtils: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/awaitAsyncUtils: <reason>   (package mode)
 // biome-ignore lint/plugin/awaitAsyncUtils: <reason>   (configured mode)
 ```
 

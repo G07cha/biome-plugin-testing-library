@@ -33,7 +33,7 @@ const { RULES, FRAMEWORKS } = await loadSpecs();
 type RuleSpec = (typeof RULES)[number];
 type Framework = (typeof FRAMEWORKS)[number];
 
-export const PACKAGE = 'biome-plugin-testing-library';
+export const PACKAGE = '@g07cha/biome-plugin-testing-library';
 const UPSTREAM_DOCS = join(ROOT, 'tools/extract-upstream/docs');
 const UPSTREAM_COMMIT = readFileSync(join(UPSTREAM_DOCS, 'UPSTREAM_COMMIT'), 'utf8').trim();
 const UPSTREAM_URL = 'https://github.com/testing-library/eslint-plugin-testing-library';

@@ -14,14 +14,14 @@ Disallow the use of `render` in testing frameworks setup functions.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noRenderInLifecycle"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noRenderInLifecycle"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noRenderInLifecycle } = createRules({ rules: { 'no-render-in-lifecycle': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noRenderInLifecycle } = createRules({ rules: { 'no-render-in-life
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noRenderInLifecycle: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noRenderInLifecycle: <reason>   (package mode)
 // biome-ignore lint/plugin/noRenderInLifecycle: <reason>   (configured mode)
 ```
 

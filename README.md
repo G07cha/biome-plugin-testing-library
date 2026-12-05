@@ -21,7 +21,7 @@ npm install --save-dev @biomejs/biome @g07cha/biome-plugin-testing-library
 {
 	"plugins": [
 		{
-			"path": "biome-plugin-testing-library/presets/react",
+			"path": "@g07cha/biome-plugin-testing-library/presets/react",
 			"includes": ["**/*.{test,spec}.{js,jsx,ts,tsx}", "**/__tests__/**"]
 		}
 	]
@@ -29,7 +29,7 @@ npm install --save-dev @biomejs/biome @g07cha/biome-plugin-testing-library
 ```
 
 Available presets: `presets/dom`, `presets/angular`, `presets/react`, `presets/vue`, `presets/svelte`, `presets/marko`.
-Single rules: `biome-plugin-testing-library/<ruleName>`, e.g. `biome-plugin-testing-library/noNodeAccess`. A few
+Single rules: `@g07cha/biome-plugin-testing-library/<ruleName>`, e.g. `@g07cha/biome-plugin-testing-library/noNodeAccess`. A few
 preset entries carry upstream options and are published as variants: `noDomImport.<framework>` and
 `awaitAsyncEvents.allModules`.
 
@@ -40,7 +40,7 @@ it. Biome resolves plugin imports by path, so import the factory from `node_modu
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { awaitAsyncEvents, awaitAsyncQueries, noDebuggingUtils, noNodeAccess, preferScreenQueries } = createRules(
 	{

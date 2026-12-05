@@ -42,7 +42,7 @@ describe('cli main', () => {
 		mkdirSync('config');
 		expect(main(['migrate', '--config', 'print-config.json', '--out=config/tl.biome.ts'])).toBe(0);
 		const written = readFileSync('config/tl.biome.ts', 'utf8');
-		expect(written).toContain("from '../node_modules/biome-plugin-testing-library/dist/factory.js'");
+		expect(written).toContain("from '../node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js'");
 		expect(written).toContain('noContainer');
 		expect(out.join('\n')).toContain('unknown setting testing-library/bogus');
 		// refuses to overwrite without --force
@@ -54,7 +54,7 @@ describe('cli main', () => {
 		writeFileSync('c.json', JSON.stringify({ rules: {} }));
 		expect(main(['migrate', '--config', 'c.json'])).toBe(0);
 		expect(readFileSync('testing-library.biome.ts', 'utf8')).toContain(
-			"from './node_modules/biome-plugin-testing-library/dist/factory.js'",
+			"from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js'",
 		);
 	});
 
@@ -87,7 +87,7 @@ describe('cli main', () => {
 			'// eslint-disable-next-line testing-library/no-dom-import\nimport "@testing-library/dom";\n/* eslint-disable */\n',
 		);
 		expect(main(['migrate-comments', '--preset', 'react', 'a.test.ts'])).toBe(0);
-		expect(readFileSync('a.test.ts', 'utf8')).toContain('biome-plugin-testing-library/noDomImport.react:');
+		expect(readFileSync('a.test.ts', 'utf8')).toContain('@g07cha/biome-plugin-testing-library/noDomImport.react:');
 		expect(out.join('\n')).toContain('without rules');
 	});
 

@@ -14,14 +14,14 @@ Disallow unnecessary `await` for sync events.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noAwaitSyncEvents"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noAwaitSyncEvents"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noAwaitSyncEvents } = createRules({ rules: { 'no-await-sync-events': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noAwaitSyncEvents } = createRules({ rules: { 'no-await-sync-event
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noAwaitSyncEvents: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noAwaitSyncEvents: <reason>   (package mode)
 // biome-ignore lint/plugin/noAwaitSyncEvents: <reason>   (configured mode)
 ```
 

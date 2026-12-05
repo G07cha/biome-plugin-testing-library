@@ -14,14 +14,14 @@ Suggest using `screen` while querying.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferScreenQueries"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferScreenQueries"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferScreenQueries } = createRules({ rules: { 'prefer-screen-queries': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferScreenQueries } = createRules({ rules: { 'prefer-screen-que
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferScreenQueries: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferScreenQueries: <reason>   (package mode)
 // biome-ignore lint/plugin/preferScreenQueries: <reason>   (configured mode)
 ```
 

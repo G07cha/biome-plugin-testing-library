@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { migrateComments } from '../../src/cli/comments.ts';
 import { buildConfiguredModule } from '../../src/cli/migrate.ts';
 
-const P = 'lint/plugin/biome-plugin-testing-library';
+const P = 'lint/plugin/@g07cha/biome-plugin-testing-library';
 
 describe('migrateComments', () => {
 	it('rewrites eslint-disable-next-line with the description as reason', () => {
@@ -107,7 +107,7 @@ describe('buildConfiguredModule', () => {
 				},
 				settings: { 'testing-library/utils-module': 'test-utils', 'testing-library/bogus': 1 },
 			},
-			'./node_modules/biome-plugin-testing-library/dist/factory.js',
+			'./node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js',
 		);
 		expect(r.exports).toEqual(['noDebuggingUtils', 'noNodeAccess']);
 		expect(r.warnings).toEqual([
@@ -115,7 +115,7 @@ describe('buildConfiguredModule', () => {
 			'unknown setting testing-library/bogus skipped',
 		]);
 		expect(r.source).toContain(
-			"import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';",
+			"import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';",
 		);
 		expect(r.source).toContain('export const {\n\tnoDebuggingUtils,\n\tnoNodeAccess,\n} = createRules({');
 		expect(r.source).toContain('"no-node-access": [\n\t\t\t2,');

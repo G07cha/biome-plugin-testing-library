@@ -14,18 +14,18 @@ Enforce promises from async event methods are handled.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/awaitAsyncEvents"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/awaitAsyncEvents"] }
 ```
 
 Preset variants carrying upstream preset options:
 
-- `biome-plugin-testing-library/awaitAsyncEvents.allModules`: options `[{"eventModule":["fireEvent","userEvent"]}]`
+- `@g07cha/biome-plugin-testing-library/awaitAsyncEvents.allModules`: options `[{"eventModule":["fireEvent","userEvent"]}]`
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { awaitAsyncEvents } = createRules({ rules: { 'await-async-events': 'error' } });
 ```
@@ -33,7 +33,7 @@ export const { awaitAsyncEvents } = createRules({ rules: { 'await-async-events':
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/awaitAsyncEvents: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/awaitAsyncEvents: <reason>   (package mode)
 // biome-ignore lint/plugin/awaitAsyncEvents: <reason>   (configured mode)
 ```
 

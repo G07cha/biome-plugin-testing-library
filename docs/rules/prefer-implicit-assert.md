@@ -14,14 +14,14 @@ Suggest using implicit assertions for getBy* & findBy* queries.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferImplicitAssert"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferImplicitAssert"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferImplicitAssert } = createRules({ rules: { 'prefer-implicit-assert': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferImplicitAssert } = createRules({ rules: { 'prefer-implicit-
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferImplicitAssert: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferImplicitAssert: <reason>   (package mode)
 // biome-ignore lint/plugin/preferImplicitAssert: <reason>   (configured mode)
 ```
 

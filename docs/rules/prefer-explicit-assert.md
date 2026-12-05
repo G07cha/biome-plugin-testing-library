@@ -14,14 +14,14 @@ Suggest using explicit assertions rather than standalone queries.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferExplicitAssert"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferExplicitAssert"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferExplicitAssert } = createRules({ rules: { 'prefer-explicit-assert': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferExplicitAssert } = createRules({ rules: { 'prefer-explicit-
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferExplicitAssert: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferExplicitAssert: <reason>   (package mode)
 // biome-ignore lint/plugin/preferExplicitAssert: <reason>   (configured mode)
 ```
 

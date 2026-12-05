@@ -5,10 +5,10 @@ behaviour, so migration is mostly configuration.
 
 ## 1. Pick a mode
 
-| You use…                                                                               | Use                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| A preset (`flat/react`, `plugin:testing-library/react`, …) without options or settings | **Package mode**: `"plugins": ["biome-plugin-testing-library/presets/react"]`  |
-| Rule options, custom severities or `testing-library/*` settings                        | **Configured mode**: a `testing-library.biome.ts` file calling `createRules()` |
+| You use…                                                                               | Use                                                                                   |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| A preset (`flat/react`, `plugin:testing-library/react`, …) without options or settings | **Package mode**: `"plugins": ["@g07cha/biome-plugin-testing-library/presets/react"]` |
+| Rule options, custom severities or `testing-library/*` settings                        | **Configured mode**: a `testing-library.biome.ts` file calling `createRules()`        |
 
 Both are described in the [README](../README.md).
 

@@ -14,14 +14,14 @@ Disallow wrapping Testing Library utils or empty callbacks in `act`.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noUnnecessaryAct"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noUnnecessaryAct"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noUnnecessaryAct } = createRules({ rules: { 'no-unnecessary-act': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noUnnecessaryAct } = createRules({ rules: { 'no-unnecessary-act':
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noUnnecessaryAct: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noUnnecessaryAct: <reason>   (package mode)
 // biome-ignore lint/plugin/noUnnecessaryAct: <reason>   (configured mode)
 ```
 

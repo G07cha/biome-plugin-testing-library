@@ -14,14 +14,14 @@ Disallow the use of promises passed to a `fireEvent` method.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noPromiseInFireEvent"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noPromiseInFireEvent"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noPromiseInFireEvent } = createRules({ rules: { 'no-promise-in-fire-event': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noPromiseInFireEvent } = createRules({ rules: { 'no-promise-in-fi
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noPromiseInFireEvent: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noPromiseInFireEvent: <reason>   (package mode)
 // biome-ignore lint/plugin/noPromiseInFireEvent: <reason>   (configured mode)
 ```
 

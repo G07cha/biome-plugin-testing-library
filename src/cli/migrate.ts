@@ -23,7 +23,7 @@ function isOff(level: unknown): boolean {
 
 /**
  * @param factoryImport module path of the factory as seen from the generated file
- *   (Biome resolves plugin imports by path only, e.g. `./node_modules/biome-plugin-testing-library/dist/factory.js`).
+ *   (Biome resolves plugin imports by path only, e.g. `./node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js`).
  */
 export function buildConfiguredModule(config: EslintPrintedConfig, factoryImport: string): MigrationResult {
 	const warnings: string[] = [];

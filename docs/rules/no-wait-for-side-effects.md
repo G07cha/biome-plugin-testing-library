@@ -14,14 +14,14 @@ Disallow the use of side effects in `waitFor`.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noWaitForSideEffects"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noWaitForSideEffects"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noWaitForSideEffects } = createRules({ rules: { 'no-wait-for-side-effects': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noWaitForSideEffects } = createRules({ rules: { 'no-wait-for-side
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noWaitForSideEffects: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noWaitForSideEffects: <reason>   (package mode)
 // biome-ignore lint/plugin/noWaitForSideEffects: <reason>   (configured mode)
 ```
 

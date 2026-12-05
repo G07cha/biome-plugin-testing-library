@@ -14,14 +14,14 @@ Disallow the use of the global RegExp flag (/g) in queries.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noGlobalRegexpFlagInQuery"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noGlobalRegexpFlagInQuery"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noGlobalRegexpFlagInQuery } = createRules({ rules: { 'no-global-regexp-flag-in-query': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noGlobalRegexpFlagInQuery } = createRules({ rules: { 'no-global-r
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noGlobalRegexpFlagInQuery: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noGlobalRegexpFlagInQuery: <reason>   (package mode)
 // biome-ignore lint/plugin/noGlobalRegexpFlagInQuery: <reason>   (configured mode)
 ```
 

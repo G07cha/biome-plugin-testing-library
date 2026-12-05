@@ -14,14 +14,14 @@ Ensures no snapshot is generated inside of a `waitFor` call.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noWaitForSnapshot"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noWaitForSnapshot"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noWaitForSnapshot } = createRules({ rules: { 'no-wait-for-snapshot': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noWaitForSnapshot } = createRules({ rules: { 'no-wait-for-snapsho
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noWaitForSnapshot: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noWaitForSnapshot: <reason>   (package mode)
 // biome-ignore lint/plugin/noWaitForSnapshot: <reason>   (configured mode)
 ```
 

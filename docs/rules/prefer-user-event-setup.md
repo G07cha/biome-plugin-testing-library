@@ -14,14 +14,14 @@ Suggest using userEvent with setup() instead of direct methods.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferUserEventSetup"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferUserEventSetup"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferUserEventSetup } = createRules({ rules: { 'prefer-user-event-setup': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferUserEventSetup } = createRules({ rules: { 'prefer-user-even
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferUserEventSetup: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferUserEventSetup: <reason>   (package mode)
 // biome-ignore lint/plugin/preferUserEventSetup: <reason>   (configured mode)
 ```
 

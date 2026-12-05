@@ -14,14 +14,14 @@ Suggest using `userEvent` over `fireEvent` for simulating user interactions.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferUserEvent"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferUserEvent"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferUserEvent } = createRules({ rules: { 'prefer-user-event': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferUserEvent } = createRules({ rules: { 'prefer-user-event': '
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferUserEvent: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferUserEvent: <reason>   (package mode)
 // biome-ignore lint/plugin/preferUserEvent: <reason>   (configured mode)
 ```
 

@@ -1,7 +1,8 @@
 // eslint-disable → biome-ignore codemod for testing-library rules (pure; no Biome runtime).
 import RULE_MAP from './rule-map.json';
 
-export const PACKAGE = 'biome-plugin-testing-library';
+export const PACKAGE = '@g07cha/biome-plugin-testing-library';
+export const BIN = 'biome-plugin-testing-library';
 
 export interface CommentMigrationOptions {
 	/** `package`: `lint/plugin/biome-plugin-testing-library/<rule>`; `configured`: `lint/plugin/<rule>`. */

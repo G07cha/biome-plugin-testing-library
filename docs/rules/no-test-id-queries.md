@@ -14,14 +14,14 @@ Ensure no `data-testid` queries are used.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noTestIdQueries"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noTestIdQueries"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noTestIdQueries } = createRules({ rules: { 'no-test-id-queries': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { noTestIdQueries } = createRules({ rules: { 'no-test-id-queries': 
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noTestIdQueries: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noTestIdQueries: <reason>   (package mode)
 // biome-ignore lint/plugin/noTestIdQueries: <reason>   (configured mode)
 ```
 

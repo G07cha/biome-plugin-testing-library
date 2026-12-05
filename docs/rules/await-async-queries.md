@@ -14,14 +14,14 @@ Enforce promises from async queries to be handled.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/awaitAsyncQueries"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/awaitAsyncQueries"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { awaitAsyncQueries } = createRules({ rules: { 'await-async-queries': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { awaitAsyncQueries } = createRules({ rules: { 'await-async-queries
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/awaitAsyncQueries: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/awaitAsyncQueries: <reason>   (package mode)
 // biome-ignore lint/plugin/awaitAsyncQueries: <reason>   (configured mode)
 ```
 

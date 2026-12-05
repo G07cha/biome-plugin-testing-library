@@ -14,22 +14,22 @@ Disallow importing from DOM Testing Library.
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/noDomImport"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/noDomImport"] }
 ```
 
 Preset variants carrying upstream preset options:
 
-- `biome-plugin-testing-library/noDomImport.angular`: options `["angular"]`
-- `biome-plugin-testing-library/noDomImport.react`: options `["react"]`
-- `biome-plugin-testing-library/noDomImport.vue`: options `["vue"]`
-- `biome-plugin-testing-library/noDomImport.svelte`: options `["svelte"]`
-- `biome-plugin-testing-library/noDomImport.marko`: options `["marko"]`
+- `@g07cha/biome-plugin-testing-library/noDomImport.angular`: options `["angular"]`
+- `@g07cha/biome-plugin-testing-library/noDomImport.react`: options `["react"]`
+- `@g07cha/biome-plugin-testing-library/noDomImport.vue`: options `["vue"]`
+- `@g07cha/biome-plugin-testing-library/noDomImport.svelte`: options `["svelte"]`
+- `@g07cha/biome-plugin-testing-library/noDomImport.marko`: options `["marko"]`
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { noDomImport } = createRules({ rules: { 'no-dom-import': 'error' } });
 ```
@@ -37,7 +37,7 @@ export const { noDomImport } = createRules({ rules: { 'no-dom-import': 'error' }
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noDomImport: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/noDomImport: <reason>   (package mode)
 // biome-ignore lint/plugin/noDomImport: <reason>   (configured mode)
 ```
 

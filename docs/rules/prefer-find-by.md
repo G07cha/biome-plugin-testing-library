@@ -14,14 +14,14 @@ Suggest using `find(All)By*` query instead of `waitFor` + `get(All)By*` to wait 
 Package mode (default options, no settings):
 
 ```jsonc
-{ "plugins": ["biome-plugin-testing-library/preferFindBy"] }
+{ "plugins": ["@g07cha/biome-plugin-testing-library/preferFindBy"] }
 ```
 
 Configured mode (options, severity and shared settings):
 
 ```ts
 // testing-library.biome.ts
-import { createRules } from './node_modules/biome-plugin-testing-library/dist/factory.js';
+import { createRules } from './node_modules/@g07cha/biome-plugin-testing-library/dist/factory.js';
 
 export const { preferFindBy } = createRules({ rules: { 'prefer-find-by': 'error' } });
 ```
@@ -29,7 +29,7 @@ export const { preferFindBy } = createRules({ rules: { 'prefer-find-by': 'error'
 Suppression:
 
 ```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/preferFindBy: <reason>   (package mode)
+// biome-ignore lint/plugin/@g07cha/biome-plugin-testing-library/preferFindBy: <reason>   (package mode)
 // biome-ignore lint/plugin/preferFindBy: <reason>   (configured mode)
 ```
 
