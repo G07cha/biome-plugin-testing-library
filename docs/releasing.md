@@ -1,6 +1,6 @@
 # Releasing
 
-1. Make sure `main` is green, including the nightly real-world, benchmark and coverage jobs.
+1. Make sure `main` is green (run `pnpm bench` and `pnpm coverage` locally if in doubt).
 2. Add a `## <version>` section to `CHANGELOG.md` and bump `version` in `package.json`.
 3. Commit, tag and push:
 
@@ -16,4 +16,4 @@ changelog section as notes. It needs an `npm` environment with an `NPM_TOKEN` se
 `biome-plugin-testing-library`.
 
 Widening the Biome peer range: bump the pinned `@biomejs/biome` and `@biomejs/runtime`, run `pnpm test` (which
-includes the package tests) and the nightly jobs, then extend `peerDependencies` (D5).
+includes the package tests), `pnpm bench` and `pnpm coverage`, then extend `peerDependencies` (D5).
