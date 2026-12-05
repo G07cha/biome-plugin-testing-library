@@ -7,7 +7,7 @@ publish of `0.1.0` is outstanding.
 
 - All 29 rules of `eslint-plugin-testing-library` (baseline `6f5c603`). Every parseable upstream test case
   passes: message, start/end position and fix output.
-- Test suite: 17,765 tests passing.
+- Test suite: 17,773 tests passing.
 - Coverage (Node and in-Biome hits merged): 99.87 % statements, 99.85 % branches, 100 % functions, 99.92 % lines.
   The CI gate is 96.8 / 92.3 / 99.3 / 96.8.
 - Green: generated-files check, `tsc`, `biome check`, build, per-rule size budget (35 KB), package tests
@@ -74,7 +74,6 @@ trigger is present:
 
 ## Open before 0.1.0 is published
 
-1. Add a git remote and the `repository` field in `package.json`.
-2. Create an `npm` environment with an `NPM_TOKEN` secret in the GitHub repository.
-3. Push `main` and tag `v0.1.0`; the release workflow publishes with provenance under the `beta` dist-tag and
+1. Create an `npm` environment with an `NPM_TOKEN` secret in the GitHub repository.
+2. Push `main` and tag `v0.1.0`; the release workflow publishes with provenance under the `beta` dist-tag and
    creates the GitHub release ([releasing.md](releasing.md)).

@@ -1,31 +1,20 @@
 # biome-plugin-testing-library
 
-[Testing Library](https://testing-library.com/) lint rules for [Biome](https://biomejs.dev/): all 29 rules of
-[`eslint-plugin-testing-library`](https://github.com/testing-library/eslint-plugin-testing-library), reimplemented
-natively on Biome's syntax tree and semantic model.
-
-- **Same behaviour as upstream.** Every rule replays upstream's full test suite (17,191 cases) through the real
-  Biome CLI. Diagnostics must match message, start and end position exactly, and autofix output must match after
-  formatting. Reviewed differences are listed on each rule's page.
-- **Same presets.** `dom`, `angular`, `react`, `vue`, `svelte` and `marko`, with upstream's options and severities.
-- **Same configuration shape.** Rule options and shared settings (`utils-module`, `custom-renders`,
-  `custom-queries`) are configured exactly as in ESLint.
+[Testing Library](https://testing-library.com/) lint rules ported to [Biome](https://biomejs.dev/)
 
 > [!NOTE]
 > Biome's JavaScript plugin API is a developer preview. This package is `0.x` and pinned to the Biome versions it
-> is tested against (`@biomejs/biome >=2.6.10 <2.7.0`).
+> is tested against (`@biomejs/biome >=2.6.10 <2.7.0`). No compatibility promised with newer versions.
 
 ## Install
 
 ```sh
-npm install --save-dev @biomejs/biome biome-plugin-testing-library
+npm install --save-dev @biomejs/biome @g07cha/biome-plugin-testing-library
 ```
 
-## Package mode
+## Getting started
 
-Use a preset (or individual rules) straight from the package. Rules run with upstream's preset options and no
-shared settings, so Testing Library imports are detected by name ("Aggressive Reporting", as upstream does without
-settings).
+### Use a preset
 
 ```jsonc
 // biome.json
@@ -39,16 +28,10 @@ settings).
 }
 ```
 
-Presets: `presets/dom`, `presets/angular`, `presets/react`, `presets/vue`, `presets/svelte`, `presets/marko`.
+Available presets: `presets/dom`, `presets/angular`, `presets/react`, `presets/vue`, `presets/svelte`, `presets/marko`.
 Single rules: `biome-plugin-testing-library/<ruleName>`, e.g. `biome-plugin-testing-library/noNodeAccess`. A few
 preset entries carry upstream options and are published as variants: `noDomImport.<framework>` and
 `awaitAsyncEvents.allModules`.
-
-Suppress a diagnostic with the package rule name:
-
-```js
-// biome-ignore lint/plugin/biome-plugin-testing-library/noNodeAccess: reason
-```
 
 ## Configured mode
 
@@ -80,25 +63,13 @@ export const { awaitAsyncEvents, awaitAsyncQueries, noDebuggingUtils, noNodeAcce
 { "plugins": [{ "path": "./testing-library.biome.ts", "includes": ["**/*.test.tsx"] }] }
 ```
 
-- Only the **exported** rules run. Destructure the ones you want (all enabled rules are returned).
-- `rules` keys accept upstream names (`no-node-access`, `testing-library/no-node-access`) and Biome names
-  (`noNodeAccess`). Values use ESLint's shape: `severity` or `[severity, ...options]`, where severity is
-  `'error' | 'warn' | 'off' | 2 | 1 | 0` (or Biome's `'information'`).
-- `fixKind: 'safe'` makes fixes apply with `biome lint --write`. By default they are unsafe (`--write --unsafe`),
-  since every fix changes runtime behaviour.
-- One configured file shares per-file analysis between its rules, so it is also the fastest setup for large repos.
-  Biome's JS plugin runtime is still young: see [docs/performance.md](docs/performance.md) before rolling this out
-  on a large codebase.
-
-Suppress with the exported name: `// biome-ignore lint/plugin/noNodeAccess: reason`.
-
 ## Migrating from ESLint
 
 See [docs/migrating-from-eslint.md](docs/migrating-from-eslint.md). In short:
 
 ```sh
 npx biome-plugin-testing-library migrate --file src/App.test.tsx         # writes testing-library.biome.ts
-npx biome-plugin-testing-library migrate-comments --mode configured src  # eslint-disable → biome-ignore
+npx biome-plugin-testing-library migrate-comments --mode configured src  # convert eslint-disable comments to biome-ignore
 ```
 
 ## Rules
@@ -138,15 +109,6 @@ npx biome-plugin-testing-library migrate-comments --mode configured src  # eslin
 
 Presets: **D**om, **A**ngular, **R**eact, **V**ue, **S**velte, **M**arko. 🔧 unsafe fix.
 <!-- rules:end -->
-
-## Differences from ESLint
-
-- Rules identify Testing Library utilities through **bindings** (what an identifier is declared as), not through
-  names collected while traversing the file. Shadowed names, hoisted declarations and aliases are handled more
-  precisely. Where this changes a result, the rule page lists it under "Biome notes".
-- Files Biome can't parse aren't linted by plugins (126 upstream test cases use syntax Biome rejects).
-- Fixes are unsafe by default (see above).
-- Messages end with ` (testing-library/<rule>)` until Biome shows plugin rule names.
 
 ## Development
 

@@ -1,6 +1,6 @@
 {
-	"name": "biome-plugin-testing-library",
-	"version": "0.0.0",
+	"name": "@g07cha/biome-plugin-testing-library",
+	"version": "0.1.0",
 	"description": "Testing Library lint rules as a native Biome plugin",
 	"type": "module",
 	"license": "MIT",
@@ -8,8 +8,7 @@
 	"keywords": [
 		"biome",
 		"biome-plugin",
-		"testing-library",
-		"lint"
+		"testing-library"
 	],
 	"files": [
 		"dist",
@@ -73,5 +72,13 @@
 	},
 	"engines": {
 		"node": ">=22.18"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/G07cha/biome-plugin-testing-library.git"
+	},
+	"homepage": "https://github.com/G07cha/biome-plugin-testing-library#readme",
+	"bugs": {
+		"url": "https://github.com/G07cha/biome-plugin-testing-library/issues"
 	}
 }
