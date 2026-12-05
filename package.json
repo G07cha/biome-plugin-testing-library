@@ -18,7 +18,7 @@
 		"LICENSE"
 	],
 	"bin": {
-		"biome-plugin-testing-library": "./dist/cli.js"
+		"biome-plugin-testing-library": "dist/cli.js"
 	},
 	"exports": {
 		"./factory": {
