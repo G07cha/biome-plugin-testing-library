@@ -167,5 +167,5 @@ rule specs:
 - The rules tables in `README.md` and `docs/migrating-from-eslint.md`, and `src/cli/rule-map.json` for the CLI.
 
 `tsdown` bundles each rule entry on its own (minified, no shared chunks) to `dist/rules/`, plus `dist/factory.js`
-and `dist/cli.js`. `pnpm size` enforces the per-rule budget. `tests/package.test.ts` checks the manifest and presets
+and `dist/cli.js`. `tests/package.test.ts` checks the manifest and presets
 against upstream, re-asserts V18/V25, and lints with the packed tarball in npm and pnpm layouts.

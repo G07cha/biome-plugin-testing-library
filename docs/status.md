@@ -10,7 +10,7 @@ publish of `0.1.0` is outstanding.
 - Test suite: 17,773 tests passing.
 - Coverage (Node and in-Biome hits merged): 99.87 % statements, 99.85 % branches, 100 % functions, 99.92 % lines.
   The CI gate is 96.8 / 92.3 / 99.3 / 96.8.
-- Green: generated-files check, `tsc`, `biome check`, build, per-rule size budget (35 KB), package tests
+- Green: generated-files check, `tsc`, `biome check`, build, package tests
   (npm and pnpm layouts) and the performance regression gate.
 
 ## Real-world differential
